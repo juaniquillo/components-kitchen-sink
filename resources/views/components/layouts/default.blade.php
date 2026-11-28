@@ -11,6 +11,8 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>{{ $pageTitle ?? 'Title' }}</title>
 
+    @include('partials.fonts')
+
     @php
        // The local assets are the ones Vite knows about: the paths in its
        // manifest. A remote asset is a full url and goes through

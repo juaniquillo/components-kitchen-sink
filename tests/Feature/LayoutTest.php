@@ -24,3 +24,22 @@ it('leaves the local assets out when they are disabled', function () {
         ->assertDontSee('resources/css/app.css')
         ->assertDontSee('@vite/client');
 });
+
+it('loads the brand fonts on both layouts', function () {
+    foreach (['<x-layouts.default />', '<x-layouts.canvas />'] as $layout) {
+        $html = (string) $this->blade($layout);
+
+        expect($html)
+            ->toContain('https://fonts.bunny.net/css?family=instrument-sans:400,500,600')
+            ->toContain('https://fonts.bunny.net/css?family=sora:600,700');
+    }
+});
+
+it('applies the brand families from the type layer', function () {
+    $css = file_get_contents(resource_path('css/typography.css'));
+
+    expect($css)
+        ->toContain('font-family: var(--font-sans)')
+        ->toContain('font-family: var(--font-display)')
+        ->toContain('h1');
+});

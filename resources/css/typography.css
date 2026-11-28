@@ -1,0 +1,21 @@
+/*
+| Brand type.
+| The families are brand tokens (see base.css @theme); layouts apply them
+| here so every page speaks with one voice. Designs own only scale,
+| weight and colour, and components inherit and stay ignorant.
+*/
+
+@layer base {
+    body {
+        font-family: var(--font-sans);
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        font-family: var(--font-display);
+    }
+}

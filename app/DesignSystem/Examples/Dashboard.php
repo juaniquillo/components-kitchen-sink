@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\DesignSystem\Examples;
 
+use App\DesignSystem\Brand;
 use Juaniquillo\BackendComponents\Enums\ComponentEnum;
 use Juaniquillo\BackendComponents\Factories\ComponentFactory;
 use Juaniquillo\BackendComponents\Factories\LocalThemeComponentFactory;
@@ -221,15 +222,11 @@ final class Dashboard
 
     /**
      * The Acme brand mark, shared by the sidebar and the mobile bar.
+     * The lockup lives in Brand so both examples render it identically.
      */
     public static function brand(Design $design): MainBackendComponent
     {
-        return self::element($design, ComponentEnum::DIV)
-            ->setAttribute('class', 'flex items-center gap-2')
-            ->setContents([
-                Badge::make($design)->label('A')->component(),
-                Heading::make($design)->text('Acme')->level(3)->component(),
-            ]);
+        return Brand::lockup();
     }
 
     /**

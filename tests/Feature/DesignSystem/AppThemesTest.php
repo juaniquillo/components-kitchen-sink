@@ -111,3 +111,26 @@ it('lines card footers up within a shared row', function () {
             ->and($card['foot'])->toContain('mt-auto');
     }
 });
+
+it('gives headings a ladder with display H1s and quiet kickers', function () {
+    // Display H1/H2 carry the page, H3/H4 title cards, H5/H6 label.
+    foreach (['soft', 'classic'] as $key) {
+        $heading = (array) include applicationThemesPath($key).'/heading.blade.php';
+
+        expect($heading['h1'])
+            ->toContain('text-4xl')
+            ->toContain('lg:text-5xl')
+            ->toContain('tracking-tight')
+            ->and($heading['h2'])->toContain('lg:text-3xl')
+            ->and($heading['h3'])->toContain('text-lg')
+            ->and($heading['h5'])->toContain('uppercase')
+            ->and($heading['h6'])->toContain('text-xs');
+    }
+});
+
+it('gives type a shared voice', function () {
+    $type = (array) include resource_path('views/_themes/tailwind/type.blade.php');
+
+    expect($type)->toHaveKeys(['eyebrow', 'lead', 'price'])
+        ->and($type['eyebrow'])->toContain('uppercase');
+});

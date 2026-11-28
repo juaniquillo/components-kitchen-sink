@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\DesignSystem\Examples;
 
+use App\DesignSystem\Brand;
 use Juaniquillo\BackendComponents\Enums\ComponentEnum;
 use Juaniquillo\BackendComponents\Factories\ComponentFactory;
 use Juaniquillo\BackendComponents\Factories\LocalThemeComponentFactory;
@@ -37,8 +38,6 @@ use RuntimeException;
  */
 final class Landing
 {
-    public const WEBSITE = 'https://example.com';
-
     /**
      * @return array<int, float|int>
      */
@@ -49,32 +48,53 @@ final class Landing
      */
     private const MONTHS = ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'];
 
-    public static function hero(Design $design): Stack
+    /**
+     * The hero owns a full-bleed brand wash band; the inner column
+     * stays centred like the rest of the page.
+     */
+    public static function hero(Design $design): MainBackendComponent
     {
-        return Stack::make($design)
+        $inner = Stack::make($design)
             ->space(Size::Lg)
             ->attributes(['class' => 'text-center'])
             ->children([
-                self::centered($design, Dashboard::brand($design)),
+                self::centered($design, Brand::lockup()),
                 Inline::make($design)
                     ->space(Size::Sm)
                     ->attributes(['class' => 'justify-center'])
                     ->children([
                         Badge::make($design)->label('New')->variant(BadgeVariant::Info),
-                        Link::make($design)->label('Acme Studio 2.0 is live')->href(self::WEBSITE)->external(),
+                        Link::make($design)->label('Acme Studio 2.0 is live')->href(Brand::WEBSITE)->external(),
                     ]),
+                self::eyebrow('Invoicing, on autopilot'),
                 Heading::make($design)->text('Invoices that pay themselves')->level(1),
-                Text::make($design)->text('Acme Studio chases late payments, reconciles the books and shows you the month at a glance, so Thursday afternoons belong to you again.'),
+                Text::make($design)->text('Acme Studio chases late payments, reconciles the books and shows you the month at a glance, so Thursday afternoons belong to you again.')->size(Size::Lg),
                 Inline::make($design)
                     ->space(Size::Sm)
                     ->attributes(['class' => 'justify-center'])
                     ->children([
-                        Button::make($design)->label('See it live')->variant(ButtonVariant::Primary)
-                            ->attributes(['onclick' => "location.href='".route('design-system.dashboard', ['design' => $design->key])."'"]),
-                        Button::make($design)->label('Our website')->variant(ButtonVariant::Ghost)
-                            ->attributes(['onclick' => "window.open('".self::WEBSITE."', '_blank', 'noopener')"]),
+                        Brand::element(ComponentEnum::LINK)
+                            ->setContent('See it live')
+                            ->setAttributes(['href' => route('design-system.dashboard', ['design' => $design->key])])
+                            ->setThemes(['brand' => 'cta']),
+                        Brand::element(ComponentEnum::LINK)
+                            ->setContent('Our website')
+                            ->setAttributes([
+                                'href' => Brand::WEBSITE,
+                                'target' => '_blank',
+                                'rel' => 'noopener noreferrer',
+                            ])
+                            ->setThemes(['brand' => 'cta-secondary']),
                     ]),
             ]);
+
+        return Brand::element(ComponentEnum::DIV)
+            ->setThemes(['brand' => 'wash'])
+            ->setContent(
+                self::element($design, ComponentEnum::DIV)
+                    ->setAttribute('class', 'mx-auto max-w-3xl')
+                    ->setContent($inner->component())
+            );
     }
 
     public static function preview(Design $design): Card
@@ -105,9 +125,9 @@ final class Landing
     }
 
     /**
-     * @return array<int, Card>
+     * The features as a section: eyebrow, display heading, lead, cards.
      */
-    public static function features(Design $design): array
+    public static function features(Design $design): MainBackendComponent
     {
         $features = [
             ['icon' => 'bolt', 'title' => 'Chases itself', 'body' => 'Reminders go out on your schedule, with the overdue total attached. Nothing to remember, nothing to dread.'],
@@ -118,17 +138,36 @@ final class Landing
         $cards = [];
 
         foreach ($features as $feature) {
+            // The glyph lives inside the heading: one element, the
+            // heading's ink, and a single text node in the outline.
+            // The flex row keeps the 16px mask level with the type.
             $cards[] = Card::make($design)
-                ->title(Stack::make($design)
-                    ->space(Size::Sm)
-                    ->children([
-                        self::glyph($design, $feature['icon']),
-                        Heading::make($design)->text($feature['title'])->level(3),
-                    ]))
+                ->title(Heading::make($design)->text($feature['title'])->level(3)
+                    ->attributes(['class' => 'flex items-center gap-2'])
+                    ->component()
+                    ->prependContent(self::glyph($design, $feature['icon'])))
                 ->body(Text::make($design)->text($feature['body']));
         }
 
-        return $cards;
+        return Stack::make($design)
+            ->space(Size::Lg)
+            ->children([
+                Stack::make($design)
+                    ->space(Size::Sm)
+                    ->attributes(['class' => 'text-center'])
+                    ->children([
+                        self::eyebrow('Why Acme'),
+                        Heading::make($design)->text('Everything handled')->level(2),
+                        Text::make($design)->text('Reminders, reconciliation and reporting — three jobs you never think about again.')->size(Size::Lg),
+                    ]),
+                self::element($design, ComponentEnum::DIV)
+                    ->setAttribute('class', 'grid gap-4 sm:grid-cols-2 lg:grid-cols-3')
+                    ->setContents(array_map(
+                        static fn (Card $card): MainBackendComponent => $card->component(),
+                        $cards,
+                    )),
+            ])
+            ->component();
     }
 
     public static function pricing(Design $design): Card
@@ -139,28 +178,47 @@ final class Landing
             self::plan($design, 'Enterprise', 'Custom', 'For finance departments', ['Everything in Team', 'Audit log', 'Dedicated support']),
         ];
 
+        // The toggle swaps complete button themes like the dashboard tabs
+        // swap tab themes, so exactly one painted state applies at a time.
+        $primary = (string) $design->themeManager->processTheme('button', ButtonVariant::Primary->value);
+        $ghost = (string) $design->themeManager->processTheme('button', ButtonVariant::Ghost->value);
+
         return Card::make($design)
             ->title('Pricing that bills itself')
             ->body(Stack::make($design)
                 ->space(Size::Md)
                 ->attributes(['x-data' => '{ yearly: false }'])
                 ->children([
-                    Inline::make($design)
-                        ->space(Size::Sm)
-                        ->attributes(['class' => 'justify-center', 'role' => 'group', 'aria-label' => 'Billing period'])
-                        ->children([
-                            Button::make($design)->label('Monthly')->variant(ButtonVariant::Ghost)
-                                ->attributes(['type' => 'button', 'x-on:click' => 'yearly = false', 'x-bind:aria-pressed' => '! yearly']),
-                            Button::make($design)->label('Yearly')->variant(ButtonVariant::Ghost)
-                                ->attributes(['type' => 'button', 'x-on:click' => 'yearly = true', 'x-bind:aria-pressed' => 'yearly']),
-                        ]),
-                    self::element($design, ComponentEnum::DIV)
+                    Brand::element(ComponentEnum::DIV)
+                        ->setThemes(['type' => 'segmented'])
+                        ->setAttributes(['role' => 'group', 'aria-label' => 'Billing period'])
+                        ->setContents([
+                            self::toggle($design, 'Monthly', 'yearly = false', '! yearly', $primary, $ghost),
+                            self::toggle($design, 'Yearly', 'yearly = true', 'yearly', $primary, $ghost),
+                        ]),                    self::element($design, ComponentEnum::DIV)
                         ->setAttribute('class', 'grid gap-4 md:grid-cols-3')
                         ->setContents(array_map(
                             static fn (Card $plan): MainBackendComponent => $plan->component(),
                             $plans,
                         )),
                 ]));
+    }
+
+    /**
+     * One half of the billing toggle: the base shape comes from the type
+     * theme, the pressed paint from the design's button theme.
+     */
+    private static function toggle(Design $design, string $label, string $click, string $active, string $primary, string $ghost): MainBackendComponent
+    {
+        return Brand::element(ComponentEnum::BUTTON)
+            ->setContent($label)
+            ->setThemes(['type' => 'segment'])
+            ->setAttributes([
+                'type' => 'button',
+                'x-on:click' => $click,
+                'x-bind:aria-pressed' => $active,
+                'x-bind:class' => sprintf("{ '%s': %s, '%s': ! (%s) }", $primary, $active, $ghost, $active),
+            ]);
     }
 
     public static function faq(Design $design): Stack
@@ -188,6 +246,7 @@ final class Landing
         return Stack::make($design)
             ->space(Size::Md)
             ->children([
+                self::eyebrow('Questions'),
                 Heading::make($design)->text('Frequently asked questions')->level(2),
                 ...$items,
             ]);
@@ -205,7 +264,10 @@ final class Landing
                     Field::make($design)->label('Email')->input('newsletter-email')->required(),
                     Checkbox::make($design)->name('updates')->label('Email me product updates'),
                 ])
-                ->actions(Button::make($design)->label('Notify me')->variant(ButtonVariant::Primary)->type('submit')));
+                ->actions(Brand::element(ComponentEnum::BUTTON)
+                    ->setContent('Notify me')
+                    ->setAttributes(['type' => 'submit'])
+                    ->setThemes(['brand' => 'cta'])));
     }
 
     public static function footer(Design $design): Stack
@@ -215,21 +277,45 @@ final class Landing
             ->attributes(['class' => 'text-center'])
             ->children([
                 Divider::make($design),
-                self::centered($design, Dashboard::brand($design)),
+                self::centered($design, Brand::element(ComponentEnum::DIV)
+                    ->setThemes(['brand' => 'accent'])
+                    ->setContent(Brand::lockup())),
                 Text::make($design)->text('© 2026 Acme Studio. All rights reserved.'),
-                Link::make($design)->label('Our website')->href(self::WEBSITE)->external(),
+                Link::make($design)->label('Our website')->href(Brand::WEBSITE)->external(),
             ]);
     }
 
     /**
-     * One pricing plan: the Team card swaps its price with the toggle.
+     * One pricing plan: names are eyebrows, prices are display figures,
+     * neither enters the document outline. Every card carries a billing
+     * caption that flips with the toggle, and the Team card compares
+     * its monthly figure against the yearly one.
      */
     private static function plan(Design $design, string $name, ?string $price, string $blurb, array $points, bool $popular = false): Card
     {
-        $heading = Heading::make($design)->text($price ?? '$24/mo')->level(3);
+        $amount = self::price($price ?? '$24/mo', $price === null ? ['x-text' => "yearly ? '$20/mo' : '$24/mo'"] : []);
 
-        if ($price === null) {
-            $heading->attributes(['x-text' => "yearly ? '$240/yr' : '$24/mo'"]);
+        // Only the Team plan has a numeric yearly figure, so only it
+        // names the yearly total: $240 is twelve months at $20.
+        $yearlyCaption = $price === null ? 'Billed yearly · $240/yr' : 'Billed yearly';
+
+        $priceRow = $amount;
+
+        if ($popular) {
+            $priceRow = Inline::make($design)->space(Size::Sm)->children([
+                self::voice('struck', '$24/mo', ['x-show' => 'yearly', 'x-cloak' => '']),
+                $amount,
+            ]);
+        }
+
+        $blurbRow = Text::make($design)->text($blurb);
+
+        if ($popular) {
+            $blurbRow = Inline::make($design)->space(Size::Sm)->children([
+                $blurbRow,
+                Badge::make($design)->label('2 months free')->variant(BadgeVariant::Success)
+                    ->attributes(['x-show' => 'yearly', 'x-cloak' => '']),
+            ]);
         }
 
         $card = Card::make($design)
@@ -238,12 +324,16 @@ final class Landing
                 ->children([
                     $popular
                         ? Inline::make($design)->space(Size::Sm)->children([
-                            Heading::make($design)->text($name)->level(3),
+                            self::eyebrow($name),
                             Badge::make($design)->label('Popular')->variant(BadgeVariant::Success),
                         ])
-                        : Heading::make($design)->text($name)->level(3),
-                    $heading,
-                    Text::make($design)->text($blurb),
+                        : self::eyebrow($name),
+                    $priceRow,
+                    self::voice('note', 'Billed monthly', [
+                        'aria-live' => 'polite',
+                        'x-text' => "yearly ? '{$yearlyCaption}' : 'Billed monthly'",
+                    ]),
+                    $blurbRow,
                 ]))
             ->body(Stack::make($design)
                 ->space(Size::Sm)
@@ -251,12 +341,54 @@ final class Landing
                     fn (string $point): Text => Text::make($design)->text('· '.$point),
                     $points,
                 )))
-            ->footer(Button::make($design)
-                ->label($name === 'Enterprise' ? 'Talk to us' : 'Start free')
-                ->variant($popular ? ButtonVariant::Primary : ButtonVariant::Ghost)
-                ->attributes(['onclick' => "window.open('".self::WEBSITE."', '_blank', 'noopener')"]));
+            ->footer($popular
+                ? Brand::element(ComponentEnum::LINK)
+                    ->setContent($name === 'Enterprise' ? 'Talk to us' : 'Start free')
+                    ->setAttributes([
+                        'href' => Brand::WEBSITE,
+                        'target' => '_blank',
+                        'rel' => 'noopener noreferrer',
+                    ])
+                    ->setThemes(['brand' => 'cta'])
+                : Button::make($design)
+                    ->label($name === 'Enterprise' ? 'Talk to us' : 'Start free')
+                    ->variant(ButtonVariant::Ghost)
+                    ->attributes(['onclick' => "window.open('".Brand::WEBSITE."', '_blank', 'noopener')"]));
 
         return $card;
+    }
+
+    /**
+     * A themed paragraph from the shared type voice.
+     *
+     * @param  array<string, int|string>  $attributes
+     */
+    private static function voice(string $variant, string $text, array $attributes = []): MainBackendComponent
+    {
+        $line = Brand::element(ComponentEnum::PARAGRAPH)
+            ->setContent($text)
+            ->setThemes(['type' => $variant]);
+
+        return $attributes === [] ? $line : $line->setAttributes($attributes);
+    }
+
+    /**
+     * A section label in small caps, muted so the heading carries
+     * the weight. Never a heading: eyebrows stay out of the outline.
+     */
+    private static function eyebrow(string $text): MainBackendComponent
+    {
+        return self::voice('eyebrow', $text);
+    }
+
+    /**
+     * A plan price: display size without entering the document outline.
+     *
+     * @param  array<string, int|string>  $attributes
+     */
+    private static function price(string $text, array $attributes = []): MainBackendComponent
+    {
+        return self::voice('price', $text, $attributes);
     }
 
     /**

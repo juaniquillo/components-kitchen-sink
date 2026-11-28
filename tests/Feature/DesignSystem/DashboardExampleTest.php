@@ -92,6 +92,11 @@ it('paints charts from the design chart theme', function () {
         ->toContain('fill-blue-200')
         ->toContain('stroke-slate-300');
 
+    // The ladder holds: display H1 over small card titles.
+    expect($classic)
+        ->toContain('lg:text-5xl')
+        ->toContain('text-lg font-semibold');
+
     $soft = $this->get('/design-system/dashboard?design=soft')->assertOk()->getContent();
 
     expect($soft)
@@ -215,6 +220,8 @@ it('reads as an app, not a showcase page', function () {
         ->toContain('<div class="px-4 py-6"')
         ->toContain('max-w-6xl')
         ->toContain('id="dashboard-menu"')
+        ->toContain('acme-mark.svg')
+        ->toContain('Acme Studio')
         ->toContain('aria-label="Menu"')
         ->toContain('aria-haspopup="dialog"')
         ->toContain('aria-controls="dashboard-menu"')

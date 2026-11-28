@@ -11,5 +11,7 @@ it('hands the runtime build the app theme and the dark variant', function () {
         ->not->toBe('')
         ->toContain('@theme')
         ->toContain('@custom-variant dark')
-        ->toContain('--font-sans');
+        ->toContain('--font-sans')
+        ->toContain('--font-display')
+        ->toContain('--color-brand-600');
 });

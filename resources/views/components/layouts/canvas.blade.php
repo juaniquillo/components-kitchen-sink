@@ -10,6 +10,8 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>{{ $pageTitle }}</title>
 
+    @include('partials.fonts')
+
     @php
         // Same asset contract as the default layout, without the site nav:
         // the page renders like an app of its own instead of a page inside

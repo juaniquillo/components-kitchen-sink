@@ -34,6 +34,17 @@ it('serves the landing page with gallery and theme chrome only', function () {
         ->toContain('data-appearance="dark"')
         ->toContain('theme-switch__button');
 
+    // The hero leads with an eyebrow over a display H1 and a lead
+    // paragraph; sections do the same at H2.
+    // The feature glyphs live inside their headings: one element,
+    // the heading's ink, a single text node in the outline.
+    expect($xpath->query('//h3//span[contains(@class, "nav-icon--")]')->length)->toBe(3);
+
+    expect($html)
+        ->toContain('Invoicing, on autopilot')
+        ->toContain('tracking-widest')
+        ->toContain('Everything handled');
+
     // Every section renders.
     expect($html)
         ->toContain('Acme Studio 2.0 is live')
@@ -57,7 +68,7 @@ it('renders the landing page in every design', function () {
     $this->get('/design-system/landing?design=nope')->assertNotFound();
 });
 
-it('links out to the main website exactly twice', function () {
+it('links out to the main website four times', function () {
     $html = $this->get('/design-system/landing')->assertOk()->getContent();
 
     $dom = new DOMDocument;
@@ -67,15 +78,36 @@ it('links out to the main website exactly twice', function () {
 
     $outbound = $xpath->query('//a[@href="https://example.com"]');
 
-    expect($outbound->length)->toBe(2);
+    expect($outbound->length)->toBe(4);
 
     foreach ($outbound as $link) {
         expect($link->getAttribute('target'))->toBe('_blank')
             ->and($link->getAttribute('rel'))->toBe('noopener noreferrer');
     }
 
-    // The primary CTA stays inside the app: a button navigating home.
+    // The primary CTA stays inside the app.
     expect($html)->toContain(route('design-system.dashboard', ['design' => 'classic']));
+});
+
+it('wears the brand through the brand theme', function () {
+    $html = $this->get('/design-system/landing')->assertOk()->getContent();
+
+    $dom = new DOMDocument;
+    @$dom->loadHTML('<!DOCTYPE html><html><body>'.$html.'</body></html>');
+
+    $xpath = new DOMXPath($dom);
+
+    // The lockup mark, the hero wash and the footer accent resolve
+    // through the brand group, never hardcoded in a view.
+    expect($html)
+        ->toContain('acme-mark.svg')
+        ->toContain('from-brand-100/70')
+        ->toContain('bg-brand-600')
+        ->toContain('text-brand-700');
+
+    // The CTAs are real links: hero pair, popular plan, footer.
+    expect($xpath->query('//a[text()="See it live"]')->length)->toBe(1)
+        ->and($xpath->query('//a[text()="Our website"]')->length)->toBe(2);
 });
 
 it('previews the product with the revenue chart', function () {
@@ -98,15 +130,34 @@ it('previews the product with the revenue chart', function () {
 it('toggles pricing between monthly and yearly', function () {
     $html = $this->get('/design-system/landing')->assertOk()->getContent();
 
+    $dom = new DOMDocument;
+    @$dom->loadHTML('<!DOCTYPE html><html><body>'.$html.'</body></html>');
+
+    $xpath = new DOMXPath($dom);
+
     expect($html)
         ->toContain('x-data')
         ->toContain('yearly = true')
         ->toContain('x-bind:aria-pressed')
-        ->toContain("x-text=\"yearly ? '$240/yr' : '$24/mo'\"")
+        ->toContain('x-bind:class')
+        ->toContain('bg-black/5')
+        ->toContain("x-text=\"yearly ? '$20/mo' : '$24/mo'\"")
+        ->toContain('Billed monthly')
+        ->toContain('Billed yearly · $240/yr')
         ->toContain('Starter')
         ->toContain('Team')
         ->toContain('Enterprise')
         ->toContain('Popular');
+
+    // The mode change is visible everywhere, not just the price: the
+    // pressed button paints from the design theme, every card carries
+    // a live billing caption, and the Team card compares its figures.
+    expect($xpath->query('//*[@aria-live="polite"]')->length)->toBe(3)
+        ->and($xpath->query('//*[@x-show="yearly"]')->length)->toBe(2);
+
+    expect($html)
+        ->toContain('2 months free')
+        ->toContain('$24/mo');
 });
 
 it('answers five questions with one open', function () {
