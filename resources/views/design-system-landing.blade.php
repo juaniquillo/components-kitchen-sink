@@ -19,7 +19,7 @@
 
         <div class="mx-auto mt-24 max-w-3xl">{{ $faq }}</div>
 
-        <div class="mx-auto mt-24 max-w-xl">
+        <div class="mx-auto mt-24 max-w-xl scroll-mt-24" id="newsletter">
             @if (session('landing-notice'))
                 <p class="mb-4 rounded border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm text-emerald-700 dark:border-emerald-900 dark:bg-emerald-500/10 dark:text-emerald-300" role="status">
                     {{ session('landing-notice') }}

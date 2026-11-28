@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\DesignSystem\Examples;
 
 use App\DesignSystem\Brand;
+use Illuminate\Support\ViewErrorBag;
 use Juaniquillo\BackendComponents\Enums\ComponentEnum;
 use Juaniquillo\BackendComponents\Factories\ComponentFactory;
 use Juaniquillo\BackendComponents\Factories\LocalThemeComponentFactory;
@@ -19,6 +20,7 @@ use Juaniquillo\BackendDesignSystem\Components\Field;
 use Juaniquillo\BackendDesignSystem\Components\Form as FormComponent;
 use Juaniquillo\BackendDesignSystem\Components\Heading;
 use Juaniquillo\BackendDesignSystem\Components\Inline;
+use Juaniquillo\BackendDesignSystem\Components\Input;
 use Juaniquillo\BackendDesignSystem\Components\Link;
 use Juaniquillo\BackendDesignSystem\Components\Stack;
 use Juaniquillo\BackendDesignSystem\Components\Text;
@@ -97,29 +99,84 @@ final class Landing
             );
     }
 
-    public static function preview(Design $design): Card
+    /**
+     * The product preview as two cards, like the dashboard: trend and
+     * composition side by side, no legend. The donut's centre already
+     * names the total, so the card needs no label list.
+     */
+    public static function preview(Design $design): MainBackendComponent
     {
-        return Card::make($design)
-            ->title('Acme Studio')
+        $trend = Card::make($design)
+            ->title('Revenue by month')
             ->body(Chart::bars(
                 $design,
                 self::REVENUE,
                 self::MONTHS,
                 'Revenue by month, January to December',
+                [],
+                'h-56',
             ))
             ->footer(Inline::make($design)->space(Size::Sm)->children([
                 Badge::make($design)->label('Live')->variant(BadgeVariant::Success),
                 Text::make($design)->text('Updated just now'),
             ]));
+
+        $mix = Card::make($design)
+            ->title('Revenue by channel')
+            ->body(Chart::donut($design, Chart::CHANNELS, 'Revenue share by channel'))
+            ->footer(Badge::make($design)->label('Total €48.3k')->variant(BadgeVariant::Success));
+
+        return self::element($design, ComponentEnum::DIV)
+            ->setAttribute('class', 'grid gap-4 lg:grid-cols-3')
+            ->setContents([
+                self::element($design, ComponentEnum::DIV)
+                    ->setAttribute('class', 'min-w-0 lg:col-span-2')
+                    ->setContent($trend->component()),
+                self::element($design, ComponentEnum::DIV)
+                    ->setAttribute('class', 'min-w-0')
+                    ->setContent($mix->component()),
+            ]);
     }
 
+    /**
+     * The proof band: eyebrow, customer rows with glyphs, hairlines.
+     * One array drives rows, marks and names so they cannot drift;
+     * each client carries its own colour and voice from the type theme.
+     */
     public static function proof(Design $design): Stack
     {
+        $clients = [
+            ['name' => 'Meridian', 'logo' => 'meridian'],
+            ['name' => 'Foundry', 'logo' => 'foundry'],
+            ['name' => 'NorthLoop', 'logo' => 'northloop'],
+            ['name' => 'Copperline', 'logo' => 'copperline'],
+        ];
+
+        $rows = [];
+
+        foreach ($clients as $client) {
+            $mark = Brand::element(ComponentEnum::SPAN);
+
+            $rows[] = Brand::element(ComponentEnum::SPAN)
+                ->setThemes(['type' => ['client', 'client-'.$client['logo']]])
+                ->setContents([
+                    $mark
+                        ->setAttributes(['aria-hidden' => 'true'])
+                        ->setThemes(['type' => 'logo-'.$client['logo']]),
+                    self::voice('wordmark', $client['name']),
+                ]);
+        }
+
         return Stack::make($design)
-            ->space(Size::Sm)
+            ->space(Size::Md)
             ->attributes(['class' => 'text-center'])
             ->children([
-                Text::make($design)->text('Trusted by finance teams at Meridian, Foundry, Northloop and Copperline'),
+                Divider::make($design),
+                self::eyebrow('Trusted by finance teams at'),
+                Inline::make($design)
+                    ->space(Size::Lg)
+                    ->attributes(['class' => 'flex-wrap justify-center'])
+                    ->children($rows),
                 Divider::make($design),
             ]);
     }
@@ -252,22 +309,44 @@ final class Landing
             ]);
     }
 
-    public static function newsletter(Design $design): Card
+    /**
+     * The closing invitation: eyebrow, display heading, lead and the
+     * form itself. No card: the page is flat sections, and this one
+     * ends it. The #newsletter anchor and the flash live in the view.
+     */
+    public static function newsletter(Design $design): Stack
     {
-        return Card::make($design)
-            ->title('Get product updates')
-            ->body(FormComponent::make($design)
-                ->action(route('design-system.landing.subscribe'))
-                ->method('post')
-                ->csrf()
-                ->fields([
-                    Field::make($design)->label('Email')->input('newsletter-email')->required(),
-                    Checkbox::make($design)->name('updates')->label('Email me product updates'),
-                ])
-                ->actions(Brand::element(ComponentEnum::BUTTON)
-                    ->setContent('Notify me')
-                    ->setAttributes(['type' => 'submit'])
-                    ->setThemes(['brand' => 'cta'])));
+        $bag = session('errors');
+        $error = $bag instanceof ViewErrorBag ? $bag->first('newsletter-email') : null;
+
+        $old = old('newsletter-email');
+
+        return Stack::make($design)
+            ->space(Size::Md)
+            ->attributes(['class' => 'text-center'])
+            ->children([
+                self::eyebrow('Stay in the loop'),
+                Heading::make($design)->text('Get product updates')->level(2),
+                Text::make($design)->text('One short email when something ships. No noise, unsubscribe anytime.')->size(Size::Lg),
+                FormComponent::make($design)
+                    ->action(route('design-system.landing.subscribe'))
+                    ->method('post')
+                    ->csrf()
+                    ->attributes(['class' => 'mx-auto w-full max-w-md text-left'])
+                    ->fields([
+                        Field::make($design)->label('Email')->input(
+                            Input::make($design)->name('newsletter-email')->type('email')
+                                ->value(is_string($old) ? $old : null)
+                                ->required()
+                        )->required()->error(is_string($error) ? $error : null),
+                        Input::make($design)->name('design')->type('hidden')->value($design->key),
+                        Checkbox::make($design)->name('updates')->label('Email me product updates'),
+                    ])
+                    ->actions(Brand::element(ComponentEnum::BUTTON)
+                        ->setContent('Notify me')
+                        ->setAttributes(['type' => 'submit'])
+                        ->setThemes(['brand' => 'cta'])),
+            ]);
     }
 
     public static function footer(Design $design): Stack
@@ -402,7 +481,8 @@ final class Landing
     }
 
     /**
-     * A feature glyph: an icon mask painted with the page text colour.
+     * A feature glyph: an icon mask tinted with the brand pair, so it
+     * reads green on light cards and stays luminous on dark ones.
      */
     private static function glyph(Design $design, string $icon): MainBackendComponent
     {
@@ -414,7 +494,7 @@ final class Landing
 
         return $glyph
             ->setAttributes(['aria-hidden' => 'true'])
-            ->setThemes(['nav' => 'icon-'.$icon]);
+            ->setThemes(['nav' => 'icon-'.$icon, 'brand' => 'icon']);
     }
 
     /**

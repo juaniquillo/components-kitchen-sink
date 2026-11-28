@@ -23,13 +23,25 @@ use Juaniquillo\SvgBackendComponents\SvgComponentEnum;
 final class Chart
 {
     /**
+     * The channel mix both examples tell: one array so the slices and
+     * the legends cannot drift between pages.
+     *
+     * @var array<int, array{label: string, value: float}>
+     */
+    public const CHANNELS = [
+        ['label' => 'Direct', 'value' => 22.2],
+        ['label' => 'Partners', 'value' => 15.0],
+        ['label' => 'Referrals', 'value' => 11.1],
+    ];
+
+    /**
      * A twelve-column bar chart with a baseline and month labels.
      *
      * @param  array<int, float|int>  $values
      * @param  array<int, string>  $labels
      * @param  array<int, string>  $tooltips
      */
-    public static function bars(Design $design, array $values, array $labels, string $label, array $tooltips = []): SvgBackendComponent
+    public static function bars(Design $design, array $values, array $labels, string $label, array $tooltips = [], string $height = 'h-40'): SvgBackendComponent
     {
         $palette = self::palette($design);
         $max = max($values) ?: 1;
@@ -41,9 +53,9 @@ final class Chart
         $columns = [];
 
         foreach ($values as $index => $value) {
-            $height = max(2, (int) round($value / $max * 60));
+            $barHeight = max(2, (int) round($value / $max * 60));
 
-            $bar = SvgShape::rect($index * $step, $baseline - $height, $barWidth, $height)
+            $bar = SvgShape::rect($index * $step, $baseline - $barHeight, $barWidth, $barHeight)
                 ->setAttribute('class', ($index === $count - 1 ? $palette['accent'] : $palette['muted']).' transition duration-150 group-hover:brightness-110 group-hover:opacity-100 motion-reduce:transition-none')
                 ->setAttribute('opacity', $index === $count - 1 ? '1' : $palette['mutedOpacity'])
                 ->setAttribute('rx', 2);
@@ -78,7 +90,7 @@ final class Chart
             ->setXmlns()
             ->setViewBox(0, 0, 232, 96)
             ->setAttributes([
-                'class' => 'h-40 w-full',
+                'class' => $height.' w-full',
                 'role' => 'img',
                 'aria-label' => $label,
             ])

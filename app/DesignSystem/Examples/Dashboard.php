@@ -183,11 +183,7 @@ final class Dashboard
      */
     public static function channels(Design $design): Card
     {
-        $channels = [
-            ['label' => 'Direct', 'value' => 22.2],
-            ['label' => 'Partners', 'value' => 15.0],
-            ['label' => 'Referrals', 'value' => 11.1],
-        ];
+        $channels = Chart::CHANNELS;
 
         $total = array_sum(array_column($channels, 'value'));
 

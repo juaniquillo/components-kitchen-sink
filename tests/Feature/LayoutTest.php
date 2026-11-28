@@ -31,7 +31,8 @@ it('loads the brand fonts on both layouts', function () {
 
         expect($html)
             ->toContain('https://fonts.bunny.net/css?family=instrument-sans:400,500,600')
-            ->toContain('https://fonts.bunny.net/css?family=sora:600,700');
+            ->toContain('https://fonts.bunny.net/css?family=sora:500,600,700')
+            ->toContain('motion-reduce:scroll-auto');
     }
 });
 

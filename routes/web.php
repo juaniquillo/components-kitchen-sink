@@ -117,11 +117,27 @@ Route::get('design-system/landing', function (Request $request) {
 })->name('design-system.landing');
 
 Route::post('design-system/landing/subscribe', function (Request $request) {
-    $request->validate([
+    $designs = array_keys(config('backend-design-system.designs', []));
+    $design = (string) $request->input('design', 'classic');
+
+    if (! in_array($design, $designs, true)) {
+        $design = 'classic';
+    }
+
+    $validator = Validator::make($request->all(), [
         'newsletter-email' => ['required', 'email'],
     ]);
 
-    return back()->with('landing-notice', 'You are on the list. See you Thursday.');
+    // Both outcomes land on the newsletter anchor: the form sits far
+    // below the fold, and a redirect without a fragment strands the
+    // visitor at the top of the page.
+    $target = redirect()->to(route('design-system.landing', ['design' => $design]).'#newsletter');
+
+    if ($validator->fails()) {
+        return $target->withErrors($validator)->withInput();
+    }
+
+    return $target->with('landing-notice', 'You are on the list. See you Thursday.');
 })->name('design-system.landing.subscribe');
 
 Route::post('design-system/dashboard/invoice', function (Request $request) {

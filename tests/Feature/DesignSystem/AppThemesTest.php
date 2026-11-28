@@ -108,6 +108,7 @@ it('lines card footers up within a shared row', function () {
         expect($card['container'])
             ->toContain('flex-col')
             ->toContain('h-full')
+            ->and($card['body'])->toContain('my-auto')
             ->and($card['foot'])->toContain('mt-auto');
     }
 });
@@ -131,6 +132,6 @@ it('gives headings a ladder with display H1s and quiet kickers', function () {
 it('gives type a shared voice', function () {
     $type = (array) include resource_path('views/_themes/tailwind/type.blade.php');
 
-    expect($type)->toHaveKeys(['eyebrow', 'lead', 'price'])
+    expect($type)->toHaveKeys(['eyebrow', 'lead', 'price', 'wordmark', 'client', 'logo-meridian', 'logo-foundry', 'logo-northloop', 'logo-copperline', 'client-meridian', 'client-foundry', 'client-northloop', 'client-copperline'])
         ->and($type['eyebrow'])->toContain('uppercase');
 });

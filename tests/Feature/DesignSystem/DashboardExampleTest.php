@@ -331,6 +331,7 @@ it('covers keyboard tabs, empty states and bar tooltips', function () {
         ->toContain('x-on:keydown.arrow-right')
         ->toContain('x-on:keydown.home')
         ->toContain('January · €4.1k')
+        ->toContain('h-40 w-full')
         ->toContain("\$el.closest('dialog')?.close()");
 });
 
