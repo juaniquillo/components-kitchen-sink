@@ -28,6 +28,18 @@
     --color-accent-content: var(--color-neutral-800);
     --color-accent-foreground: var(--color-white);
 
+    --color-sink-50: #fffbeb;
+    --color-sink-100: #fef3c7;
+    --color-sink-200: #fde68a;
+    --color-sink-300: #fcd34d;
+    --color-sink-400: #fbbf24;
+    --color-sink-500: #f59e0b;
+    --color-sink-600: #d97706;
+    --color-sink-700: #b45309;
+    --color-sink-800: #92400e;
+    --color-sink-900: #78350f;
+    --color-sink-950: #451a03;
+
     --color-brand-50: #f0fdfa;
     --color-brand-100: #ccfbf1;
     --color-brand-200: #99f6e4;

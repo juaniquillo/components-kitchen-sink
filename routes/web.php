@@ -15,14 +15,27 @@ use App\DesignSystem\DesignSystemCollection;
 use App\DesignSystem\Examples\Dashboard;
 use App\DesignSystem\Examples\Landing;
 use App\Emails\EmailCollection;
+use App\Home\Home;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
 
-Route::get('/', function () {
+Route::get('/', function (Request $request) {
+    // The site chrome answers the theme toggle, so the taste of the
+    // package must too: base-dual keeps the zinc family while pairing
+    // every ink with its dark counterpart. Base would leave headings
+    // near-black in dark mode.
+    $resolved = DesignSwitch::resolve($request, 'base-dual');
 
-    return view('index');
+    $design = $resolved['design'];
+
+    return view('index')
+        ->with('hero', Home::hero($design))
+        ->with('taste', Home::taste($design))
+        ->with('counts', Home::counts($design))
+        ->with('explore', Home::explore($design))
+        ->with('footer', Home::footer($design));
 
 })->name('home');
 

@@ -28,9 +28,7 @@ class FluxUITables implements Component
             self::container([
                 self::basic(),
             ]),
-            self::container([
-                self::striped(),
-            ]),
+            self::striped(),
             self::container([
                 self::compact(),
             ]),

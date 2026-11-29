@@ -8,6 +8,7 @@ return [
     'eyebrow' => 'text-sm font-semibold uppercase tracking-widest opacity-70',
     'lead' => 'text-lg opacity-80',
     'price' => 'text-3xl font-bold tracking-tight',
+    'figure' => 'font-[family-name:var(--font-display)] text-4xl font-bold tabular-nums tracking-tight',
     'wordmark' => 'font-[family-name:var(--font-display)] text-lg',
     'client' => 'inline-flex items-center gap-1 opacity-60',
     'client-meridian' => 'text-sky-600 font-bold uppercase tracking-[0.2em] dark:text-sky-400',

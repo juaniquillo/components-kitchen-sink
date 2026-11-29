@@ -50,7 +50,7 @@ final class Brand
     /**
      * The lockup the examples share: mark plus wordmark.
      */
-    public static function lockup(): MainBackendComponent
+    public static function lockup(?string $label = 'Acme Studio'): MainBackendComponent
     {
         $word = self::brand(ComponentEnum::SPAN);
 
@@ -59,7 +59,7 @@ final class Brand
             ->setContents([
                 self::mark(),
                 $word
-                    ->setContent('Acme Studio')
+                    ->setContent($label)
                     ->setThemes(['brand' => 'wordmark']),
             ]);
     }
