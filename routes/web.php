@@ -21,12 +21,12 @@ use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
 
-Route::get('/', function (Request $request) {
+Route::get('/', function () {
     // The site chrome answers the theme toggle, so the taste of the
     // package must too: base-dual keeps the zinc family while pairing
     // every ink with its dark counterpart. Base would leave headings
     // near-black in dark mode.
-    $resolved = DesignSwitch::resolve($request, 'base-dual');
+    $resolved = DesignSwitch::resolve('base-dual');
 
     $design = $resolved['design'];
 
@@ -64,18 +64,12 @@ Route::get('components/{group}', function ($group) {
 
 })->name('component');
 
-Route::get('design-system', function (Request $request) {
-    $resolved = DesignSwitch::resolve($request, (string) config('backend-design-system.default', 'base'));
-
-    return view('design-system')
-        ->with('design', $resolved['design'])
-        ->with('designs', $resolved['designs'])
-        ->with('boxes', DesignSystemCollection::boxes());
-
-})->name('design-system');
-
 Route::get('design-system/dashboard', function (Request $request) {
-    $resolved = DesignSwitch::resolve($request, 'classic');
+    return redirect()->route('design-system.dashboard', ['design' => (string) $request->query('design', 'classic')], 301);
+});
+
+Route::get('design-system/{design}/dashboard', function (string $design) {
+    $resolved = DesignSwitch::resolve($design);
 
     $design = $resolved['design'];
 
@@ -100,7 +94,9 @@ Route::get('design-system/dashboard', function (Request $request) {
 
 })->name('design-system.dashboard');
 
-Route::post('design-system/dashboard/invite', function (Request $request) {
+Route::post('design-system/{design}/dashboard/invite', function (Request $request, string $design) {
+    DesignSwitch::resolve($design);
+
     $validated = $request->validate([
         'invite-email' => ['required', 'email'],
         'invite-role' => ['required', 'in:member,admin'],
@@ -110,7 +106,11 @@ Route::post('design-system/dashboard/invite', function (Request $request) {
 })->name('design-system.dashboard.invite');
 
 Route::get('design-system/landing', function (Request $request) {
-    $resolved = DesignSwitch::resolve($request, 'classic');
+    return redirect()->route('design-system.landing', ['design' => (string) $request->query('design', 'classic')], 301);
+});
+
+Route::get('design-system/{design}/landing', function (string $design) {
+    $resolved = DesignSwitch::resolve($design);
 
     $design = $resolved['design'];
 
@@ -129,13 +129,8 @@ Route::get('design-system/landing', function (Request $request) {
 
 })->name('design-system.landing');
 
-Route::post('design-system/landing/subscribe', function (Request $request) {
-    $designs = array_keys(config('backend-design-system.designs', []));
-    $design = (string) $request->input('design', 'classic');
-
-    if (! in_array($design, $designs, true)) {
-        $design = 'classic';
-    }
+Route::post('design-system/{design}/landing/subscribe', function (Request $request, string $design) {
+    DesignSwitch::resolve($design);
 
     $validator = Validator::make($request->all(), [
         'newsletter-email' => ['required', 'email'],
@@ -153,7 +148,25 @@ Route::post('design-system/landing/subscribe', function (Request $request) {
     return $target->with('landing-notice', 'You are on the list. See you Thursday.');
 })->name('design-system.landing.subscribe');
 
-Route::post('design-system/dashboard/invoice', function (Request $request) {
+// The gallery registers last: its optional {design} must not swallow
+// the dashboard and landing routes above.
+Route::get('design-system/{design?}', function (Request $request, ?string $design = null) {
+    if ($design === null && $request->query('design') !== null) {
+        return redirect()->route('design-system', ['design' => (string) $request->query('design')], 301);
+    }
+
+    $resolved = DesignSwitch::resolve($design ?? (string) config('backend-design-system.default', 'base'));
+
+    return view('design-system')
+        ->with('design', $resolved['design'])
+        ->with('designs', $resolved['designs'])
+        ->with('boxes', DesignSystemCollection::boxes());
+
+})->name('design-system');
+
+Route::post('design-system/{design}/dashboard/invoice', function (Request $request, string $design) {
+    DesignSwitch::resolve($design);
+
     $validated = $request->validate([
         'invoice-client' => ['required', 'string', 'max:255'],
         'invoice-amount' => ['nullable', 'numeric'],

@@ -328,7 +328,7 @@ final class Dashboard
         return Card::make($design)
             ->title('Invite a teammate')
             ->body(FormComponent::make($design)
-                ->action(route('design-system.dashboard.invite'))
+                ->action(route('design-system.dashboard.invite', ['design' => $design->key]))
                 ->method('post')
                 ->csrf()
                 ->fields([
@@ -376,7 +376,7 @@ final class Dashboard
             ->id('new-invoice')
             ->title('New invoice')
             ->body(FormComponent::make($design)
-                ->action(route('design-system.dashboard.invoice'))
+                ->action(route('design-system.dashboard.invoice', ['design' => $design->key]))
                 ->method('post')
                 ->csrf()
                 ->attributes(['id' => 'new-invoice-form'])

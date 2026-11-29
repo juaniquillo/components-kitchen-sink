@@ -127,7 +127,7 @@ it('gives every box its own container options', function () {
 });
 
 it('wires the interactive boxes without script', function () {
-    $html = $this->get('/design-system?design=soft')->assertOk()->getContent();
+    $html = $this->get('/design-system/soft')->assertOk()->getContent();
 
     $dom = new DOMDocument;
     @$dom->loadHTML('<!DOCTYPE html><html><body>'.$html.'</body></html>');
@@ -168,7 +168,7 @@ it('wires the interactive boxes without script', function () {
 });
 
 it('passes per-item attributes through to the markup', function () {
-    $html = $this->get('/design-system?design=soft')->assertOk()->getContent();
+    $html = $this->get('/design-system/soft')->assertOk()->getContent();
 
     $dom = new DOMDocument;
     @$dom->loadHTML('<!DOCTYPE html><html><body>'.$html.'</body></html>');
@@ -209,7 +209,7 @@ it('renders the gallery in every design', function () {
     ];
 
     foreach ($expectations as $design => $token) {
-        $html = $this->get('/design-system?design='.$design)
+        $html = $this->get('/design-system/'.$design)
             ->assertOk()
             ->getContent();
 

@@ -36,7 +36,7 @@ use RuntimeException;
  * A promotion page, not an app shell: no nav, no switchers, just a hero
  * with a product preview, proof, features, pricing with a billing toggle,
  * an FAQ accordion, a newsletter form and a footer with one outbound
- * link. Designs switch through ?design= like the dashboard.
+ * link. Designs switch through /design-system/{design} like the dashboard.
  */
 final class Landing
 {
@@ -329,7 +329,7 @@ final class Landing
                 Heading::make($design)->text('Get product updates')->level(2),
                 Text::make($design)->text('One short email when something ships. No noise, unsubscribe anytime.')->size(Size::Lg),
                 FormComponent::make($design)
-                    ->action(route('design-system.landing.subscribe'))
+                    ->action(route('design-system.landing.subscribe', ['design' => $design->key]))
                     ->method('post')
                     ->csrf()
                     ->attributes(['class' => 'mx-auto w-full max-w-md text-left'])
@@ -339,7 +339,6 @@ final class Landing
                                 ->value(is_string($old) ? $old : null)
                                 ->required()
                         )->required()->error(is_string($error) ? $error : null),
-                        Input::make($design)->name('design')->type('hidden')->value($design->key),
                         Checkbox::make($design)->name('updates')->label('Email me product updates'),
                     ])
                     ->actions(Brand::element(ComponentEnum::BUTTON)

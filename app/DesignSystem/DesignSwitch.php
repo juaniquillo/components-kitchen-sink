@@ -4,22 +4,22 @@ declare(strict_types=1);
 
 namespace App\DesignSystem;
 
-use Illuminate\Http\Request;
 use Juaniquillo\BackendDesignSystem\Designs\Design;
 
 /**
- * Shared design resolution for the gallery and the dashboard preview.
+ * Shared design resolution for the gallery and the example pages.
  *
- * The package binds one design, resolved from the configured default, so
+ * The package binds one design, resolved from the given key, so
  * switching means setting the default before the binding is first
- * resolved. Both routes go through here so they cannot drift apart.
+ * resolved. All routes go through here so they cannot drift apart.
+ * Unknown keys 404.
  */
 final class DesignSwitch
 {
     /**
      * @return array{design: Design, designs: array<int, array{key: string, label: string}>, key: string}
      */
-    public static function resolve(Request $request, string $fallback): array
+    public static function resolve(string $design): array
     {
         $designs = collect(config('backend-design-system.designs', []))
             ->map(fn (array $definition, string $key): array => [
@@ -29,19 +29,17 @@ final class DesignSwitch
             ->values()
             ->all();
 
-        $key = (string) $request->query('design', $fallback);
-
-        if (! collect($designs)->contains('key', $key)) {
+        if (! collect($designs)->contains('key', $design)) {
             abort(404);
         }
 
-        config(['backend-design-system.default' => $key]);
+        config(['backend-design-system.default' => $design]);
         app()->forgetInstance(Design::class);
 
         return [
             'design' => app(Design::class),
             'designs' => $designs,
-            'key' => $key,
+            'key' => $design,
         ];
     }
 }

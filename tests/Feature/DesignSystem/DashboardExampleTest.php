@@ -7,7 +7,9 @@ use App\DesignSystem\DesignSystemCollection;
 use Juaniquillo\BackendDesignSystem\Designs\Design;
 
 it('serves the dashboard in the classic design by default', function () {
-    $html = $this->get('/design-system/dashboard')->assertOk()->getContent();
+    $this->get('/design-system/dashboard')->assertRedirect('/design-system/classic/dashboard');
+
+    $html = $this->get('/design-system/classic/dashboard')->assertOk()->getContent();
 
     expect($html)
         ->toContain('Overview')
@@ -29,7 +31,7 @@ it('renders the dashboard in every design', function () {
     ];
 
     foreach ($expectations as $design => $token) {
-        $html = $this->get('/design-system/dashboard?design='.$design)
+        $html = $this->get('/design-system/'.$design.'/dashboard')
             ->assertOk()
             ->getContent();
 
@@ -38,11 +40,11 @@ it('renders the dashboard in every design', function () {
 });
 
 it('404s on an unknown dashboard design', function () {
-    $this->get('/design-system/dashboard?design=nope')->assertNotFound();
+    $this->get('/design-system/nope/dashboard')->assertNotFound();
 });
 
 it('charts revenue with accessible SVGs', function () {
-    $html = $this->get('/design-system/dashboard')->assertOk()->getContent();
+    $html = $this->get('/design-system/classic/dashboard')->assertOk()->getContent();
 
     $dom = new DOMDocument;
     @$dom->loadHTML('<!DOCTYPE html><html><body>'.$html.'</body></html>');
@@ -84,7 +86,7 @@ it('charts revenue with accessible SVGs', function () {
 });
 
 it('paints charts from the design chart theme', function () {
-    $classic = $this->get('/design-system/dashboard?design=classic')->assertOk()->getContent();
+    $classic = $this->get('/design-system/classic/dashboard')->assertOk()->getContent();
 
     expect($classic)
         ->toContain('fill-blue-600')
@@ -97,7 +99,7 @@ it('paints charts from the design chart theme', function () {
         ->toContain('lg:text-5xl')
         ->toContain('text-lg font-semibold');
 
-    $soft = $this->get('/design-system/dashboard?design=soft')->assertOk()->getContent();
+    $soft = $this->get('/design-system/soft/dashboard')->assertOk()->getContent();
 
     expect($soft)
         ->toContain('fill-indigo-600')
@@ -105,7 +107,7 @@ it('paints charts from the design chart theme', function () {
 
     // Bundled designs ship no chart theme, so the charts fall back to
     // the card's text colour.
-    $dual = $this->get('/design-system/dashboard?design=base-dual')->assertOk()->getContent();
+    $dual = $this->get('/design-system/base-dual/dashboard')->assertOk()->getContent();
 
     expect($dual)
         ->toContain('fill-current')
@@ -114,7 +116,7 @@ it('paints charts from the design chart theme', function () {
 });
 
 it('pairs the bar chart with a channel donut', function () {
-    $html = $this->get('/design-system/dashboard')->assertOk()->getContent();
+    $html = $this->get('/design-system/classic/dashboard')->assertOk()->getContent();
 
     $dom = new DOMDocument;
     @$dom->loadHTML('<!DOCTYPE html><html><body>'.$html.'</body></html>');
@@ -137,17 +139,17 @@ it('pairs the bar chart with a channel donut', function () {
 });
 
 it('paints the donut from the design chart theme', function () {
-    $classic = $this->get('/design-system/dashboard?design=classic')->assertOk()->getContent();
+    $classic = $this->get('/design-system/classic/dashboard')->assertOk()->getContent();
 
     expect($classic)->toContain('stroke-blue-600');
 
-    $soft = $this->get('/design-system/dashboard?design=soft')->assertOk()->getContent();
+    $soft = $this->get('/design-system/soft/dashboard')->assertOk()->getContent();
 
     expect($soft)->toContain('stroke-indigo-600');
 
     // Bundled designs ship no chart theme, so the donut falls back to
     // the card's text colour.
-    $dual = $this->get('/design-system/dashboard?design=base-dual')->assertOk()->getContent();
+    $dual = $this->get('/design-system/base-dual/dashboard')->assertOk()->getContent();
 
     expect($dual)
         ->toContain('stroke-current')
@@ -155,7 +157,7 @@ it('paints the donut from the design chart theme', function () {
 });
 
 it('wires the invoice tabs as a real tablist', function () {
-    $html = $this->get('/design-system/dashboard')->assertOk()->getContent();
+    $html = $this->get('/design-system/classic/dashboard')->assertOk()->getContent();
 
     $dom = new DOMDocument;
     @$dom->loadHTML('<!DOCTYPE html><html><body>'.$html.'</body></html>');
@@ -192,7 +194,10 @@ it('wires the invoice tabs as a real tablist', function () {
 });
 
 it('reads as an app, not a showcase page', function () {
-    $html = $this->get('/design-system/dashboard')->assertOk()->getContent();
+    $this->get('/design-system/dashboard')->assertRedirect('/design-system/classic/dashboard');
+    $this->get('/design-system/dashboard?design=soft')->assertRedirect('/design-system/soft/dashboard');
+
+    $html = $this->get('/design-system/classic/dashboard')->assertOk()->getContent();
 
     $dom = new DOMDocument;
     @$dom->loadHTML('<!DOCTYPE html><html><body>'.$html.'</body></html>');
@@ -210,7 +215,7 @@ it('reads as an app, not a showcase page', function () {
 
     expect($current)->toBeInstanceOf(DOMElement::class)
         ->and(trim($current->textContent))->toBe('Overview')
-        ->and($xpath->query('//a[contains(@href, "design-system?design=")]')->length)->toBeGreaterThan(0)
+        ->and($xpath->query('//header//a[contains(@href, "/design-system/")]')->length)->toBeGreaterThan(0)
         ->and($xpath->query('//aside//a//span[contains(@class, "nav-icon--overview")]')->length)->toBe(1)
         ->and($xpath->query('//aside//a//span[contains(@class, "nav-icon--settings")]')->length)->toBe(1);
 
@@ -244,7 +249,7 @@ it('reads as an app, not a showcase page', function () {
 });
 
 it('builds the shell from design links and labels each switcher', function () {
-    $html = $this->get('/design-system/dashboard')->assertOk()->getContent();
+    $html = $this->get('/design-system/classic/dashboard')->assertOk()->getContent();
 
     $dom = new DOMDocument;
     @$dom->loadHTML('<!DOCTYPE html><html><body>'.$html.'</body></html>');
@@ -269,7 +274,7 @@ it('builds the shell from design links and labels each switcher', function () {
 });
 
 it('opens the invoice dialog without script', function () {
-    $html = $this->get('/design-system/dashboard')->assertOk()->getContent();
+    $html = $this->get('/design-system/classic/dashboard')->assertOk()->getContent();
 
     $dom = new DOMDocument;
     @$dom->loadHTML('<!DOCTYPE html><html><body>'.$html.'</body></html>');
@@ -299,7 +304,7 @@ it('opens the invoice dialog without script', function () {
 });
 
 it('equips the invoices card with a toolbar and pagination', function () {
-    $html = $this->get('/design-system/dashboard')->assertOk()->getContent();
+    $html = $this->get('/design-system/classic/dashboard')->assertOk()->getContent();
 
     $dom = new DOMDocument;
     @$dom->loadHTML('<!DOCTYPE html><html><body>'.$html.'</body></html>');
@@ -316,7 +321,7 @@ it('equips the invoices card with a toolbar and pagination', function () {
 });
 
 it('covers keyboard tabs, empty states and bar tooltips', function () {
-    $html = $this->get('/design-system/dashboard')->assertOk()->getContent();
+    $html = $this->get('/design-system/classic/dashboard')->assertOk()->getContent();
 
     $dom = new DOMDocument;
     @$dom->loadHTML('<!DOCTYPE html><html><body>'.$html.'</body></html>');
@@ -337,7 +342,7 @@ it('covers keyboard tabs, empty states and bar tooltips', function () {
 
 it('styles the tablist from the active design', function () {
     foreach (['base', 'base-dual', 'classic', 'soft'] as $key) {
-        $html = $this->get('/design-system/dashboard?design='.$key)->assertOk()->getContent();
+        $html = $this->get('/design-system/'.$key.'/dashboard')->assertOk()->getContent();
 
         $dom = new DOMDocument;
         @$dom->loadHTML('<!DOCTYPE html><html><body>'.$html.'</body></html>');
@@ -359,15 +364,15 @@ it('styles the tablist from the active design', function () {
 });
 
 it('gives classic its own canvas', function () {
-    $classic = $this->get('/design-system/dashboard')->assertOk()->getContent();
+    $classic = $this->get('/design-system/classic/dashboard')->assertOk()->getContent();
 
     expect($classic)->toContain('<body class="font-sans antialiased bg-slate-100 dark:bg-slate-900');
 
-    $soft = $this->get('/design-system/dashboard?design=soft')->assertOk()->getContent();
+    $soft = $this->get('/design-system/soft/dashboard')->assertOk()->getContent();
 
     expect($soft)->toContain('<body class="font-sans antialiased bg-zinc-100 dark:bg-zinc-900');
 
-    $gallery = $this->get('/design-system?design=classic')->assertOk()->getContent();
+    $gallery = $this->get('/design-system/classic')->assertOk()->getContent();
 
     expect($gallery)->toContain('<div class="bg-slate-100 dark:bg-slate-900 p-sm">');
 
@@ -398,28 +403,28 @@ it('renders every box example in every design', function () {
 });
 
 it('sends invites and creates invoices without a 405', function () {
-    $html = $this->get('/design-system/dashboard')->assertOk()->getContent();
+    $html = $this->get('/design-system/classic/dashboard')->assertOk()->getContent();
 
     expect($html)
-        ->toContain(route('design-system.dashboard.invite'))
-        ->toContain(route('design-system.dashboard.invoice'))
+        ->toContain(route('design-system.dashboard.invite', ['design' => 'classic']))
+        ->toContain(route('design-system.dashboard.invoice', ['design' => 'classic']))
         ->toContain('name="_token"');
 
-    $this->post(route('design-system.dashboard.invite'), [
+    $this->post(route('design-system.dashboard.invite', ['design' => 'classic']), [
         'invite-email' => 'sam@example.com',
         'invite-role' => 'member',
     ])
         ->assertRedirect()
         ->assertSessionHas('dashboard-notice', 'Invite sent to sam@example.com.');
 
-    $this->post(route('design-system.dashboard.invoice'), [
+    $this->post(route('design-system.dashboard.invoice', ['design' => 'classic']), [
         'invoice-client' => 'Acme',
         'invoice-amount' => '120.50',
     ])
         ->assertRedirect()
         ->assertSessionHas('dashboard-notice', 'Invoice for Acme created.');
 
-    $this->post(route('design-system.dashboard.invite'), [
+    $this->post(route('design-system.dashboard.invite', ['design' => 'classic']), [
         'invite-email' => 'not-an-email',
         'invite-role' => 'member',
     ])->assertSessionHasErrors('invite-email');
@@ -427,13 +432,13 @@ it('sends invites and creates invoices without a 405', function () {
 
 it('shows the dashboard flash after a demo submit', function () {
     $this
-        ->post(route('design-system.dashboard.invite'), [
+        ->post(route('design-system.dashboard.invite', ['design' => 'classic']), [
             'invite-email' => 'sam@example.com',
             'invite-role' => 'member',
         ])
         ->assertRedirect();
 
-    $html = $this->get('/design-system/dashboard')->assertOk()->getContent();
+    $html = $this->get('/design-system/classic/dashboard')->assertOk()->getContent();
 
     expect($html)->toContain('Invite sent to sam@example.com.');
 });

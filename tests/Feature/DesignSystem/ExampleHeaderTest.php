@@ -19,7 +19,7 @@ function exampleHeader(string $html): DOMElement
 }
 
 it('shares one header across the examples', function () {
-    foreach (['/design-system/dashboard', '/design-system/landing'] as $page) {
+    foreach (['/design-system/classic/dashboard', '/design-system/classic/landing'] as $page) {
         $html = $this->get($page)->assertOk()->getContent();
 
         $dom = new DOMDocument;
@@ -35,20 +35,20 @@ it('shares one header across the examples', function () {
             ->toContain('>Design<')
             ->toContain('>Theme<')
             ->toContain('data-appearance-group')
-            ->and($xpath->query('//header//a[contains(@href, "design-system?design=")]')->length)->toBeGreaterThan(0)
+            ->and($xpath->query('//header//a[contains(@href, "/design-system/classic")]')->length)->toBeGreaterThan(0)
             ->and($xpath->query('//header//*[@data-appearance]')->length)->toBe(3);
     }
 });
 
 it('points the landing switcher at the landing page', function () {
-    $html = $this->get('/design-system/landing?design=soft')->assertOk()->getContent();
+    $html = $this->get('/design-system/soft/landing')->assertOk()->getContent();
 
     $dom = new DOMDocument;
     @$dom->loadHTML('<!DOCTYPE html><html><body>'.$html.'</body></html>');
 
     $xpath = new DOMXPath($dom);
 
-    expect($xpath->query('//header//a[contains(@href, "design-system/landing")]')->length)->toBeGreaterThan(0)
+    expect($xpath->query('//header//a[contains(@href, "design-system/soft/landing")]')->length)->toBeGreaterThan(0)
         ->and($xpath->query('//header//a[contains(@href, "design-system/dashboard")]')->length)->toBe(0);
 });
 
@@ -67,8 +67,8 @@ it('keeps the example toggle identical to the dashboard toggle', function () {
         return $found;
     };
 
-    $dashboard = $headers($this->get('/design-system/dashboard')->assertOk()->getContent());
-    $landing = $headers($this->get('/design-system/landing')->assertOk()->getContent());
+    $dashboard = $headers($this->get('/design-system/classic/dashboard')->assertOk()->getContent());
+    $landing = $headers($this->get('/design-system/classic/landing')->assertOk()->getContent());
 
     expect($dashboard)->toHaveCount(3)
         ->and($landing)->toBe($dashboard);

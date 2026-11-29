@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 it('serves the landing page with gallery and theme chrome only', function () {
-    $html = $this->get('/design-system/landing')->assertOk()->getContent();
+    $html = $this->get('/design-system/classic/landing')->assertOk()->getContent();
 
     $dom = new DOMDocument;
     @$dom->loadHTML('<!DOCTYPE html><html><body>'.$html.'</body></html>');
@@ -100,16 +100,16 @@ it('serves the landing page with gallery and theme chrome only', function () {
 
 it('renders the landing page in every design', function () {
     foreach (['base', 'base-dark', 'base-dual', 'classic', 'soft'] as $design) {
-        $html = $this->get('/design-system/landing?design='.$design)->assertOk()->getContent();
+        $html = $this->get('/design-system/'.$design.'/landing')->assertOk()->getContent();
 
         expect($html)->toContain('Invoices that pay themselves');
     }
 
-    $this->get('/design-system/landing?design=nope')->assertNotFound();
+    $this->get('/design-system/nope/landing')->assertNotFound();
 });
 
 it('links out to the main website four times', function () {
-    $html = $this->get('/design-system/landing')->assertOk()->getContent();
+    $html = $this->get('/design-system/classic/landing')->assertOk()->getContent();
 
     $dom = new DOMDocument;
     @$dom->loadHTML('<!DOCTYPE html><html><body>'.$html.'</body></html>');
@@ -130,7 +130,7 @@ it('links out to the main website four times', function () {
 });
 
 it('wears the brand through the brand theme', function () {
-    $html = $this->get('/design-system/landing')->assertOk()->getContent();
+    $html = $this->get('/design-system/classic/landing')->assertOk()->getContent();
 
     $dom = new DOMDocument;
     @$dom->loadHTML('<!DOCTYPE html><html><body>'.$html.'</body></html>');
@@ -151,7 +151,7 @@ it('wears the brand through the brand theme', function () {
 });
 
 it('previews the product with trend and composition side by side', function () {
-    $html = $this->get('/design-system/landing')->assertOk()->getContent();
+    $html = $this->get('/design-system/classic/landing')->assertOk()->getContent();
 
     $dom = new DOMDocument;
     @$dom->loadHTML('<!DOCTYPE html><html><body>'.$html.'</body></html>');
@@ -185,7 +185,7 @@ it('previews the product with trend and composition side by side', function () {
 });
 
 it('invites the newsletter without a card', function () {
-    $html = $this->get('/design-system/landing')->assertOk()->getContent();
+    $html = $this->get('/design-system/classic/landing')->assertOk()->getContent();
 
     $dom = new DOMDocument;
     @$dom->loadHTML('<!DOCTYPE html><html><body>'.$html.'</body></html>');
@@ -200,7 +200,7 @@ it('invites the newsletter without a card', function () {
 });
 
 it('toggles pricing between monthly and yearly', function () {
-    $html = $this->get('/design-system/landing')->assertOk()->getContent();
+    $html = $this->get('/design-system/classic/landing')->assertOk()->getContent();
 
     $dom = new DOMDocument;
     @$dom->loadHTML('<!DOCTYPE html><html><body>'.$html.'</body></html>');
@@ -233,7 +233,7 @@ it('toggles pricing between monthly and yearly', function () {
 });
 
 it('answers five questions with one open', function () {
-    $html = $this->get('/design-system/landing')->assertOk()->getContent();
+    $html = $this->get('/design-system/classic/landing')->assertOk()->getContent();
 
     $dom = new DOMDocument;
     @$dom->loadHTML('<!DOCTYPE html><html><body>'.$html.'</body></html>');
@@ -246,19 +246,17 @@ it('answers five questions with one open', function () {
 });
 
 it('subscribes without a 405', function () {
-    $html = $this->get('/design-system/landing')->assertOk()->getContent();
+    $html = $this->get('/design-system/classic/landing')->assertOk()->getContent();
 
     expect($html)
-        ->toContain(route('design-system.landing.subscribe'))
+        ->toContain(route('design-system.landing.subscribe', ['design' => 'classic']))
         ->toContain('name="_token"')
         ->toContain('name="newsletter-email"')
-        ->toContain('name="design"')
         ->toContain('id="newsletter"')
         ->toContain('scroll-mt-24');
 
-    $response = $this->post(route('design-system.landing.subscribe'), [
+    $response = $this->post(route('design-system.landing.subscribe', ['design' => 'soft']), [
         'newsletter-email' => 'sam@example.com',
-        'design' => 'soft',
     ]);
 
     $response
@@ -268,28 +266,25 @@ it('subscribes without a 405', function () {
     // The form sits far below the fold: both outcomes land back on
     // its anchor, with the design preserved.
     expect($response->headers->get('Location'))
-        ->toContain('design=soft')
-        ->toContain('#newsletter');
+        ->toContain('/design-system/soft/landing#newsletter');
 
-    $this->post(route('design-system.landing.subscribe'), [
+    $this->post(route('design-system.landing.subscribe', ['design' => 'classic']), [
         'newsletter-email' => 'not-an-email',
     ])->assertSessionHasErrors('newsletter-email');
 });
 
 it('lands on the newsletter with the error after a bad submit', function () {
-    $response = $this->post(route('design-system.landing.subscribe'), [
+    $response = $this->post(route('design-system.landing.subscribe', ['design' => 'soft']), [
         'newsletter-email' => 'not-an-email',
-        'design' => 'soft',
     ]);
 
     $response->assertRedirect();
     $response->assertSessionHasErrors('newsletter-email');
 
     expect($response->headers->get('Location'))
-        ->toContain('design=soft')
-        ->toContain('#newsletter');
+        ->toContain('/design-system/soft/landing#newsletter');
 
-    $html = $this->get('/design-system/landing?design=soft')->assertOk()->getContent();
+    $html = $this->get('/design-system/soft/landing')->assertOk()->getContent();
 
     expect($html)
         ->toContain('must be a valid email address')
@@ -298,12 +293,12 @@ it('lands on the newsletter with the error after a bad submit', function () {
 
 it('shows the subscribe flash after a demo submit', function () {
     $this
-        ->post(route('design-system.landing.subscribe'), [
+        ->post(route('design-system.landing.subscribe', ['design' => 'classic']), [
             'newsletter-email' => 'sam@example.com',
         ])
         ->assertRedirect();
 
-    $html = $this->get('/design-system/landing')->assertOk()->getContent();
+    $html = $this->get('/design-system/classic/landing')->assertOk()->getContent();
 
     expect($html)->toContain('You are on the list. See you Thursday.');
 });

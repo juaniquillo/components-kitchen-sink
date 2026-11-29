@@ -23,13 +23,13 @@ it('shows the theme switch as labelled icon buttons', function () {
 });
 
 it('shows the theme switch on the canvas dashboard', function () {
-    $html = $this->get('/design-system/dashboard')->assertOk()->getContent();
+    $html = $this->get('/design-system/classic/dashboard')->assertOk()->getContent();
 
     expect($html)->toContain('data-appearance-group');
 });
 
 it('shows the theme switch on the canvas landing page', function () {
-    $html = $this->get('/design-system/landing')->assertOk()->getContent();
+    $html = $this->get('/design-system/classic/landing')->assertOk()->getContent();
 
     expect($html)->toContain('data-appearance-group');
 });
@@ -47,8 +47,8 @@ it('shows the theme switch on a page with replaced assets', function () {
 it('keeps the switch identical on every design', function () {
     // The toggle is page chrome, not a design component: the classic and
     // soft buttons must render byte-identical classes.
-    $classic = $this->get('/design-system/dashboard?design=classic')->assertOk()->getContent();
-    $soft = $this->get('/design-system/dashboard?design=soft')->assertOk()->getContent();
+    $classic = $this->get('/design-system/classic/dashboard')->assertOk()->getContent();
+    $soft = $this->get('/design-system/soft/dashboard')->assertOk()->getContent();
 
     $classes = function (string $html): array {
         $dom = new DOMDocument;

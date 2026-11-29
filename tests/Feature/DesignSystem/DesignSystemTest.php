@@ -12,7 +12,7 @@ it('serves the design system page', function () {
 });
 
 it('lists the bundled designs and marks the requested one', function () {
-    $html = $this->get('/design-system?design=base-dual')->getContent();
+    $html = $this->get('/design-system/base-dual')->getContent();
 
     $dom = new DOMDocument;
     @$dom->loadHTML('<!DOCTYPE html><html><body>'.$html.'</body></html>');
@@ -21,29 +21,35 @@ it('lists the bundled designs and marks the requested one', function () {
 
     $labels = [];
 
-    // The dashboard link carries a design too, so the query scopes to the
-    // switcher chips rather than every link with a design parameter.
-    foreach ($xpath->query('//a[contains(@href, "design-system?design=")]') as $link) {
+    // The dashboard and landing links carry a design too, so the query
+    // scopes to the switcher chips rather than every design link.
+    foreach ($xpath->query('//a[contains(@href, "/design-system/") and not(contains(@href, "/dashboard")) and not(contains(@href, "/landing"))]') as $link) {
         $labels[] = trim($link->textContent);
     }
 
     expect($labels)->toBe(['Base', 'Base Dark', 'Base Dual', 'Classic', 'Soft']);
 
-    $active = $xpath->query('//a[contains(@href, "design=base-dual")]')->item(0);
+    $active = $xpath->query('//a[contains(@href, "/design-system/base-dual")]')->item(0);
 
     expect($active)->toBeInstanceOf(DOMElement::class)
         ->and($active->getAttribute('aria-current'))->toBe('page')
         ->and($active->getAttribute('class'))->toContain('nav-item');
 });
 
-it('switches designs through the query string', function () {
-    $this->get('/design-system?design=base')->assertOk();
-    $this->get('/design-system?design=base-dark')->assertOk();
-    $this->get('/design-system?design=base-dual')->assertOk();
+it('switches designs through the path', function () {
+    $this->get('/design-system/base')->assertOk();
+    $this->get('/design-system/base-dark')->assertOk();
+    $this->get('/design-system/base-dual')->assertOk();
+});
+
+it('redirects the old query-string addresses', function () {
+    $this->get('/design-system?design=classic')->assertRedirect('/design-system/classic');
+    $this->get('/design-system/dashboard')->assertRedirect('/design-system/classic/dashboard');
+    $this->get('/design-system/landing')->assertRedirect('/design-system/classic/landing');
 });
 
 it('rejects unknown designs', function () {
-    $this->get('/design-system?design=nope')->assertNotFound();
+    $this->get('/design-system/nope')->assertNotFound();
 });
 
 it('keeps the gallery addressable for assistive technology', function () {
