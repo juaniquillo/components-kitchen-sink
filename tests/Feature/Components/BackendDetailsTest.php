@@ -11,11 +11,11 @@ it('has the correct NAME constant', function () {
 });
 
 it('returns 4 details variants', function () {
-    expect(BackendDetails::list())->toHaveCount(4);
+    expect((new BackendDetails)->items())->toHaveCount(4);
 });
 
 it('returns the group options', function () {
-    $options = BackendDetails::options();
+    $options = (new BackendDetails)->options();
 
     expect($options->container->disableFlex)->toBeFalse()
         ->and($options->container->flexColumn)->toBeTrue()

@@ -6,6 +6,7 @@ namespace App\Components\Groups\Svg;
 
 use App\Components\Contracts\Component;
 use App\Components\Options\GroupOptions;
+use App\Showcase\Concerns\IsGroup;
 use Juaniquillo\BaseBackendComponent\Contracts\BackendComponent;
 use Juaniquillo\SvgBackendComponents\Factories\SvgComponentFactory;
 use Juaniquillo\SvgBackendComponents\Factories\SvgLocalThemeComponentFactory;
@@ -14,9 +15,11 @@ use Juaniquillo\SvgBackendComponents\SvgComponentEnum;
 
 class SvgReuse implements Component
 {
+    use IsGroup;
+
     const NAME = 'SVG Reuse and Text';
 
-    public static function list(): array
+    public function items(): array
     {
         return [
             'reuse' => self::reuse(),
@@ -25,7 +28,7 @@ class SvgReuse implements Component
         ];
     }
 
-    public static function options(): GroupOptions
+    public function options(): GroupOptions
     {
         return new GroupOptions;
     }

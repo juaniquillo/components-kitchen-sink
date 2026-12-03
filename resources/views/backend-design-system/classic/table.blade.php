@@ -10,6 +10,6 @@ return [
     'body' => 'divide-y divide-slate-100 dark:divide-slate-700',
     'row' => 'hover:bg-slate-50 dark:hover:bg-slate-700/50',
     'cell' => 'px-4 py-2 align-middle',
-    'foot' => 'border-t border-slate-200 bg-slate-50 font-medium text-slate-900 dark:border-slate-700 dark:bg-slate-700/60 dark:text-slate-100',
+    'footer' => 'border-t border-slate-200 bg-slate-50 font-medium text-slate-900 dark:border-slate-700 dark:bg-slate-700/60 dark:text-slate-100',
     'empty' => 'px-4 py-6 text-center text-slate-500 dark:text-slate-400',
 ];

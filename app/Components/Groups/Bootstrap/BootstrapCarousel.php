@@ -6,6 +6,7 @@ namespace App\Components\Groups\Bootstrap;
 
 use App\Components\Contracts\Component;
 use App\Components\Options\GroupOptions;
+use App\Showcase\Concerns\IsGroup;
 use Juaniquillo\BackendComponents\Enums\ComponentEnum;
 use Juaniquillo\BackendComponents\Factories\ComponentFactory;
 use Juaniquillo\BaseBackendComponent\Contracts\BackendComponent;
@@ -13,9 +14,11 @@ use Juaniquillo\BaseBackendComponent\Contracts\CompoundComponent;
 
 class BootstrapCarousel implements Component
 {
+    use IsGroup;
+
     const NAME = 'Bootstrap Carousel';
 
-    public static function list(): array
+    public function items(): array
     {
         return [
             'default' => self::default(),
@@ -25,7 +28,7 @@ class BootstrapCarousel implements Component
         ];
     }
 
-    public static function options(): GroupOptions
+    public function options(): GroupOptions
     {
         return new GroupOptions;
     }

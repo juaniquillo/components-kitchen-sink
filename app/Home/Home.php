@@ -37,7 +37,7 @@ final class Home
 {
     public static function hero(Design $design): MainBackendComponent
     {
-        return Stack::make($design)
+        $component = Stack::make($design)
             ->space(Size::Lg)
             ->attributes(['class' => 'text-center'])
             ->children([
@@ -58,6 +58,12 @@ final class Home
                     ]),
             ])
             ->component();
+
+        if (! $component instanceof MainBackendComponent) {
+            throw new RuntimeException('Home builds MainBackendComponent instances.');
+        }
+
+        return $component;
     }
 
     /**
@@ -96,7 +102,7 @@ final class Home
                 ])),
         ];
 
-        return Stack::make($design)
+        $component = Stack::make($design)
             ->space(Size::Lg)
             ->children([
                 Stack::make($design)
@@ -108,11 +114,25 @@ final class Home
                         Text::make($design)->text('No screenshots: flip the theme toggle and watch every one of these answer.')->size(Size::Lg),
                     ]),
                 self::grid(array_map(
-                    static fn (Card $card): MainBackendComponent => $card->component(),
+                    static function (Card $card): MainBackendComponent {
+                        $cardComponent = $card->component();
+
+                        if (! $cardComponent instanceof MainBackendComponent) {
+                            throw new RuntimeException('Home builds MainBackendComponent instances.');
+                        }
+
+                        return $cardComponent;
+                    },
                     $cards,
                 )),
             ])
             ->component();
+
+        if (! $component instanceof MainBackendComponent) {
+            throw new RuntimeException('Home builds MainBackendComponent instances.');
+        }
+
+        return $component;
     }
 
     /**
@@ -153,7 +173,7 @@ final class Home
             $row[] = $column;
         }
 
-        return Stack::make($design)
+        $component = Stack::make($design)
             ->space(Size::Md)
             ->attributes(['class' => 'text-center'])
             ->children([
@@ -164,6 +184,12 @@ final class Home
                     ->children($row),
             ])
             ->component();
+
+        if (! $component instanceof MainBackendComponent) {
+            throw new RuntimeException('Home builds MainBackendComponent instances.');
+        }
+
+        return $component;
     }
 
     /**
@@ -200,13 +226,19 @@ final class Home
 
     public static function footer(Design $design): MainBackendComponent
     {
-        return Stack::make($design)
+        $component = Stack::make($design)
             ->space(Size::Sm)
             ->attributes(['class' => 'text-center'])
             ->children([
                 Text::make($design)->text('Built with the backend component packages. The toggle up top switches the whole page.'),
             ])
             ->component();
+
+        if (! $component instanceof MainBackendComponent) {
+            throw new RuntimeException('Home builds MainBackendComponent instances.');
+        }
+
+        return $component;
     }
 
     /**

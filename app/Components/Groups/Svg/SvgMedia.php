@@ -6,22 +6,25 @@ namespace App\Components\Groups\Svg;
 
 use App\Components\Contracts\Component;
 use App\Components\Options\GroupOptions;
+use App\Showcase\Concerns\IsGroup;
 use Juaniquillo\BaseBackendComponent\Contracts\BackendComponent;
 use Juaniquillo\SvgBackendComponents\Factories\SvgComponentFactory;
 use Juaniquillo\SvgBackendComponents\SvgComponentEnum;
 
 class SvgMedia implements Component
 {
+    use IsGroup;
+
     const NAME = 'SVG Media';
 
-    public static function list(): array
+    public function items(): array
     {
         return [
             'image' => self::image(),
         ];
     }
 
-    public static function options(): GroupOptions
+    public function options(): GroupOptions
     {
         return new GroupOptions;
     }

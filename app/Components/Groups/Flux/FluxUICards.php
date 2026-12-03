@@ -7,6 +7,7 @@ namespace App\Components\Groups\Flux;
 use App\Components\Contracts\Component;
 use App\Components\Options\ContainerOptions;
 use App\Components\Options\GroupOptions;
+use App\Showcase\Concerns\IsGroup;
 use Juaniquillo\BackendComponents\Enums\ComponentEnum;
 use Juaniquillo\BackendComponents\Factories\LocalThemeComponentFactory;
 use Juaniquillo\BaseBackendComponent\Contracts\BackendComponent;
@@ -15,9 +16,11 @@ use Juaniquillo\FluxBackendComponents\FluxComponentEnum;
 
 class FluxUICards implements Component
 {
+    use IsGroup;
+
     const NAME = 'Flux UI Cards';
 
-    public static function list(): array
+    public function items(): array
     {
         return [
             self::simple(),
@@ -29,7 +32,7 @@ class FluxUICards implements Component
         ];
     }
 
-    public static function options(): GroupOptions
+    public function options(): GroupOptions
     {
         return new GroupOptions(
             container: new ContainerOptions(flexColumn: true),

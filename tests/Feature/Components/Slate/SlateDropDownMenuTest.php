@@ -9,11 +9,11 @@ it('has the correct NAME constant', function () {
 });
 
 it('returns 1 dropdown menu variant', function () {
-    expect(SlateDropDownMenu::list())->toHaveCount(1);
+    expect((new SlateDropDownMenu)->items())->toHaveCount(1);
 });
 
 it('returns default options', function () {
-    $options = SlateDropDownMenu::options();
+    $options = (new SlateDropDownMenu)->options();
 
     expect($options->container->disableFlex)->toBeFalse()
         ->and($options->container->flexColumn)->toBeFalse()

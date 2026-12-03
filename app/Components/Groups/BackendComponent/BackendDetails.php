@@ -9,15 +9,18 @@ use App\Components\Options\ContainerOptions;
 use App\Components\Options\Enums\Items;
 use App\Components\Options\Enums\Justify;
 use App\Components\Options\GroupOptions;
+use App\Showcase\Concerns\IsGroup;
 use Juaniquillo\BackendComponents\Enums\ComponentEnum;
 use Juaniquillo\BackendComponents\Factories\ComponentFactory;
 use Juaniquillo\BaseBackendComponent\Contracts\BackendComponent;
 
 class BackendDetails implements Component
 {
+    use IsGroup;
+
     const NAME = 'Backend Details';
 
-    public static function list(): array
+    public function items(): array
     {
         return [
             'Closed details' => self::closed(),
@@ -27,7 +30,7 @@ class BackendDetails implements Component
         ];
     }
 
-    public static function options(): GroupOptions
+    public function options(): GroupOptions
     {
         return new GroupOptions(
             container: new ContainerOptions(

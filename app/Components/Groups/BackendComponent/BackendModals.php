@@ -6,6 +6,7 @@ namespace App\Components\Groups\BackendComponent;
 
 use App\Components\Contracts\Component;
 use App\Components\Options\GroupOptions;
+use App\Showcase\Concerns\IsGroup;
 use Juaniquillo\BackendComponents\Enums\ComponentEnum;
 use Juaniquillo\BackendComponents\Factories\ComponentFactory;
 use Juaniquillo\BackendComponents\Utils\ModalUtil;
@@ -13,9 +14,11 @@ use Juaniquillo\BaseBackendComponent\Contracts\BackendComponent;
 
 class BackendModals implements Component
 {
+    use IsGroup;
+
     const NAME = 'Alpine JS Modals';
 
-    public static function list(): array
+    public function items(): array
     {
         return [
             'Default modal' => self::default(),
@@ -25,7 +28,7 @@ class BackendModals implements Component
         ];
     }
 
-    public static function options(): GroupOptions
+    public function options(): GroupOptions
     {
         return new GroupOptions;
     }

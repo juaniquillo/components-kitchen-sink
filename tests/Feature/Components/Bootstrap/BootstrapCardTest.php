@@ -9,11 +9,11 @@ it('has the correct NAME constant', function () {
 });
 
 it('returns 2 card variants', function () {
-    expect(BootstrapCard::list())->toHaveCount(2);
+    expect((new BootstrapCard)->items())->toHaveCount(2);
 });
 
 it('returns default options', function () {
-    $options = BootstrapCard::options();
+    $options = (new BootstrapCard)->options();
 
     expect($options->container->disableFlex)->toBeFalse()
         ->and($options->container->flexColumn)->toBeFalse()
@@ -47,7 +47,7 @@ it('renders a card without image with title, subtitle and content', function () 
 });
 
 it('renders all card variants', function () {
-    foreach (BootstrapCard::list() as $card) {
+    foreach ((new BootstrapCard)->items() as $card) {
         $html = (string) $this->blade('{{ $card }}', ['card' => $card]);
 
         expect($html)->toContain('card');

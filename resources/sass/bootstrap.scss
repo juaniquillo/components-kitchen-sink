@@ -8,9 +8,6 @@
 
 /* The app toggles dark with a class (see @custom-variant in app.css), so
    the showcase chrome follows the class instead of the OS preference. */
-.dark {
-  --cmp-bg-color: #2b3647;
-}
 
 *{
     box-sizing: border-box;

@@ -6,6 +6,7 @@ namespace App\Components\Groups\Flux;
 
 use App\Components\Contracts\Component;
 use App\Components\Options\GroupOptions;
+use App\Showcase\Concerns\IsGroup;
 use Juaniquillo\BackendComponents\Enums\ComponentEnum;
 use Juaniquillo\BackendComponents\Factories\ComponentFactory;
 use Juaniquillo\BackendComponents\Factories\LocalThemeComponentFactory;
@@ -15,9 +16,11 @@ use Juaniquillo\FluxBackendComponents\FluxComponentEnum;
 
 class FluxUIModals implements Component
 {
+    use IsGroup;
+
     const NAME = 'Flux UI Modals';
 
-    public static function list(): array
+    public function items(): array
     {
         return [
             self::modalDefault(),
@@ -26,7 +29,7 @@ class FluxUIModals implements Component
         ];
     }
 
-    public static function options(): GroupOptions
+    public function options(): GroupOptions
     {
         return new GroupOptions;
     }

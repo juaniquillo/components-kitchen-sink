@@ -9,11 +9,11 @@ it('has the correct NAME constant', function () {
 });
 
 it('returns 7 table variants', function () {
-    expect(BootstrapTables::list())->toHaveCount(7);
+    expect((new BootstrapTables)->items())->toHaveCount(7);
 });
 
 it('sets disable-flex option', function () {
-    expect(BootstrapTables::options()->container->disableFlex)->toBeTrue();
+    expect((new BootstrapTables)->options()->container->disableFlex)->toBeTrue();
 });
 
 it('renders a basic table with thead and tbody', function () {
@@ -75,7 +75,7 @@ it('renders a dark header table', function () {
 });
 
 it('renders all table variants without errors', function () {
-    foreach (BootstrapTables::list() as $table) {
+    foreach ((new BootstrapTables)->items() as $table) {
         $html = (string) $this->blade('{{ $table }}', ['table' => $table]);
 
         expect($html)->toContain('<table');

@@ -6,22 +6,25 @@ namespace App\Components\Groups\Slate;
 
 use App\Components\Contracts\Component;
 use App\Components\Options\GroupOptions;
+use App\Showcase\Concerns\IsGroup;
 use Juaniquillo\BaseBackendComponent\Contracts\BackendComponent;
 use Juaniquillo\SlateBackendComponents\Factories\SlateComponentFactory;
 use Juaniquillo\SlateBackendComponents\SlateComponentEnum;
 
 class SlateDropDownMenu implements Component
 {
+    use IsGroup;
+
     const NAME = 'Slate Drop Down Menus';
 
-    public static function list(): array
+    public function items(): array
     {
         return [
             self::simple(),
         ];
     }
 
-    public static function options(): GroupOptions
+    public function options(): GroupOptions
     {
         return new GroupOptions;
     }

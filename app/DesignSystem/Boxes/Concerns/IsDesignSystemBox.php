@@ -9,6 +9,7 @@ use App\Components\Options\Enums\Items;
 use App\Components\Options\Enums\Justify;
 use App\Components\Options\GroupOptions;
 use App\DesignSystem\Examples\Example;
+use Juaniquillo\BackendDesignSystem\Designs\Design;
 
 /**
  * The container options every gallery box shares.
@@ -16,9 +17,25 @@ use App\DesignSystem\Examples\Example;
  * The gallery is left-aligned with the roomier gap, unlike the kitchen-sink
  * groups; a box overrides only what changes (flex off, or a column).
  * Examples default to none; a box with an in-context composition overrides.
+ *
+ * The design arrives in the constructor so items() needs no arguments:
+ * a box built for a design renders for that design, full stop.
  */
 trait IsDesignSystemBox
 {
+    public function __construct(protected readonly Design $design) {}
+
+    public function name(): string
+    {
+        return static::NAME;
+    }
+
+    /** @return array<int, mixed> */
+    public function items(): array
+    {
+        return $this->components($this->design);
+    }
+
     public function options(): GroupOptions
     {
         return self::galleryContainer();

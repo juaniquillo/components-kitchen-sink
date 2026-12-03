@@ -122,9 +122,10 @@ class RouteCollectionGroup
         $items = [];
 
         foreach (self::list() as $name => $route) {
+
             $items[] = [
                 'name' => $route['name'],
-                'route' => route('component', [$name]),
+                'route' => route('components', ['group' => $name]),
             ];
         }
 

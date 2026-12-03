@@ -9,6 +9,7 @@ use App\Components\Options\BoxOptions;
 use App\Components\Options\ContainerOptions;
 use App\Components\Options\Enums\Overflow;
 use App\Components\Options\GroupOptions;
+use App\Showcase\Concerns\IsGroup;
 use Juaniquillo\BackendComponents\Enums\ComponentEnum;
 use Juaniquillo\BackendComponents\Factories\LocalThemeComponentFactory;
 use Juaniquillo\BackendComponents\Utils\CellBag;
@@ -20,9 +21,11 @@ use Juaniquillo\FluxBackendComponents\Utils\FluxUITableUtil;
 
 class FluxUITables implements Component
 {
+    use IsGroup;
+
     const NAME = 'Flux UI Tables';
 
-    public static function list(): array
+    public function items(): array
     {
         return [
             self::container([
@@ -47,7 +50,7 @@ class FluxUITables implements Component
         ];
     }
 
-    public static function options(): GroupOptions
+    public function options(): GroupOptions
     {
         return new GroupOptions(
             container: new ContainerOptions(disableFlex: true),

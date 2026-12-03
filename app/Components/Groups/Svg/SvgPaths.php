@@ -6,6 +6,7 @@ namespace App\Components\Groups\Svg;
 
 use App\Components\Contracts\Component;
 use App\Components\Options\GroupOptions;
+use App\Showcase\Concerns\IsGroup;
 use Juaniquillo\BaseBackendComponent\Contracts\BackendComponent;
 use Juaniquillo\SvgBackendComponents\Factories\SvgComponentFactory;
 use Juaniquillo\SvgBackendComponents\Shapes\SvgPath;
@@ -14,9 +15,11 @@ use Juaniquillo\SvgBackendComponents\SvgComponentEnum;
 
 class SvgPaths implements Component
 {
+    use IsGroup;
+
     const NAME = 'SVG Paths and Polygons';
 
-    public static function list(): array
+    public function items(): array
     {
         return [
             'paths' => self::paths(),
@@ -25,7 +28,7 @@ class SvgPaths implements Component
         ];
     }
 
-    public static function options(): GroupOptions
+    public function options(): GroupOptions
     {
         return new GroupOptions;
     }

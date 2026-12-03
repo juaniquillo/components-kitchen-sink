@@ -6,15 +6,18 @@ namespace App\Components\Groups\Bootstrap;
 
 use App\Components\Contracts\Component;
 use App\Components\Options\GroupOptions;
+use App\Showcase\Concerns\IsGroup;
 use Juaniquillo\BackendComponents\Enums\ComponentEnum;
 use Juaniquillo\BackendComponents\Factories\ComponentFactory;
 use Juaniquillo\BaseBackendComponent\Contracts\BackendComponent;
 
 class BootstrapBadge implements Component
 {
+    use IsGroup;
+
     const NAME = 'Bootstrap Badge';
 
-    public static function list(): array
+    public function items(): array
     {
         return [
             'primary' => self::primary(),
@@ -29,7 +32,7 @@ class BootstrapBadge implements Component
         ];
     }
 
-    public static function options(): GroupOptions
+    public function options(): GroupOptions
     {
         return new GroupOptions;
     }

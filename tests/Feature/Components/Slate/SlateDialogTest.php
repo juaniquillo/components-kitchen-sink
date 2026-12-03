@@ -9,11 +9,11 @@ it('has the correct NAME constant', function () {
 });
 
 it('returns 2 dialog variants', function () {
-    expect(SlateDialog::list())->toHaveCount(2);
+    expect((new SlateDialog)->items())->toHaveCount(2);
 });
 
 it('returns default options', function () {
-    $options = SlateDialog::options();
+    $options = (new SlateDialog)->options();
 
     expect($options->container->disableFlex)->toBeFalse()
         ->and($options->container->flexColumn)->toBeFalse()
@@ -61,7 +61,7 @@ it('hides the standalone close button on the confirm dialog', function () {
 });
 
 it('renders all dialog variants without errors', function () {
-    foreach (SlateDialog::list() as $dialog) {
+    foreach ((new SlateDialog)->items() as $dialog) {
         $html = (string) $this->blade('{{ $dialog }}', ['dialog' => $dialog]);
 
         expect($html)->toContain('data-slot="dialog"');

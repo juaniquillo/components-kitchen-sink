@@ -9,11 +9,11 @@ it('has the correct NAME constant', function () {
 });
 
 it('returns 5 button variants', function () {
-    expect(BootstrapButton::list())->toHaveCount(5);
+    expect((new BootstrapButton)->items())->toHaveCount(5);
 });
 
 it('returns default options', function () {
-    $options = BootstrapButton::options();
+    $options = (new BootstrapButton)->options();
 
     expect($options->container->disableFlex)->toBeFalse()
         ->and($options->container->flexColumn)->toBeFalse()
@@ -58,7 +58,7 @@ it('renders a link button', function () {
 });
 
 it('renders all button variants inside a button element', function () {
-    foreach (BootstrapButton::list() as $button) {
+    foreach ((new BootstrapButton)->items() as $button) {
         $html = (string) $this->blade('{{ $button }}', ['button' => $button]);
 
         expect($html)->toContain('<button');

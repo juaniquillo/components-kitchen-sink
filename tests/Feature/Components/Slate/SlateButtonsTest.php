@@ -9,11 +9,11 @@ it('has the correct NAME constant', function () {
 });
 
 it('returns 9 button variants', function () {
-    expect(SlateButtons::list())->toHaveCount(9);
+    expect((new SlateButtons)->items())->toHaveCount(9);
 });
 
 it('returns default options', function () {
-    $options = SlateButtons::options();
+    $options = (new SlateButtons)->options();
 
     expect($options->container->disableFlex)->toBeFalse()
         ->and($options->container->flexColumn)->toBeFalse()
@@ -78,7 +78,7 @@ it('renders all size variants', function () {
 });
 
 it('renders all button variants without errors', function () {
-    foreach (SlateButtons::list() as $button) {
+    foreach ((new SlateButtons)->items() as $button) {
         $html = (string) $this->blade('{{ $button }}', ['button' => $button]);
 
         expect($html)->toContain('data-slot="button"');

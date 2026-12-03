@@ -5,8 +5,18 @@ declare(strict_types=1);
 namespace App\Components;
 
 use App\Components\Contracts\Component;
+use ArrayIterator;
+use Countable;
+use IteratorAggregate;
+use Traversable;
 
-final class ComponentCollection
+/**
+ * An ordered set of groups. It is the collection: iterate it directly,
+ * count it directly, no list() and no adapters.
+ *
+ * @implements IteratorAggregate<int, Component>
+ */
+final class ComponentCollection implements Countable, IteratorAggregate
 {
     /** @var array<int, Component> */
     private array $collection = [];
@@ -32,28 +42,14 @@ final class ComponentCollection
         return $this;
     }
 
-    /** @return array<int, Component> */
-    public function list(): array
+    public function count(): int
     {
-        return $this->collection;
+        return count($this->collection);
+    }
+
+    /** @return Traversable<int, Component> */
+    public function getIterator(): Traversable
+    {
+        return new ArrayIterator($this->collection);
     }
 }
-
-// class ComponentCollection
-// {
-//     public static function list() : array
-//     {
-//         return [
-//             BackendModals::NAME => [
-//                 'group' => BackendModals::make(),
-//             ],
-//             LivewireFlux::NAME => [
-//                 'group' => LivewireFlux::make(),
-//             ],
-//             BootstrapButton::NAME => [
-//                 'group' => BootstrapButton::make(),
-//             ],
-//         ];
-//     }
-
-// }

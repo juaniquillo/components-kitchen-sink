@@ -9,11 +9,11 @@ it('has the correct NAME constant', function () {
 });
 
 it('returns 5 skeleton variants', function () {
-    expect(FluxUISkeletons::list())->toHaveCount(5);
+    expect((new FluxUISkeletons)->items())->toHaveCount(5);
 });
 
 it('sets disable-flex option', function () {
-    expect(FluxUISkeletons::options()->container->disableFlex)->toBeTrue();
+    expect((new FluxUISkeletons)->options()->container->disableFlex)->toBeTrue();
 });
 
 it('renders a basic skeleton', function () {
@@ -55,7 +55,7 @@ it('renders a card skeleton with multiple skeleton children', function () {
 });
 
 it('renders all skeleton variants', function () {
-    foreach (FluxUISkeletons::list() as $skeleton) {
+    foreach ((new FluxUISkeletons)->items() as $skeleton) {
         $html = (string) $this->blade('{{ $skeleton }}', ['skeleton' => $skeleton]);
 
         expect($html)->toContain('data-flux-skeleton');

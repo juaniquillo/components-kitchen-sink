@@ -9,11 +9,11 @@ it('has the correct NAME constant', function () {
 });
 
 it('returns 10 input variants', function () {
-    expect(FluxUIFileInputs::list())->toHaveCount(10);
+    expect((new FluxUIFileInputs)->items())->toHaveCount(10);
 });
 
 it('sets flex-column option', function () {
-    expect(FluxUIFileInputs::options()->container->flexColumn)->toBeTrue();
+    expect((new FluxUIFileInputs)->options()->container->flexColumn)->toBeTrue();
 });
 
 it('renders a text input with placeholder', function () {

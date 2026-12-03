@@ -2,7 +2,7 @@
 
 [← Back to the README](../README.md) · [Component library](components.md)
 
-A small design system is showcased at `/design-system`, separate from the component kitchen sink. It is a package, `juaniquillo/backend-design-system` (0.4.0, installed from Packagist). The package owns the `Design` value object, the theme managers, the components, the key enums and three bundled designs — `base` (light only), `base-dark` (dark only) and `base-dual` (adaptive). On top of them this app owns two designs of its own, both adaptive and scaffolded with `design-system:make-theme`: `soft`, an indigo-and-rounded look, and `classic`, a slate dashboard look with navy actions — both kept under `resources/views/backend-design-system/`, so the gallery compares the reference look with real application themes. `/design-system/{design}` switches looks (unknown keys 404), so each design gets a linkable page.
+A small design system is showcased at `/design-system`, separate from the component kitchen sink. It is a package, `juaniquillo/backend-design-system` (0.6.0, installed from Packagist). The package owns the `Design` value object, the theme managers, the components (including `Stat` with its `Trend` direction), the key enums, a `design-system:lint` theme checker, and three bundled designs — `base` (light only), `base-dark` (dark only) and `base-dual` (adaptive). On top of them this app owns two designs of its own, both adaptive and scaffolded with `design-system:make-theme`: `soft`, an indigo-and-rounded look, and `classic`, a slate dashboard look with navy actions — both kept under `resources/views/backend-design-system/`, so the gallery compares the reference look with real application themes. `/design-system/{design}` switches looks (unknown keys 404), so each design gets a linkable page.
 
 A design is a key, a label, a dark mode and a theme manager, and the manager owns the folder — which is what lets a bundled design read from the package while an application design reads from `resources/views`. The provider binds one `Design` from `backend-design-system.default` and throws on an unknown key rather than rendering the wrong look. An explicit `Design` argument wins per call. The gallery needs a design other than the default, so its route validates the key, sets the config default and forgets the resolved binding before resolving it again.
 
@@ -66,6 +66,10 @@ Acme Studio has a real brand, owned entirely by the app — no package changes. 
 The palette is a teal scale defined once as `--color-brand-*` tokens in `base.css`'s `@theme` (which also hands them to the builder canvas). The rule the examples follow: **components stay design-driven, pages wear the brand.** The dashboard only swaps its badge for the lockup (`Brand::lockup()`, shared with the landing hero and footer); the landing — a promo page — expresses the brand at the page level through the theme group: the hero wash band, the teal CTAs, the footer accent. Switch designs and the system re-themes around a constant brand, which is how the tokens are meant to be used.
 
 The site itself is a second brand, kept strictly separate: a tap mark (`App\DesignSystem\SiteMark`, built by `php artisan sink:build` into `public/site/`) and an amber `--color-sink-*` scale with its own `site` theme group drive the home page lockup and CTA. Acme's teal never appears there, and the sink's amber never appears in the examples — deleting either group would leave the other untouched.
+
+## Component groups
+
+Every gallery box and every kitchen-sink group implements `App\Showcase\Contracts\Group`: a name, layout options, renderable items and optional in-context examples. Design-system boxes carry a `Design` from construction, so `items()` needs no arguments; kitchen-sink groups keep their static API behind the `ComponentGroup` adapter. Either side renders through the same `x-box` partial, so a new group is one implementation plus one collection entry — no view changes.
 
 ## Typography
 

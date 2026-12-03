@@ -39,17 +39,9 @@ Route::get('/', function () {
 
 })->name('home');
 
-Route::get('components', function () {
+Route::get('components/{group?}', function (?string $group = null) {
 
-    $links = RouteCollectionGroup::makeLinks();
-
-    return view('components')
-        ->with('links', $links);
-
-})->name('components');
-
-Route::get('components/{group}', function ($group) {
-
+    $group = $group ?? 'backend-component';
     $routes = new RouteCollectionGroup;
     $group = $routes::get($group);
 
@@ -59,10 +51,11 @@ Route::get('components/{group}', function ($group) {
 
     return view('component-group')
         ->with('name', $group['name'])
-        ->with('group', $group)
+        ->with('groups', $group['components'])
+        ->with('assets', $group['assets'])
         ->with('links', $routes::makeLinks());
 
-})->name('component');
+})->name('components');
 
 Route::get('design-system/dashboard', function (Request $request) {
     return redirect()->route('design-system.dashboard', ['design' => (string) $request->query('design', 'classic')], 301);
@@ -160,7 +153,7 @@ Route::get('design-system/{design?}', function (Request $request, ?string $desig
     return view('design-system')
         ->with('design', $resolved['design'])
         ->with('designs', $resolved['designs'])
-        ->with('boxes', DesignSystemCollection::boxes());
+        ->with('boxes', DesignSystemCollection::boxes($resolved['design']));
 
 })->name('design-system');
 

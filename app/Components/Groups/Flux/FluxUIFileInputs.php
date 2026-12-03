@@ -7,15 +7,18 @@ namespace App\Components\Groups\Flux;
 use App\Components\Contracts\Component;
 use App\Components\Options\ContainerOptions;
 use App\Components\Options\GroupOptions;
+use App\Showcase\Concerns\IsGroup;
 use Juaniquillo\BaseBackendComponent\Contracts\BackendComponent;
 use Juaniquillo\FluxBackendComponents\Factories\FluxLocalThemeComponentFactory;
 use Juaniquillo\FluxBackendComponents\FluxComponentEnum;
 
 class FluxUIFileInputs implements Component
 {
+    use IsGroup;
+
     const NAME = 'Flux UI Inputs';
 
-    public static function list(): array
+    public function items(): array
     {
         return [
             self::textInput(),
@@ -31,7 +34,7 @@ class FluxUIFileInputs implements Component
         ];
     }
 
-    public static function options(): GroupOptions
+    public function options(): GroupOptions
     {
         return new GroupOptions(
             container: new ContainerOptions(flexColumn: true),

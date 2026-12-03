@@ -100,7 +100,7 @@ it('keeps every application theme complete against its bundled source', function
 });
 
 it('lines card footers up within a shared row', function () {
-    // The container is a full-height column and the foot absorbs the
+    // The container is a full-height column and the footer absorbs the
     // slack, so cards sharing a grid row end on the same line.
     foreach (['soft', 'classic'] as $key) {
         $card = (array) include applicationThemesPath($key).'/card.blade.php';
@@ -109,7 +109,7 @@ it('lines card footers up within a shared row', function () {
             ->toContain('flex-col')
             ->toContain('h-full')
             ->and($card['body'])->toContain('my-auto')
-            ->and($card['foot'])->toContain('mt-auto');
+            ->and($card['footer'])->toContain('mt-auto');
     }
 });
 
@@ -132,6 +132,15 @@ it('gives headings a ladder with display H1s and quiet kickers', function () {
 it('gives type a shared voice', function () {
     $type = (array) include resource_path('views/_themes/tailwind/type.blade.php');
 
-    expect($type)->toHaveKeys(['eyebrow', 'lead', 'price', 'wordmark', 'client', 'logo-meridian', 'logo-foundry', 'logo-northloop', 'logo-copperline', 'client-meridian', 'client-foundry', 'client-northloop', 'client-copperline'])
+    expect($type)->toHaveKeys(['eyebrow', 'lead', 'price', 'wordmark', 'client', 'logo-meridian', 'logo-foundry', 'logo-northloop', 'logo-copperline', 'client-meridian', 'client-foundry', 'client-northloop', 'client-copperline', 'figure'])
         ->and($type['eyebrow'])->toContain('uppercase');
+});
+
+it('gives both designs a chart and a stat theme', function () {
+    foreach (['soft', 'classic'] as $key) {
+        $stat = (array) include applicationThemesPath($key).'/stat.blade.php';
+
+        expect($stat)->toHaveKeys(['value', 'label', 'delta', 'delta-up', 'delta-down', 'delta-flat'])
+            ->and($stat['value'])->toContain('font-bold');
+    }
 });

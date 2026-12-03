@@ -9,11 +9,11 @@ it('has the correct NAME constant', function () {
 });
 
 it('returns 3 carousel variants', function () {
-    expect(BootstrapCarousel::list())->toHaveCount(3);
+    expect((new BootstrapCarousel)->items())->toHaveCount(3);
 });
 
 it('returns default options', function () {
-    $options = BootstrapCarousel::options();
+    $options = (new BootstrapCarousel)->options();
 
     expect($options->container->disableFlex)->toBeFalse()
         ->and($options->container->flexColumn)->toBeFalse()
@@ -58,7 +58,7 @@ it('uses unique carousel IDs', function () {
 });
 
 it('renders all carousel variants', function () {
-    foreach (BootstrapCarousel::list() as $carousel) {
+    foreach ((new BootstrapCarousel)->items() as $carousel) {
         $html = (string) $this->blade('{{ $carousel }}', ['carousel' => $carousel]);
 
         expect($html)->toContain('carousel');

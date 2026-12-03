@@ -6,6 +6,7 @@ namespace App\Components\Groups\Svg;
 
 use App\Components\Contracts\Component;
 use App\Components\Options\GroupOptions;
+use App\Showcase\Concerns\IsGroup;
 use Juaniquillo\BaseBackendComponent\Contracts\BackendComponent;
 use Juaniquillo\SvgBackendComponents\Factories\SvgComponentFactory;
 use Juaniquillo\SvgBackendComponents\Shapes\SvgShape;
@@ -13,16 +14,18 @@ use Juaniquillo\SvgBackendComponents\SvgComponentEnum;
 
 class SvgBasicShapes implements Component
 {
+    use IsGroup;
+
     const NAME = 'SVG Basic Shapes';
 
-    public static function list(): array
+    public function items(): array
     {
         return [
             'shapes' => self::shapes(),
         ];
     }
 
-    public static function options(): GroupOptions
+    public function options(): GroupOptions
     {
         return new GroupOptions;
     }

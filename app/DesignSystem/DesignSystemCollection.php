@@ -21,6 +21,7 @@ use App\DesignSystem\Boxes\Navigation;
 use App\DesignSystem\Boxes\SelectAndTextarea;
 use App\DesignSystem\Boxes\Tabs;
 use App\DesignSystem\Boxes\Typography;
+use Juaniquillo\BackendDesignSystem\Designs\Design;
 
 /**
  * The boxes the design system page renders, in the order they appear.
@@ -34,25 +35,25 @@ final class DesignSystemCollection
     /**
      * @return array<int, Box>
      */
-    public static function boxes(): array
+    public static function boxes(Design $design): array
     {
         return [
-            new Buttons,
-            new Badges,
-            new Dialog,
-            new Cards,
-            new Typography,
-            new Layout,
-            new Inputs,
-            new Choices,
-            new SelectAndTextarea,
-            new Fields,
-            new Form,
-            new Disclosure,
-            new Navigation,
-            new DataTable,
-            new Tabs,
-            new Alerts,
+            new Buttons($design),
+            new Badges($design),
+            new Dialog($design),
+            new Cards($design),
+            new Typography($design),
+            new Layout($design),
+            new Inputs($design),
+            new Choices($design),
+            new SelectAndTextarea($design),
+            new Fields($design),
+            new Form($design),
+            new Disclosure($design),
+            new Navigation($design),
+            new DataTable($design),
+            new Tabs($design),
+            new Alerts($design),
         ];
     }
 }

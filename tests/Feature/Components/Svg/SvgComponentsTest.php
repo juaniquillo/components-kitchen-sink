@@ -114,7 +114,7 @@ it('renders an image with its href and size', function () {
 });
 
 it('paints the themed icons with the app fill group', function () {
-    foreach (SvgThemedIcons::list() as $icon) {
+    foreach ((new SvgThemedIcons)->items() as $icon) {
         $html = (string) $this->blade('{{ $svg }}', ['svg' => $icon]);
 
         expect($html)->toContain('<svg')
@@ -123,7 +123,7 @@ it('paints the themed icons with the app fill group', function () {
             ->toContain('height="56"');
     }
 
-    $icons = SvgThemedIcons::list();
+    $icons = (new SvgThemedIcons)->items();
 
     expect((string) $this->blade('{{ $svg }}', ['svg' => $icons['plus']]))->toContain('fill-indigo-600')
         ->and((string) $this->blade('{{ $svg }}', ['svg' => $icons['check']]))->toContain('fill-emerald-600')
@@ -132,7 +132,7 @@ it('paints the themed icons with the app fill group', function () {
 });
 
 it('renders brand marks with their fills and labels', function () {
-    $icons = SvgBrandIcons::list();
+    $icons = (new SvgBrandIcons)->items();
 
     foreach ($icons as $icon) {
         expect((string) $this->blade('{{ $svg }}', ['svg' => $icon]))

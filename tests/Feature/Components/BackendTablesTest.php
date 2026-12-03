@@ -10,11 +10,11 @@ it('has the correct NAME constant', function () {
 });
 
 it('returns 2 table variants', function () {
-    expect(BackendTables::list())->toHaveCount(2);
+    expect((new BackendTables)->items())->toHaveCount(2);
 });
 
 it('returns table options', function () {
-    $options = BackendTables::options();
+    $options = (new BackendTables)->options();
 
     expect($options->container->disableFlex)->toBeTrue()
         ->and($options->container->flexColumn)->toBeFalse()

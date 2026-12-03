@@ -9,6 +9,7 @@ use App\Components\Options\BoxOptions;
 use App\Components\Options\ContainerOptions;
 use App\Components\Options\Enums\Overflow;
 use App\Components\Options\GroupOptions;
+use App\Showcase\Concerns\IsGroup;
 use Juaniquillo\BaseBackendComponent\Contracts\BackendComponent;
 use Juaniquillo\BaseBackendComponent\Contracts\ContentComponent;
 use Juaniquillo\SlateBackendComponents\SlateBackendComponent;
@@ -17,16 +18,18 @@ use Juaniquillo\SlateBackendComponents\Utils\SlateUITableUtil;
 
 class SlateTables implements Component
 {
+    use IsGroup;
+
     const NAME = 'Slate Tables';
 
-    public static function list(): array
+    public function items(): array
     {
         return [
             self::simple(),
         ];
     }
 
-    public static function options(): GroupOptions
+    public function options(): GroupOptions
     {
         return new GroupOptions(
             container: new ContainerOptions(disableFlex: true),

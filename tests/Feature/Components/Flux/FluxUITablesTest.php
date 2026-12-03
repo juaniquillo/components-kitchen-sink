@@ -9,11 +9,11 @@ it('has the correct NAME constant', function () {
 });
 
 it('returns 7 table variants', function () {
-    expect(FluxUITables::list())->toHaveCount(7);
+    expect((new FluxUITables)->items())->toHaveCount(7);
 });
 
 it('sets disable-flex option', function () {
-    expect(FluxUITables::options()->container->disableFlex)->toBeTrue();
+    expect((new FluxUITables)->options()->container->disableFlex)->toBeTrue();
 });
 
 it('renders a basic table with columns and rows', function () {
@@ -82,7 +82,7 @@ it('renders a hover table', function () {
 });
 
 it('renders all table variants', function () {
-    foreach (FluxUITables::list() as $table) {
+    foreach ((new FluxUITables)->items() as $table) {
         $html = (string) $this->blade('{{ $table }}', ['table' => $table]);
 
         expect($html)->toContain('data-flux-table');

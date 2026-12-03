@@ -71,7 +71,7 @@ it('builds favorite animal radios with the radio recipe and the custom wrapper',
 });
 
 it('builds city options with the select option recipe', function () {
-    $options = CitiesFactory::options();
+    $options = (new CitiesFactory)->options();
 
     $recipes = [];
 
@@ -92,7 +92,7 @@ it('builds city options with the select option recipe', function () {
 });
 
 it('keeps the flux select.option type on year options', function () {
-    $options = FluxYearFactory::options();
+    $options = (new FluxYearFactory)->options();
 
     $recipes = [];
 

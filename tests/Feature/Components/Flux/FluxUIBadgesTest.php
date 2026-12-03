@@ -11,11 +11,11 @@ it('has the correct NAME constant', function () {
 });
 
 it('returns 12 badge examples', function () {
-    expect(FluxUIBadges::list())->toHaveCount(12);
+    expect((new FluxUIBadges)->items())->toHaveCount(12);
 });
 
 it('returns default options', function () {
-    $options = FluxUIBadges::options();
+    $options = (new FluxUIBadges)->options();
 
     expect($options->container->disableFlex)->toBeFalse()
         ->and($options->container->justify)->toBe(Justify::Center)
@@ -23,7 +23,7 @@ it('returns default options', function () {
 });
 
 it('renders every badge', function () {
-    foreach (FluxUIBadges::list() as $badge) {
+    foreach ((new FluxUIBadges)->items() as $badge) {
         $html = (string) $this->blade('{{ $badge }}', ['badge' => $badge]);
 
         expect($html)->toContain('data-flux-badge');

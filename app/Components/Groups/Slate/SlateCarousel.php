@@ -6,6 +6,7 @@ namespace App\Components\Groups\Slate;
 
 use App\Components\Contracts\Component;
 use App\Components\Options\GroupOptions;
+use App\Showcase\Concerns\IsGroup;
 use Juaniquillo\BackendComponents\Enums\ComponentEnum;
 use Juaniquillo\BackendComponents\Factories\ComponentFactory;
 use Juaniquillo\BackendComponents\Factories\LocalThemeComponentFactory;
@@ -15,9 +16,11 @@ use Juaniquillo\SlateBackendComponents\SlateComponentEnum;
 
 class SlateCarousel implements Component
 {
+    use IsGroup;
+
     const NAME = 'Slate Carousel';
 
-    public static function list(): array
+    public function items(): array
     {
         return [
             self::simple(),
@@ -25,7 +28,7 @@ class SlateCarousel implements Component
         ];
     }
 
-    public static function options(): GroupOptions
+    public function options(): GroupOptions
     {
         return new GroupOptions;
     }

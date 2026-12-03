@@ -382,7 +382,7 @@ it('gives classic its own canvas', function () {
 });
 
 it('renders every box example in every design', function () {
-    $boxes = DesignSystemCollection::boxes();
+    $boxes = DesignSystemCollection::boxes(app(Design::class));
 
     $withExamples = array_filter($boxes, fn (Box $box): bool => $box->examples() !== []);
 
@@ -393,6 +393,7 @@ it('renders every box example in every design', function () {
         app()->forgetInstance(Design::class);
 
         $design = app(Design::class);
+        $boxes = DesignSystemCollection::boxes($design);
 
         foreach ($boxes as $box) {
             foreach ($box->examples() as $example) {

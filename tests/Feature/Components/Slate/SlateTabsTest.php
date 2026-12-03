@@ -9,11 +9,11 @@ it('has the correct NAME constant', function () {
 });
 
 it('returns 1 tab variant', function () {
-    expect(SlateTabs::list())->toHaveCount(1);
+    expect((new SlateTabs)->items())->toHaveCount(1);
 });
 
 it('sets flex-column option to false', function () {
-    expect(SlateTabs::options()->container->flexColumn)->toBeFalse();
+    expect((new SlateTabs)->options()->container->flexColumn)->toBeFalse();
 });
 
 it('renders tabs with triggers and content panels', function () {

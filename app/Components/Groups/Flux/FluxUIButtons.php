@@ -6,14 +6,17 @@ namespace App\Components\Groups\Flux;
 
 use App\Components\Contracts\Component;
 use App\Components\Options\GroupOptions;
+use App\Showcase\Concerns\IsGroup;
 use Juaniquillo\FluxBackendComponents\Factories\FluxComponentFactory;
 use Juaniquillo\FluxBackendComponents\FluxComponentEnum;
 
 class FluxUIButtons implements Component
 {
+    use IsGroup;
+
     const NAME = 'Flux UI Buttons';
 
-    public static function list(): array
+    public function items(): array
     {
         return [
             self::primary(),
@@ -25,7 +28,7 @@ class FluxUIButtons implements Component
         ];
     }
 
-    public static function options(): GroupOptions
+    public function options(): GroupOptions
     {
         return new GroupOptions;
     }

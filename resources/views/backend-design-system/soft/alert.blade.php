@@ -10,4 +10,6 @@ return [
     AlertVariant::Success->value => 'border border-emerald-200 bg-emerald-50 text-emerald-900 dark:border-emerald-500/50 dark:bg-emerald-400/10 dark:text-emerald-100 px-4 py-3',
     AlertVariant::Warning->value => 'border border-amber-200 bg-amber-50 text-amber-900 dark:border-amber-400/60 dark:bg-amber-400/15 dark:text-amber-50 px-4 py-3',
     AlertVariant::Danger->value => 'border border-rose-200 bg-rose-50 text-rose-900 dark:border-rose-500/50 dark:bg-rose-400/10 dark:text-rose-100 px-4 py-3',
+    'title' => 'font-bold',
+    'body' => 'text-sm',
 ];

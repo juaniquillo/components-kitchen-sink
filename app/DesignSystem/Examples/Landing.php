@@ -198,15 +198,20 @@ final class Landing
             // The glyph lives inside the heading: one element, the
             // heading's ink, and a single text node in the outline.
             // The flex row keeps the 16px mask level with the type.
+            $heading = Heading::make($design)->text($feature['title'])->level(3)
+                ->attributes(['class' => 'flex items-center gap-2'])
+                ->component();
+
+            if (! $heading instanceof MainBackendComponent) {
+                throw new RuntimeException('Landing builds MainBackendComponent instances.');
+            }
+
             $cards[] = Card::make($design)
-                ->title(Heading::make($design)->text($feature['title'])->level(3)
-                    ->attributes(['class' => 'flex items-center gap-2'])
-                    ->component()
-                    ->prependContent(self::glyph($design, $feature['icon'])))
+                ->title($heading->prependContent(self::glyph($design, $feature['icon'])))
                 ->body(Text::make($design)->text($feature['body']));
         }
 
-        return Stack::make($design)
+        $stack = Stack::make($design)
             ->space(Size::Lg)
             ->children([
                 Stack::make($design)
@@ -220,11 +225,25 @@ final class Landing
                 self::element($design, ComponentEnum::DIV)
                     ->setAttribute('class', 'grid gap-4 sm:grid-cols-2 lg:grid-cols-3')
                     ->setContents(array_map(
-                        static fn (Card $card): MainBackendComponent => $card->component(),
+                        static function (Card $card): MainBackendComponent {
+                            $component = $card->component();
+
+                            if (! $component instanceof MainBackendComponent) {
+                                throw new RuntimeException('Landing builds MainBackendComponent instances.');
+                            }
+
+                            return $component;
+                        },
                         $cards,
                     )),
             ])
             ->component();
+
+        if (! $stack instanceof MainBackendComponent) {
+            throw new RuntimeException('Landing builds MainBackendComponent instances.');
+        }
+
+        return $stack;
     }
 
     public static function pricing(Design $design): Card
@@ -255,7 +274,15 @@ final class Landing
                         ]),                    self::element($design, ComponentEnum::DIV)
                         ->setAttribute('class', 'grid gap-4 md:grid-cols-3')
                         ->setContents(array_map(
-                            static fn (Card $plan): MainBackendComponent => $plan->component(),
+                            static function (Card $plan): MainBackendComponent {
+                                $component = $plan->component();
+
+                                if (! $component instanceof MainBackendComponent) {
+                                    throw new RuntimeException('Landing builds MainBackendComponent instances.');
+                                }
+
+                                return $component;
+                            },
                             $plans,
                         )),
                 ]));

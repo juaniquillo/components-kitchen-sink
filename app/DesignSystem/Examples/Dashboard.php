@@ -497,7 +497,13 @@ final class Dashboard
             $table->rows($rows)->footer(['', 'Total due', (string) $total, '']);
         }
 
-        return $table->component();
+        $component = $table->component();
+
+        if (! $component instanceof MainBackendComponent) {
+            throw new RuntimeException('Dashboard builds MainBackendComponent instances.');
+        }
+
+        return $component;
     }
 
     /**

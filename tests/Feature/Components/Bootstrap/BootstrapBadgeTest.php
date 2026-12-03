@@ -9,11 +9,11 @@ it('has the correct NAME constant', function () {
 });
 
 it('returns 9 badge variants', function () {
-    expect(BootstrapBadge::list())->toHaveCount(9);
+    expect((new BootstrapBadge)->items())->toHaveCount(9);
 });
 
 it('returns default options', function () {
-    $options = BootstrapBadge::options();
+    $options = (new BootstrapBadge)->options();
 
     expect($options->container->disableFlex)->toBeFalse()
         ->and($options->container->flexColumn)->toBeFalse()
@@ -86,7 +86,7 @@ it('renders a link badge', function () {
 });
 
 it('renders all badge variants inside a span element', function () {
-    foreach (BootstrapBadge::list() as $badge) {
+    foreach ((new BootstrapBadge)->items() as $badge) {
         $html = (string) $this->blade('{{ $badge }}', ['badge' => $badge]);
 
         expect($html)->toContain('<span');

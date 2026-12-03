@@ -9,11 +9,11 @@ it('has the correct NAME constant', function () {
 });
 
 it('returns 2 carousel variants', function () {
-    expect(SlateCarousel::list())->toHaveCount(2);
+    expect((new SlateCarousel)->items())->toHaveCount(2);
 });
 
 it('returns default options', function () {
-    $options = SlateCarousel::options();
+    $options = (new SlateCarousel)->options();
 
     expect($options->container->disableFlex)->toBeFalse()
         ->and($options->container->flexColumn)->toBeFalse()
@@ -46,7 +46,7 @@ it('renders a carousel with image slides', function () {
 });
 
 it('renders all carousel variants without errors', function () {
-    foreach (SlateCarousel::list() as $carousel) {
+    foreach ((new SlateCarousel)->items() as $carousel) {
         $html = (string) $this->blade('{{ $carousel }}', ['carousel' => $carousel]);
 
         expect($html)->toContain('data-slot="carousel"');

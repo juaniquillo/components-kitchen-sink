@@ -6,15 +6,18 @@ namespace App\Components\Groups\Bootstrap;
 
 use App\Components\Contracts\Component;
 use App\Components\Options\GroupOptions;
+use App\Showcase\Concerns\IsGroup;
 use Juaniquillo\BackendComponents\Enums\ComponentEnum;
 use Juaniquillo\BackendComponents\Factories\ComponentFactory;
 use Juaniquillo\BaseBackendComponent\Contracts\BackendComponent;
 
 class BootstrapButton implements Component
 {
+    use IsGroup;
+
     const NAME = 'Bootstrap Button';
 
-    public static function list(): array
+    public function items(): array
     {
         return [
             'primary' => self::primary(),
@@ -25,7 +28,7 @@ class BootstrapButton implements Component
         ];
     }
 
-    public static function options(): GroupOptions
+    public function options(): GroupOptions
     {
         return new GroupOptions;
     }

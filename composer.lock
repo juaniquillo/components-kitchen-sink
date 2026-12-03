@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "55c01075f7cd0e23260a18146590e323",
+    "content-hash": "e06899b03ace0ed66903b040537cd22d",
     "packages": [
         {
             "name": "brick/math",
@@ -1132,16 +1132,16 @@
         },
         {
             "name": "juaniquillo/backend-design-system",
-            "version": "v0.4.0",
+            "version": "v0.6.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/juaniquillo/backend-design-system.git",
-                "reference": "858d1ffce45d61210969f456c947651e80acc0f5"
+                "reference": "3a273d58824b6931e4eb3339b78d3a0cb2a6c8ae"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/juaniquillo/backend-design-system/zipball/858d1ffce45d61210969f456c947651e80acc0f5",
-                "reference": "858d1ffce45d61210969f456c947651e80acc0f5",
+                "url": "https://api.github.com/repos/juaniquillo/backend-design-system/zipball/3a273d58824b6931e4eb3339b78d3a0cb2a6c8ae",
+                "reference": "3a273d58824b6931e4eb3339b78d3a0cb2a6c8ae",
                 "shasum": ""
             },
             "require": {
@@ -1197,8 +1197,8 @@
                 "issues": "https://github.com/juaniquillo/backend-design-system/issues",
                 "source": "https://github.com/juaniquillo/backend-design-system"
             },
-            "time": "2026-11-27T03:04:34+00:00",
-            "published-time": "2026-11-27T03:05:12+00:00"
+            "time": "2026-12-01T19:58:50+00:00",
+            "published-time": "2026-12-01T19:59:51+00:00"
         },
         {
             "name": "juaniquillo/base-backend-component",
@@ -1255,7 +1255,8 @@
                 "issues": "https://github.com/juaniquillo/base-backend-component/issues",
                 "source": "https://github.com/juaniquillo/base-backend-component/tree/v0.1.0"
             },
-            "time": "2026-11-11T16:38:32+00:00"
+            "time": "2026-11-11T16:38:32+00:00",
+            "published-time": "2026-11-11T16:40:24+00:00"
         },
         {
             "name": "juaniquillo/crud-assistant",
@@ -3885,7 +3886,8 @@
             "support": {
                 "source": "https://github.com/php-fig/simple-cache/tree/3.0.0"
             },
-            "time": "2021-10-29T13:26:27+00:00"
+            "time": "2021-10-29T13:26:27+00:00",
+            "published-time": "2021-10-29T13:27:19+00:00"
         },
         {
             "name": "psy/psysh",

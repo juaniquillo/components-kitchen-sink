@@ -13,9 +13,9 @@ use Juaniquillo\BaseBackendComponent\Contracts\BackendComponent;
 
 it('builds every gallery box for the given design', function () {
     $design = app(Design::class);
-    $boxes = DesignSystemCollection::boxes();
+    $boxes = DesignSystemCollection::boxes($design);
 
-    $names = array_map(fn (Box $box): string => $box::NAME, $boxes);
+    $names = array_map(fn (Box $box): string => $box->name(), $boxes);
 
     expect($names)->toHaveCount(16)
         ->and(array_unique($names))->toHaveCount(16)
@@ -52,7 +52,7 @@ it('builds every gallery box for the given design', function () {
 });
 
 it('gives every box an example list', function () {
-    $boxes = collect(DesignSystemCollection::boxes())->keyBy(fn (Box $box): string => $box::NAME);
+    $boxes = collect(DesignSystemCollection::boxes(app(Design::class)))->keyBy(fn (Box $box): string => $box->name());
 
     foreach ($boxes as $box) {
         expect($box->examples())->toBeArray();
@@ -98,8 +98,8 @@ it('renders every box on the page', function () {
 });
 
 it('uses a backend component where a box needs a finished element', function () {
-    $cards = collect(DesignSystemCollection::boxes())
-        ->first(fn (Box $box): bool => $box::NAME === 'Cards')
+    $cards = collect(DesignSystemCollection::boxes(app(Design::class)))
+        ->first(fn (Box $box): bool => $box->name() === 'Cards')
         ?->components(app(Design::class)) ?? [];
 
     expect($cards)->not->toBeEmpty()
@@ -107,7 +107,7 @@ it('uses a backend component where a box needs a finished element', function () 
 });
 
 it('gives every box its own container options', function () {
-    $boxes = collect(DesignSystemCollection::boxes())->keyBy(fn (Box $box): string => $box::NAME);
+    $boxes = collect(DesignSystemCollection::boxes(app(Design::class)))->keyBy(fn (Box $box): string => $box->name());
 
     foreach ($boxes as $box) {
         expect($box->options())->toBeInstanceOf(GroupOptions::class);

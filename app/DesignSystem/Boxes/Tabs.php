@@ -25,7 +25,7 @@ final class Tabs implements Box
     {
         return [
             TabsComponent::make($design)
-                ->label('Billing sections')
+                ->ariaLabel('Billing sections')
                 ->items([
                     ['label' => 'Overview', 'href' => '#tabs', 'current' => true,
                         'attributes' => ['id' => 'tab-overview', 'data-tab' => 'overview']],

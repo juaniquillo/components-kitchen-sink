@@ -5,7 +5,7 @@ declare(strict_types=1);
 use App\Components\Groups\Flux\FluxUICards;
 
 it('returns the correct number of card variants', function () {
-    expect(FluxUICards::list())->toHaveCount(6);
+    expect((new FluxUICards)->items())->toHaveCount(6);
 });
 
 it('has the correct NAME constant', function () {
@@ -13,7 +13,7 @@ it('has the correct NAME constant', function () {
 });
 
 it('sets flex-column option', function () {
-    expect(FluxUICards::options()->container->flexColumn)->toBeTrue();
+    expect((new FluxUICards)->options()->container->flexColumn)->toBeTrue();
 });
 
 it('renders a simple card with heading and text', function () {
@@ -76,7 +76,7 @@ it('renders a card with an image at the top', function () {
 });
 
 it('renders all cards via the static list method', function () {
-    $cards = FluxUICards::list();
+    $cards = (new FluxUICards)->items();
 
     foreach ($cards as $card) {
         $html = (string) $this->blade('{{ $card }}', ['card' => $card]);

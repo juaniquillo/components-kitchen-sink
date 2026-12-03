@@ -6,6 +6,7 @@ namespace App\Components\Groups\Svg;
 
 use App\Components\Contracts\Component;
 use App\Components\Options\GroupOptions;
+use App\Showcase\Concerns\IsGroup;
 use Juaniquillo\BaseBackendComponent\Contracts\BackendComponent;
 use Juaniquillo\SvgBackendComponents\Factories\SvgLocalThemeComponentFactory;
 use Juaniquillo\SvgBackendComponents\Shapes\SvgShape;
@@ -13,9 +14,11 @@ use Juaniquillo\SvgBackendComponents\SvgComponentEnum;
 
 class SvgThemedIcons implements Component
 {
+    use IsGroup;
+
     const NAME = 'SVG Themed Icons';
 
-    public static function list(): array
+    public function items(): array
     {
         return [
             'plus' => self::icon('M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z', 'primary'),
@@ -25,7 +28,7 @@ class SvgThemedIcons implements Component
         ];
     }
 
-    public static function options(): GroupOptions
+    public function options(): GroupOptions
     {
         return new GroupOptions;
     }

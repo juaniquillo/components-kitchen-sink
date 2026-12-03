@@ -6,11 +6,12 @@ namespace App\DesignSystem\Boxes\Contracts;
 
 use App\Components\Options\GroupOptions;
 use App\DesignSystem\Examples\Example;
+use App\Showcase\Contracts\Group;
 use Juaniquillo\BackendDesignSystem\Contracts\DesignComponent;
 use Juaniquillo\BackendDesignSystem\Designs\Design;
 use Juaniquillo\BaseBackendComponent\Contracts\BackendComponent;
 
-interface Box
+interface Box extends Group
 {
     public function options(): GroupOptions;
 

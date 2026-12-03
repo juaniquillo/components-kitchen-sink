@@ -6,6 +6,7 @@ namespace App\Components\Groups\Flux;
 
 use App\Components\Contracts\Component;
 use App\Components\Options\GroupOptions;
+use App\Showcase\Concerns\IsGroup;
 use Juaniquillo\BaseBackendComponent\Contracts\BackendComponent;
 use Juaniquillo\FluxBackendComponents\Factories\FluxComponentFactory;
 use Juaniquillo\FluxBackendComponents\FluxBackendComponent;
@@ -13,9 +14,11 @@ use Juaniquillo\FluxBackendComponents\FluxComponentEnum;
 
 class FluxUIBadges implements Component
 {
+    use IsGroup;
+
     const NAME = 'Flux UI Badges';
 
-    public static function list(): array
+    public function items(): array
     {
         return [
             self::default(),
@@ -33,7 +36,7 @@ class FluxUIBadges implements Component
         ];
     }
 
-    public static function options(): GroupOptions
+    public function options(): GroupOptions
     {
         return new GroupOptions;
     }

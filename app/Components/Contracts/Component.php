@@ -4,11 +4,10 @@ declare(strict_types=1);
 
 namespace App\Components\Contracts;
 
-use App\Components\Options\GroupOptions;
+use App\Showcase\Contracts\Group;
 
-interface Component
-{
-    public static function list(): array;
-
-    public static function options(): GroupOptions;
-}
+/**
+ * A kitchen-sink component group. A marker on top of the showcase
+ * contract: same four methods, nothing static.
+ */
+interface Component extends Group {}

@@ -9,11 +9,11 @@ it('has the correct NAME constant', function () {
 });
 
 it('returns 6 button variants', function () {
-    expect(FluxUIButtons::list())->toHaveCount(6);
+    expect((new FluxUIButtons)->items())->toHaveCount(6);
 });
 
 it('returns default options', function () {
-    $options = FluxUIButtons::options();
+    $options = (new FluxUIButtons)->options();
 
     expect($options->container->disableFlex)->toBeFalse()
         ->and($options->container->flexColumn)->toBeFalse()
@@ -64,7 +64,7 @@ it('renders a button with icon', function () {
 });
 
 it('renders all button variants', function () {
-    foreach (FluxUIButtons::list() as $button) {
+    foreach ((new FluxUIButtons)->items() as $button) {
         $html = (string) $this->blade('{{ $button }}', ['button' => $button]);
 
         expect($html)->toContain('data-flux-button');

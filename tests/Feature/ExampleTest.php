@@ -52,7 +52,7 @@ it('welcomes with the product on display', function () {
     expect($html)->toContain('dark:text-zinc-100');
 
     // Counts are derived, never hardcoded.
-    expect($html)->toContain('>'.count(RouteCollectionGroup::list()).'<')
+    expect($html)->toContain('>'.count((new RouteCollectionGroup)->items()).'<')
         ->toContain('>'.(count(MainMenu::items()) - 1).'<')
         ->toContain('>'.count(config('backend-design-system.designs', [])).'<')
         ->toContain('By the numbers')
