@@ -2,6 +2,7 @@
     page-title="Dashboard · Design System"
     :replace-assets="['resources/css/design-system.css', 'resources/js/app.ts']"
     :body-class="$bodyClass"
+    :design="$design"
 >
 
     <x-example-header :design="$design" :designs="$designs" route="design-system.dashboard" />
@@ -38,10 +39,8 @@
 
                 <div class="mt-sm">{{ $notice }}</div>
 
-                @if (session('dashboard-notice'))
-                    <p class="mt-sm rounded border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm text-emerald-700 dark:border-emerald-900 dark:bg-emerald-500/10 dark:text-emerald-300" role="status">
-                        {{ session('dashboard-notice') }}
-                    </p>
+                @if ($flash)
+                    <div class="mt-sm">{{ $flash }}</div>
                 @endif
 
                 <div class="mt-sm grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
@@ -55,7 +54,7 @@
                     <div class="min-w-0">{{ $channels }}</div>
                 </div>
 
-                <div class="mt-sm grid gap-4 lg:grid-cols-3">
+                <div class="mt-sm grid gap-4 lg:grid-cols-3 items-start">
                     <div class="min-w-0 lg:col-span-2">{{ $invoices }}</div>
                     <div class="min-w-0">{{ $invite }}</div>
                 </div>

@@ -28,6 +28,8 @@ it('renders the dashboard in every design', function () {
         'base-dual' => 'dark:bg-zinc-100',
         'classic' => 'bg-slate-900',
         'soft' => 'bg-indigo-600',
+        'grove' => 'bg-emerald-950',
+        'signal' => 'bg-blue-600',
     ];
 
     foreach ($expectations as $design => $token) {
@@ -193,6 +195,80 @@ it('wires the invoice tabs as a real tablist', function () {
         ->toContain('INV-1042');
 });
 
+it('shows each invoice filter count on its tab', function () {
+    $html = $this->get('/design-system/classic/dashboard')->assertOk()->getContent();
+
+    $dom = new DOMDocument;
+    @$dom->loadHTML('<!DOCTYPE html><html><body>'.$html.'</body></html>');
+
+    $xpath = new DOMXPath($dom);
+
+    $expected = [
+        'All' => ['count' => 3, 'spoken' => 'All, 3 invoices'],
+        'Paid' => ['count' => 1, 'spoken' => 'Paid, 1 invoice'],
+        'Overdue' => ['count' => 1, 'spoken' => 'Overdue, 1 invoice'],
+        'Draft' => ['count' => 0, 'spoken' => 'Draft, 0 invoices'],
+    ];
+
+    foreach ($expected as $label => $tab) {
+        $element = $xpath->query('//*[@role="tab"][@aria-label="'.$tab['spoken'].'"]')->item(0);
+
+        expect($element)->toBeInstanceOf(DOMElement::class, 'Missing the '.$label.' tab.')
+            ->and($element->textContent)->toContain($label)
+            ->and($element->textContent)->toContain((string) $tab['count']);
+
+        // The count is a badge with its own tooltip, so the tab keeps a
+        // short visible label while the number stays explained.
+        $badge = $xpath->query('.//*[@title]', $element)->item(0);
+
+        expect($badge)->toBeInstanceOf(DOMElement::class)
+            ->and($badge->getAttribute('title'))->toContain((string) $tab['count']);
+    }
+});
+
+it('rings a notification bell with the unread count', function () {
+    foreach (['classic', 'signal'] as $key) {
+        $html = $this->get('/design-system/'.$key.'/dashboard')->assertOk()->getContent();
+
+        $dom = new DOMDocument;
+        @$dom->loadHTML('<!DOCTYPE html><html><body>'.$html.'</body></html>');
+
+        $xpath = new DOMXPath($dom);
+
+        // The count comes from the overdue filter list, so it cannot drift
+        // from the overdue table it points at.
+        $bell = $xpath->query('//a[@href="#invoices"][@aria-label="Notifications, 1 unread"]')->item(0);
+
+        expect($bell)->toBeInstanceOf(DOMElement::class, 'Missing the bell in '.$key.'.')
+            ->and($bell->textContent)->toContain('1');
+
+        $glyph = $xpath->query('.//*[@aria-hidden="true"]', $bell)->item(0);
+
+        expect($glyph)->toBeInstanceOf(DOMElement::class)
+            ->and($glyph->getAttribute('class'))->toContain('nav-icon--bell');
+
+        $badge = $xpath->query('.//*[@title="1 unread notification"]', $bell)->item(0);
+
+        $fill = $key === 'signal' ? 'bg-[#fef2f2]' : 'bg-red-50';
+
+        expect($badge)->toBeInstanceOf(DOMElement::class)
+            ->and(trim($badge->textContent))->toBe('1')
+            ->and($badge->getAttribute('class'))
+            ->toContain('absolute')
+            ->toContain('-right-3')
+            ->toContain('-top-3')
+            ->toContain('rounded-full')
+            ->toContain($fill)
+            ->not->toContain('rounded-md');
+
+        // The label is the positioning context the badge hangs from.
+        $label = $xpath->query('.//*[contains(@class, "nav-icon-label")]', $bell)->item(0);
+
+        expect($label)->toBeInstanceOf(DOMElement::class)
+            ->and($label->getAttribute('class'))->toContain('relative');
+    }
+});
+
 it('reads as an app, not a showcase page', function () {
     $this->get('/design-system/dashboard')->assertRedirect('/design-system/classic/dashboard');
     $this->get('/design-system/dashboard?design=soft')->assertRedirect('/design-system/soft/dashboard');
@@ -225,7 +301,7 @@ it('reads as an app, not a showcase page', function () {
         ->toContain('<div class="px-4 py-6"')
         ->toContain('max-w-6xl')
         ->toContain('id="dashboard-menu"')
-        ->toContain('acme-mark.svg')
+        ->toContain('mark-brand')
         ->toContain('Acme Studio')
         ->toContain('aria-label="Menu"')
         ->toContain('aria-haspopup="dialog"')
@@ -341,7 +417,7 @@ it('covers keyboard tabs, empty states and bar tooltips', function () {
 });
 
 it('styles the tablist from the active design', function () {
-    foreach (['base', 'base-dual', 'classic', 'soft'] as $key) {
+    foreach (['base', 'base-dual', 'classic', 'soft', 'grove', 'signal'] as $key) {
         $html = $this->get('/design-system/'.$key.'/dashboard')->assertOk()->getContent();
 
         $dom = new DOMDocument;
@@ -376,6 +452,10 @@ it('gives classic its own canvas', function () {
 
     expect($gallery)->toContain('<div class="bg-slate-100 dark:bg-slate-900 p-sm">');
 
+    $signal = $this->get('/design-system/signal/dashboard')->assertOk()->getContent();
+
+    expect($signal)->toContain('bg-[#f8f8f6] dark:bg-[#0b0b0d]');
+
     $base = $this->get('/design-system')->assertOk()->getContent();
 
     expect($base)->toContain('component-box-bg');
@@ -388,7 +468,7 @@ it('renders every box example in every design', function () {
 
     expect($withExamples)->toHaveCount(6);
 
-    foreach (['base', 'base-dual', 'classic', 'soft'] as $key) {
+    foreach (['base', 'base-dual', 'classic', 'soft', 'grove', 'signal'] as $key) {
         config(['backend-design-system.default' => $key]);
         app()->forgetInstance(Design::class);
 
@@ -431,15 +511,40 @@ it('sends invites and creates invoices without a 405', function () {
     ])->assertSessionHasErrors('invite-email');
 });
 
-it('shows the dashboard flash after a demo submit', function () {
-    $this
-        ->post(route('design-system.dashboard.invite', ['design' => 'classic']), [
-            'invite-email' => 'sam@example.com',
-            'invite-role' => 'member',
-        ])
-        ->assertRedirect();
+it('shows the dashboard flash through the active design', function () {
+    $this->post(route('design-system.dashboard.invite', ['design' => 'classic']), [
+        'invite-email' => 'sam@example.com',
+        'invite-role' => 'member',
+    ])->assertRedirect();
 
-    $html = $this->get('/design-system/classic/dashboard')->assertOk()->getContent();
+    $classic = $this->get('/design-system/classic/dashboard')->assertOk()->getContent();
 
-    expect($html)->toContain('Invite sent to sam@example.com.');
+    $dom = new DOMDocument;
+    @$dom->loadHTML('<!DOCTYPE html><html><body>'.$classic.'</body></html>');
+
+    $status = (new DOMXPath($dom))->query('//*[@role="status"]')->item(0);
+
+    expect($status)->toBeInstanceOf(DOMElement::class)
+        ->and($status->textContent)->toContain('Invite sent to sam@example.com.')
+        ->and($status->getAttribute('class'))->toContain('bg-emerald-50')
+        ->and($status->getAttribute('class'))->not->toContain('px-3 py-2');
+
+    // Signal carries its own flat success fill, not the emerald tint the
+    // blade used to hardcode.
+    $this->post(route('design-system.dashboard.invite', ['design' => 'signal']), [
+        'invite-email' => 'sam@example.com',
+        'invite-role' => 'member',
+    ])->assertRedirect();
+
+    $signal = $this->get('/design-system/signal/dashboard')->assertOk()->getContent();
+
+    $dom = new DOMDocument;
+    @$dom->loadHTML('<!DOCTYPE html><html><body>'.$signal.'</body></html>');
+
+    $status = (new DOMXPath($dom))->query('//*[@role="status"]')->item(0);
+
+    expect($status)->toBeInstanceOf(DOMElement::class)
+        ->and($status->textContent)->toContain('Invite sent to sam@example.com.')
+        ->and($status->getAttribute('class'))->toContain('bg-[#d1fae5]')
+        ->and($status->getAttribute('class'))->not->toContain('px-3 py-2');
 });

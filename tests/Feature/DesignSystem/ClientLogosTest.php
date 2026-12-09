@@ -38,7 +38,7 @@ it('fills half the meridian and the copperline mark', function () {
 
 it('commits the built logos without drift', function () {
     foreach (ClientLogos::FILES as $file) {
-        $committed = public_path('logos/'.$file);
+        $committed = resource_path('logos/'.$file);
 
         expect(file_exists($committed))->toBeTrue();
 

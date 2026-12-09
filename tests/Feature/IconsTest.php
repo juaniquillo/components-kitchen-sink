@@ -21,6 +21,6 @@ it('builds maskable theme icons', function () {
 
 it('commits the built icons', function () {
     foreach (Icons::FILES as $file) {
-        expect(file_exists(public_path('icons/'.$file)))->toBeTrue();
+        expect(file_exists(resource_path('icons/'.$file)))->toBeTrue();
     }
 });

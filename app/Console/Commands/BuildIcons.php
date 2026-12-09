@@ -10,12 +10,12 @@ use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
 
 #[Signature('icons:build {--path= : Directory for the icon files}')]
-#[Description('Build the static theme icons into the public folder')]
+#[Description('Build the static theme icons into the resources folder')]
 class BuildIcons extends Command
 {
     public function handle(): int
     {
-        $directory = (string) ($this->option('path') ?: public_path('icons'));
+        $directory = (string) ($this->option('path') ?: resource_path('icons'));
 
         Icons::build($directory);
 

@@ -19,7 +19,7 @@ it('builds a maskable site mark', function () {
 
 it('commits the built site mark without drift', function () {
     foreach (SiteMark::FILES as $file) {
-        $committed = public_path('site/'.$file);
+        $committed = resource_path('site/'.$file);
 
         expect(file_exists($committed))->toBeTrue();
 
@@ -36,7 +36,8 @@ it('locks the site up without Acme paint', function () {
 
     expect($html)
         ->toContain('Components Kitchen Sink')
-        ->toContain('kitchen-sink.svg')
+        ->toContain('mark-site')
+        ->not->toContain('mark-brand')
         ->not->toContain('bg-brand')
         ->not->toContain('acme-mark');
 });

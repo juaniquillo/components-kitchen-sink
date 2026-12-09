@@ -57,6 +57,16 @@ return [
         ],
 
         // design-system:designs
+        'signal' => [
+            'label' => 'Signal',
+            'path' => 'views/backend-design-system/signal',
+            'dark' => 'adaptive',
+        ],
+        'grove' => [
+            'label' => 'Grove',
+            'path' => 'views/backend-design-system/grove',
+            'dark' => 'adaptive',
+        ],
         'classic' => [
             'label' => 'Classic',
             'path' => 'views/backend-design-system/classic',

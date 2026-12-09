@@ -1,6 +1,7 @@
 /* The design system's own build: loaded only by /design-system, so its
    theme classes never reach the rest of the site. */
 @import './base.css';
+@import './design-fonts.css';
 
 @source '../views';
 @source '../../app/Components/**/*.php';

@@ -11,7 +11,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>{{ $pageTitle ?? 'Title' }}</title>
 
-    @include('partials.fonts')
+    @include('partials.fonts', ['design' => $design ?? null])
 
     @php
        // The local assets are the ones Vite knows about: the paths in its

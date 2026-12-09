@@ -53,6 +53,22 @@ final class Dashboard
         'INV-1044' => ['Open', BadgeVariant::Default, '€2,020.00'],
     ];
 
+    /**
+     * The invoice filters: one list drives the tab, its count and its
+     * table, so a badge can never disagree with the rows it opens.
+     *
+     * @return array<string, array{label: string, ids: array<int, string>, total: ?string}>
+     */
+    private static function invoiceFilters(): array
+    {
+        return [
+            'all' => ['label' => 'All', 'ids' => array_keys(self::INVOICES), 'total' => '€4,120.00'],
+            'paid' => ['label' => 'Paid', 'ids' => ['INV-1042'], 'total' => '€1,240.00'],
+            'overdue' => ['label' => 'Overdue', 'ids' => ['INV-1043'], 'total' => '€860.00'],
+            'draft' => ['label' => 'Draft', 'ids' => [], 'total' => null],
+        ];
+    }
+
     public static function breadcrumb(Design $design): Breadcrumb
     {
         return Breadcrumb::make($design)->items([
@@ -73,10 +89,17 @@ final class Dashboard
 
     public static function actions(Design $design): Inline
     {
+        $count = count(self::invoiceFilters()['overdue']['ids']);
+        $noun = $count === 1 ? 'notification' : 'notifications';
+
         return Inline::make($design)->children([
             Button::make($design)->label('Export'),
             Button::make($design)->label('New invoice')->variant(ButtonVariant::Primary)
                 ->attributes(['command' => 'show-modal', 'commandfor' => 'new-invoice']),
+            Link::make($design)
+                ->label(self::notificationBell($design, $count, $count.' unread '.$noun))
+                ->href('#invoices')
+                ->attributes(['aria-label' => 'Notifications, '.$count.' unread']),
         ]);
     }
 
@@ -125,26 +148,25 @@ final class Dashboard
      */
     public static function invoices(Design $design): Card
     {
-        $panels = [
-            self::invoicePanel($design, 'all', array_keys(self::INVOICES), '€4,120.00'),
-            self::invoicePanel($design, 'paid', ['INV-1042'], '€1,240.00'),
-            self::invoicePanel($design, 'overdue', ['INV-1043'], '€860.00'),
-            self::invoicePanel($design, 'draft', [], null),
-        ];
+        $filters = self::invoiceFilters();
+
+        $panels = [];
+        $tabs = [];
+
+        foreach ($filters as $key => $filter) {
+            $panels[] = self::invoicePanel($design, $key, $filter['ids'], $filter['total']);
+            $tabs[$key] = ['label' => $filter['label'], 'count' => count($filter['ids'])];
+        }
 
         return Card::make($design)
             ->title('Invoices')
+            ->attributes(['id' => 'invoices'])
             ->body(Stack::make($design)
                 ->space(Size::Md)
                 ->attributes(['x-data' => "{ tab: 'all' }"])
                 ->children([
                     self::invoiceToolbar($design),
-                    self::tabStrip($design, [
-                        'all' => 'All',
-                        'paid' => 'Paid',
-                        'overdue' => 'Overdue',
-                        'draft' => 'Draft',
-                    ]),
+                    self::tabStrip($design, $tabs),
                     ...$panels,
                 ]))
             ->footer(Stack::make($design)->space(Size::Sm)->children([
@@ -398,7 +420,7 @@ final class Dashboard
     }
 
     /**
-     * @param  array<string, string>  $tabs
+     * @param  array<string, array{label: string, count: int}>  $tabs
      */
     private static function tabStrip(Design $design, array $tabs): MainBackendComponent
     {
@@ -407,18 +429,32 @@ final class Dashboard
 
         $items = [];
 
-        foreach ($tabs as $key => $label) {
+        foreach ($tabs as $key => $tab) {
             $isCurrent = $key === 'all';
+            $label = $tab['label'];
+            $count = $tab['count'];
+            $invoices = $count === 1 ? 'invoice' : 'invoices';
 
             $items[] = self::element($design, ComponentEnum::LI)
                 ->setThemes(['tabs' => 'item'])
                 ->setContent(
                     self::element($design, ComponentEnum::BUTTON)
-                        ->setContent($label)
+                        ->setContent(
+                            self::element($design, ComponentEnum::SPAN)
+                                ->setAttribute('class', 'inline-flex items-center gap-1.5')
+                                ->setContents([
+                                    $label,
+                                    Badge::make($design)
+                                        ->label((string) $count)
+                                        ->attributes(['title' => $count.' '.$invoices])
+                                        ->component(),
+                                ])
+                        )
                         ->setAttributes([
                             'type' => 'button',
                             'role' => 'tab',
                             'id' => 'invoice-tab-'.$key,
+                            'aria-label' => $label.', '.$count.' '.$invoices,
                             'aria-controls' => 'invoice-panel-'.$key,
                             'aria-selected' => $isCurrent ? 'true' : 'false',
                             'x-on:click' => "tab = '".$key."'",
@@ -547,6 +583,52 @@ final class Dashboard
                     ->setAttributes(['aria-hidden' => 'true'])
                     ->setThemes(['nav' => 'icon-'.$icon]),
                 $text,
+            ]);
+    }
+
+    /**
+     * A bell glyph plus the unread count in the design's own badge, passed
+     * to the design's Link as one component label. The count comes from the
+     * invoice filters, so it cannot disagree with the tables below.
+     */
+    private static function notificationBell(Design $design, int $count, string $title): MainBackendComponent
+    {
+        $glyph = LocalThemeComponentFactory::make(ComponentEnum::SPAN);
+
+        if (! $glyph instanceof MainBackendComponent) {
+            throw new RuntimeException('Dashboard builds MainBackendComponent instances.');
+        }
+
+        $label = LocalThemeComponentFactory::make(ComponentEnum::SPAN);
+
+        if (! $label instanceof MainBackendComponent) {
+            throw new RuntimeException('Dashboard builds MainBackendComponent instances.');
+        }
+
+        $badge = Badge::make($design)
+            ->label((string) $count)
+            ->variant(BadgeVariant::Danger)
+            ->attributes(['title' => $title])
+            ->component();
+
+        if (! $badge instanceof MainBackendComponent) {
+            throw new RuntimeException('Dashboard builds MainBackendComponent instances.');
+        }
+
+        // The Badge fixes its own radius; the backend component still lets
+        // the caller overwrite a theme, so the count becomes a pill and the
+        // position rides along without an important modifier.
+        $badge->setTheme('radius', 'full', overwrite: true);
+        $badge->setAttribute('class', 'absolute -right-2 -top-2');
+
+        return $label
+            ->setThemes(['nav' => 'icon-label'])
+            ->setAttribute('class', 'relative')
+            ->setContents([
+                $glyph
+                    ->setAttributes(['aria-hidden' => 'true'])
+                    ->setThemes(['nav' => 'icon-bell']),
+                $badge,
             ]);
     }
 

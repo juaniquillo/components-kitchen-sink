@@ -19,7 +19,7 @@ it('builds a maskable brand mark', function () {
 
 it('commits the built brand mark without drift', function () {
     foreach (Brand::FILES as $file) {
-        $committed = public_path('brand/'.$file);
+        $committed = resource_path('brand/'.$file);
 
         expect(file_exists($committed))->toBeTrue();
 
@@ -36,7 +36,8 @@ it('locks the brand up from the brand theme only', function () {
 
     expect($html)
         ->toContain('Acme Studio')
-        ->toContain('acme-mark.svg')
+        ->toContain('mark-brand')
+        ->not->toContain('mask:url')
         ->not->toContain('bg-zinc')
         ->not->toContain('bg-slate')
         ->not->toContain('bg-indigo');

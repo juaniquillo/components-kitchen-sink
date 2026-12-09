@@ -27,7 +27,12 @@ it('lists the bundled designs and marks the requested one', function () {
         $labels[] = trim($link->textContent);
     }
 
-    expect($labels)->toBe(['Base', 'Base Dark', 'Base Dual', 'Classic', 'Soft']);
+    expect($labels)->toBe(['Base', 'Base Dark', 'Base Dual', 'Signal', 'Grove', 'Classic', 'Soft']);
+
+    $active = $xpath->query('//a[contains(@href, "/design-system/grove")]')->item(0);
+
+    expect($active)->toBeInstanceOf(DOMElement::class)
+        ->and($active->getAttribute('aria-current'))->toBe('');
 
     $active = $xpath->query('//a[contains(@href, "/design-system/base-dual")]')->item(0);
 
@@ -50,6 +55,39 @@ it('redirects the old query-string addresses', function () {
 
 it('rejects unknown designs', function () {
     $this->get('/design-system/nope')->assertNotFound();
+});
+
+it('renders Grove with its ivory canvas and forest-green primary', function () {
+    $html = $this->get('/design-system/grove')->assertOk()->getContent();
+
+    // The canvas is the design's own surface, not the shared zinc.
+    expect($html)
+        ->toContain('bg-[#faf8f3]')
+        ->toContain('bg-emerald-950')
+        ->not->toContain('bg-slate-900');
+});
+
+it('renders Signal with its paper canvas and blue accent', function () {
+    $html = $this->get('/design-system/signal')->assertOk()->getContent();
+
+    // The skill's page surface is not the shared zinc or the ivory.
+    expect($html)
+        ->toContain('bg-[#f8f8f6]')
+        ->toContain('bg-blue-600')
+        ->not->toContain('bg-[#faf8f3]');
+});
+
+it('scopes the canvas fonts to the active design', function () {
+    $signal = $this->get('/design-system/signal/dashboard')->assertOk()->getContent();
+
+    expect($signal)
+        ->toContain('design-signal')
+        ->toContain('family=space-grotesk:500,600,700');
+
+    // A bundled design ships no font file, so the canvas keeps the default.
+    $base = $this->get('/design-system/base-dual/dashboard')->assertOk()->getContent();
+
+    expect($base)->not->toContain('design-signal');
 });
 
 it('keeps the gallery addressable for assistive technology', function () {

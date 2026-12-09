@@ -10,12 +10,12 @@ use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
 
 #[Signature('sink:build {--path= : Directory for the site mark files}')]
-#[Description('Build the static kitchen sink mark into the public folder')]
+#[Description('Build the static kitchen sink mark into the resources folder')]
 class BuildSiteMark extends Command
 {
     public function handle(): int
     {
-        $directory = (string) ($this->option('path') ?: public_path('site'));
+        $directory = (string) ($this->option('path') ?: resource_path('site'));
 
         SiteMark::build($directory);
 

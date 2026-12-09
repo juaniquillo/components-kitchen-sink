@@ -206,6 +206,8 @@ it('renders the gallery in every design', function () {
         'base-dual' => 'dark:bg-zinc-100',
         'classic' => 'bg-slate-900',
         'soft' => 'bg-indigo-600',
+        'grove' => 'bg-emerald-950',
+        'signal' => 'bg-blue-600',
     ];
 
     foreach ($expectations as $design => $token) {

@@ -1,0 +1,29 @@
+/*
+| Per-design type.
+| The canvas and the gallery stamp a design key class. The families are
+| variables, so the type layer (body, headings) and every font utility
+| follow the scope, including the shared example header. A design without
+| a font.blade.php has no rule here and keeps the base tokens.
+*/
+
+.design-soft {
+    --font-display: 'Quicksand', 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+    font-family: var(--font-sans);
+}
+
+.design-classic {
+    --font-sans: 'Inter', 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-display: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+    font-family: var(--font-sans);
+}
+
+.design-grove {
+    --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+    font-family: var(--font-sans);
+}
+
+.design-signal {
+    --font-sans: 'Inter Tight', 'Inter', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-display: 'Space Grotesk', 'Inter Tight', ui-sans-serif, system-ui, sans-serif;
+    font-family: var(--font-sans);
+}

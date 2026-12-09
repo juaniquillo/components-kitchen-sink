@@ -10,12 +10,12 @@ use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
 
 #[Signature('logos:build {--path= : Directory for the logo files}')]
-#[Description('Build the static client logos into the public folder')]
+#[Description('Build the static client logos into the resources folder')]
 class BuildLogos extends Command
 {
     public function handle(): int
     {
-        $directory = (string) ($this->option('path') ?: public_path('logos'));
+        $directory = (string) ($this->option('path') ?: resource_path('logos'));
 
         ClientLogos::build($directory);
 

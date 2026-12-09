@@ -8,7 +8,7 @@ use Juaniquillo\BackendDesignSystem\Theme\Size;
 use Juaniquillo\BackendDesignSystem\Theme\Trend;
 
 it('renders headline figures with list semantics in every design', function () {
-    foreach (['base', 'base-dual', 'classic', 'soft'] as $key) {
+    foreach (['base', 'base-dual', 'classic', 'soft', 'grove', 'signal'] as $key) {
         config(['backend-design-system.default' => $key]);
         app()->forgetInstance(Design::class);
 

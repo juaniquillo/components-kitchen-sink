@@ -73,7 +73,7 @@ it('serves the landing page with gallery and theme chrome only', function () {
         'northloop' => ['text-violet-600', 'font-bold', 'tracking-normal'],
         'copperline' => ['text-rose-600', 'font-semibold', 'tracking-[0.14em]'],
     ] as $logo => $classes) {
-        expect($html)->toContain('/logos/'.$logo.'.svg');
+        expect($html)->toContain('mark-'.$logo);
 
         foreach ($classes as $class) {
             expect($html)->toContain($class);
@@ -99,7 +99,7 @@ it('serves the landing page with gallery and theme chrome only', function () {
 });
 
 it('renders the landing page in every design', function () {
-    foreach (['base', 'base-dark', 'base-dual', 'classic', 'soft'] as $design) {
+    foreach (['base', 'base-dark', 'base-dual', 'classic', 'soft', 'grove', 'signal'] as $design) {
         $html = $this->get('/design-system/'.$design.'/landing')->assertOk()->getContent();
 
         expect($html)->toContain('Invoices that pay themselves');
@@ -140,7 +140,7 @@ it('wears the brand through the brand theme', function () {
     // The lockup mark, the hero wash and the footer accent resolve
     // through the brand group, never hardcoded in a view.
     expect($html)
-        ->toContain('acme-mark.svg')
+        ->toContain('mark-brand')
         ->toContain('from-brand-100/70')
         ->toContain('bg-brand-600')
         ->toContain('text-brand-700');
@@ -291,16 +291,38 @@ it('lands on the newsletter with the error after a bad submit', function () {
         ->toContain('value="not-an-email"');
 });
 
-it('shows the subscribe flash after a demo submit', function () {
-    $this
-        ->post(route('design-system.landing.subscribe', ['design' => 'classic']), [
-            'newsletter-email' => 'sam@example.com',
-        ])
-        ->assertRedirect();
+it('shows the subscribe flash through the active design', function () {
+    $this->post(route('design-system.landing.subscribe', ['design' => 'classic']), [
+        'newsletter-email' => 'sam@example.com',
+    ])->assertRedirect();
 
-    $html = $this->get('/design-system/classic/landing')->assertOk()->getContent();
+    $classic = $this->get('/design-system/classic/landing')->assertOk()->getContent();
 
-    expect($html)->toContain('You are on the list. See you Thursday.');
+    $dom = new DOMDocument;
+    @$dom->loadHTML('<!DOCTYPE html><html><body>'.$classic.'</body></html>');
+
+    $status = (new DOMXPath($dom))->query('//*[@role="status"]')->item(0);
+
+    expect($status)->toBeInstanceOf(DOMElement::class)
+        ->and($status->textContent)->toContain('You are on the list. See you Thursday.')
+        ->and($status->getAttribute('class'))->toContain('bg-emerald-50')
+        ->and($status->getAttribute('class'))->not->toContain('px-3 py-2');
+
+    $this->post(route('design-system.landing.subscribe', ['design' => 'signal']), [
+        'newsletter-email' => 'sam@example.com',
+    ])->assertRedirect();
+
+    $signal = $this->get('/design-system/signal/landing')->assertOk()->getContent();
+
+    $dom = new DOMDocument;
+    @$dom->loadHTML('<!DOCTYPE html><html><body>'.$signal.'</body></html>');
+
+    $status = (new DOMXPath($dom))->query('//*[@role="status"]')->item(0);
+
+    expect($status)->toBeInstanceOf(DOMElement::class)
+        ->and($status->textContent)->toContain('You are on the list. See you Thursday.')
+        ->and($status->getAttribute('class'))->toContain('bg-[#d1fae5]')
+        ->and($status->getAttribute('class'))->not->toContain('px-3 py-2');
 });
 
 it('links the landing page from the gallery', function () {

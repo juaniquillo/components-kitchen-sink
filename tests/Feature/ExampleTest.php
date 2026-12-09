@@ -30,11 +30,11 @@ it('welcomes with the product on display', function () {
         ->toContain('One sink, every package')
         ->toContain('Explore the sections')
         ->toContain('href="#explore"')
-        ->toContain('kitchen-sink.svg')
+        ->toContain('mark-site')
         ->toContain('bg-sink-600')
         ->toContain('The packages, live on this page')
         ->toContain('Built with the backend component packages')
-        ->not->toContain('acme-mark.svg')
+        ->not->toContain('mark-brand')
         ->not->toContain('juaniquillo');
 
     // The taste strip proves three slices of the packages.

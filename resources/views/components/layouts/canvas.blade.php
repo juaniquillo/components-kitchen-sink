@@ -1,5 +1,6 @@
 @php
     $pageTitle = $pageTitle ?? 'Title';
+    $designKey = $design->key ?? null;
 @endphp
 
 <!DOCTYPE html>
@@ -10,7 +11,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>{{ $pageTitle }}</title>
 
-    @include('partials.fonts')
+    @include('partials.fonts', ['design' => $design ?? null])
 
     @php
         // Same asset contract as the default layout, without the site nav:
@@ -57,7 +58,7 @@
         document.documentElement.dataset.bsTheme = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
     </script>
 </head>
-<body class="font-sans antialiased {{ $bodyClass ?? 'bg-zinc-100 dark:bg-zinc-900' }} dark:text-white">
+<body class="font-sans antialiased {{ $bodyClass ?? 'bg-zinc-100 dark:bg-zinc-900' }} {{ \App\DesignSystem\DesignFonts::scope($designKey) }} dark:text-white">
 
     <main>
         {{ $slot }}

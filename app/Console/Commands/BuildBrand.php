@@ -10,12 +10,12 @@ use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
 
 #[Signature('brand:build {--path= : Directory for the brand files}')]
-#[Description('Build the static Acme brand mark into the public folder')]
+#[Description('Build the static Acme brand mark into the resources folder')]
 class BuildBrand extends Command
 {
     public function handle(): int
     {
-        $directory = (string) ($this->option('path') ?: public_path('brand'));
+        $directory = (string) ($this->option('path') ?: resource_path('brand'));
 
         Brand::build($directory);
 

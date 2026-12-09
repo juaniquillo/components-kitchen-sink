@@ -26,4 +26,5 @@ return [
     'icon-bolt' => 'nav-icon nav-icon--bolt',
     'icon-shield' => 'nav-icon nav-icon--shield',
     'icon-layers' => 'nav-icon nav-icon--layers',
+    'icon-bell' => 'nav-icon nav-icon--bell',
 ];

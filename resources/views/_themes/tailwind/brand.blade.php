@@ -6,7 +6,7 @@
 // so no view or builder hardcodes a brand class.
 return [
     'lockup' => 'flex items-center gap-2',
-    'mark' => 'inline-block h-6 w-6 shrink-0 bg-current [mask:url(/brand/acme-mark.svg)_center/contain_no-repeat] [-webkit-mask:url(/brand/acme-mark.svg)_center/contain_no-repeat]',
+    'mark' => 'inline-block h-6 w-6 shrink-0 bg-current mark mark-brand',
     'wordmark' => 'text-lg font-semibold tracking-tight',
     'icon' => 'text-brand-600 dark:text-brand-300',
     'wash' => 'bg-linear-to-b from-brand-100/70 via-transparent px-4 py-16 dark:from-brand-950/50',

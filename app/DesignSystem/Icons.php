@@ -23,7 +23,7 @@ final class Icons
     /**
      * @var array<int, string>
      */
-    public const FILES = ['sun.svg', 'moon.svg', 'auto.svg', 'overview.svg', 'invoices.svg', 'clients.svg', 'settings.svg', 'menu.svg', 'close.svg', 'bolt.svg', 'shield.svg', 'layers.svg'];
+    public const FILES = ['sun.svg', 'moon.svg', 'auto.svg', 'overview.svg', 'invoices.svg', 'clients.svg', 'settings.svg', 'menu.svg', 'close.svg', 'bolt.svg', 'shield.svg', 'layers.svg', 'bell.svg'];
 
     public static function build(string $directory): void
     {
@@ -40,6 +40,7 @@ final class Icons
             'bolt' => self::bolt(),
             'shield' => self::shield(),
             'layers' => self::layers(),
+            'bell' => self::bell(),
         ];
 
         foreach ($icons as $name => $icon) {
@@ -299,6 +300,30 @@ final class Icons
                         'stroke-linecap' => 'round',
                         'stroke-linejoin' => 'round',
                     ]),
+            ]);
+    }
+
+    /**
+     * A bell outline for the dashboard notifications.
+     */
+    public static function bell(): SvgBackendComponent
+    {
+        $stroke = [
+            'fill' => 'none',
+            'stroke' => 'black',
+            'stroke-width' => '2',
+            'stroke-linecap' => 'round',
+            'stroke-linejoin' => 'round',
+        ];
+
+        return SvgComponentFactory::make(SvgComponentEnum::SVG)
+            ->setXmlns()
+            ->setViewBox(0, 0, 24, 24)
+            ->setContents([
+                SvgShape::path('M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9')
+                    ->setAttributes($stroke),
+                SvgShape::path('M13.73 21a2 2 0 0 1-3.46 0')
+                    ->setAttributes($stroke),
             ]);
     }
 

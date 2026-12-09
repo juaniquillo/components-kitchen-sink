@@ -19,6 +19,8 @@ final class DesignCanvas
      */
     private const OVERRIDES = [
         'classic' => 'bg-slate-100 dark:bg-slate-900',
+        'grove' => 'bg-[#faf8f3] dark:bg-stone-950',
+        'signal' => 'bg-[#f8f8f6] dark:bg-[#0b0b0d]',
     ];
 
     public static function override(string $key): ?string

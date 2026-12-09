@@ -2,6 +2,7 @@
     page-title="Acme Studio · Design System"
     :replace-assets="['resources/css/design-system.css', 'resources/js/app.ts']"
     :body-class="$bodyClass"
+    :design="$design"
 >
 
     <x-example-header :design="$design" :designs="$designs" route="design-system.landing" />
@@ -20,10 +21,8 @@
         <div class="mx-auto mt-24 max-w-3xl">{{ $faq }}</div>
 
         <div class="mx-auto mt-24 max-w-xl scroll-mt-24" id="newsletter">
-            @if (session('landing-notice'))
-                <p class="mb-4 rounded border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm text-emerald-700 dark:border-emerald-900 dark:bg-emerald-500/10 dark:text-emerald-300" role="status">
-                    {{ session('landing-notice') }}
-                </p>
+            @if ($flash)
+                <div class="mb-4">{{ $flash }}</div>
             @endif
 
             {{ $newsletter }}

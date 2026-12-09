@@ -1,9 +1,10 @@
 <x-layouts.default
     page-title="Design System"
     :replace-assets="['resources/css/design-system.css', 'resources/js/app.ts']"
+    :design="$design"
 >
 
-    <div class="design-system">
+    <div class="design-system {{ \App\DesignSystem\DesignFonts::scope($design->key) }}">
         <div class="text-center">
         <h1 class="text-4xl font-bold">Design System</h1>
 
