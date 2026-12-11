@@ -7,7 +7,9 @@
         
         <h1 class="text-4xl font-bold text-center no-margin">{{ $name }}</h1>
 
-        {{ $links }}
+        <nav aria-label="Component groups">
+            {{ $links }}
+        </nav>
 
         <div class="component-container mt-sm">
             @foreach ($groups as $group)

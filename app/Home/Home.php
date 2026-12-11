@@ -59,10 +59,6 @@ final class Home
             ])
             ->component();
 
-        if (! $component instanceof MainBackendComponent) {
-            throw new RuntimeException('Home builds MainBackendComponent instances.');
-        }
-
         return $component;
     }
 
@@ -117,20 +113,12 @@ final class Home
                     static function (Card $card): MainBackendComponent {
                         $cardComponent = $card->component();
 
-                        if (! $cardComponent instanceof MainBackendComponent) {
-                            throw new RuntimeException('Home builds MainBackendComponent instances.');
-                        }
-
                         return $cardComponent;
                     },
                     $cards,
                 )),
             ])
             ->component();
-
-        if (! $component instanceof MainBackendComponent) {
-            throw new RuntimeException('Home builds MainBackendComponent instances.');
-        }
 
         return $component;
     }
@@ -185,10 +173,6 @@ final class Home
             ])
             ->component();
 
-        if (! $component instanceof MainBackendComponent) {
-            throw new RuntimeException('Home builds MainBackendComponent instances.');
-        }
-
         return $component;
     }
 
@@ -233,10 +217,6 @@ final class Home
                 Text::make($design)->text('Built with the backend component packages. The toggle up top switches the whole page.'),
             ])
             ->component();
-
-        if (! $component instanceof MainBackendComponent) {
-            throw new RuntimeException('Home builds MainBackendComponent instances.');
-        }
 
         return $component;
     }

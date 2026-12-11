@@ -202,10 +202,6 @@ final class Landing
                 ->attributes(['class' => 'flex items-center gap-2'])
                 ->component();
 
-            if (! $heading instanceof MainBackendComponent) {
-                throw new RuntimeException('Landing builds MainBackendComponent instances.');
-            }
-
             $cards[] = Card::make($design)
                 ->title($heading->prependContent(self::glyph($design, $feature['icon'])))
                 ->body(Text::make($design)->text($feature['body']));
@@ -228,20 +224,12 @@ final class Landing
                         static function (Card $card): MainBackendComponent {
                             $component = $card->component();
 
-                            if (! $component instanceof MainBackendComponent) {
-                                throw new RuntimeException('Landing builds MainBackendComponent instances.');
-                            }
-
                             return $component;
                         },
                         $cards,
                     )),
             ])
             ->component();
-
-        if (! $stack instanceof MainBackendComponent) {
-            throw new RuntimeException('Landing builds MainBackendComponent instances.');
-        }
 
         return $stack;
     }
@@ -271,15 +259,12 @@ final class Landing
                         ->setContents([
                             self::toggle($design, 'Monthly', 'yearly = false', '! yearly', $primary, $ghost),
                             self::toggle($design, 'Yearly', 'yearly = true', 'yearly', $primary, $ghost),
-                        ]),                    self::element($design, ComponentEnum::DIV)
+                        ]),
+                    self::element($design, ComponentEnum::DIV)
                         ->setAttribute('class', 'grid gap-4 md:grid-cols-3')
                         ->setContents(array_map(
                             static function (Card $plan): MainBackendComponent {
                                 $component = $plan->component();
-
-                                if (! $component instanceof MainBackendComponent) {
-                                    throw new RuntimeException('Landing builds MainBackendComponent instances.');
-                                }
 
                                 return $component;
                             },

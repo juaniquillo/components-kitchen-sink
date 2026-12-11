@@ -62,13 +62,18 @@
 </head>
 <body class="site-body">
 
+    <header class="site-header">
+        <div class="site-header__inner">
+            <nav class="main-nav" aria-label="Main">
+                {{ $mainMenu }}
+                @if (!($disableLocalAssets ?? false))
+                    {{ \App\Menu\AppearanceToggle::make() }}
+                @endif
+            </nav>
+        </div>
+    </header>
+
     <div class="main-wrapper">
-        <nav class="main-nav">
-            {{ $mainMenu }}
-            @if (!($disableLocalAssets ?? false))
-                {{ \App\Menu\AppearanceToggle::make() }}
-            @endif
-        </nav>
         <main class="mt-sm">
             {{ $slot }}
         </main>

@@ -43,9 +43,9 @@ Route::get('/', function () {
 
 Route::get('components/{group?}', function (?string $group = null) {
 
-    $group = $group ?? 'backend-component';
+    $groupKey = $group ?? 'backend-component';
     $routes = new RouteCollectionGroup;
-    $group = $routes::get($group);
+    $group = $routes::get($groupKey);
 
     if (! $group) {
         return abort(404);
@@ -55,7 +55,7 @@ Route::get('components/{group?}', function (?string $group = null) {
         ->with('name', $group['name'])
         ->with('groups', $group['components'])
         ->with('assets', $group['assets'])
-        ->with('links', $routes::makeLinks());
+        ->with('links', $routes::makeLinks($groupKey));
 
 })->name('components');
 

@@ -1,8 +1,9 @@
 <?php
 
 return [
-    'none' => '',
-    'sm' => 'rounded',
+    'none' => 'rounded-none',
+    'sm' => 'rounded-sm',
     'md' => 'rounded-md',
+    'lg' => 'rounded-lg',
     'full' => 'rounded-full',
 ];

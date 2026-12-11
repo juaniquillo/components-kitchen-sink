@@ -116,7 +116,7 @@ class RouteCollectionGroup
         ];
     }
 
-    /** @return array<array{name: string, route: string}> */
+    /** @return array<array{key: string, name: string, route: string}> */
     public static function items(): array
     {
         $items = [];
@@ -124,6 +124,7 @@ class RouteCollectionGroup
         foreach (self::list() as $name => $route) {
 
             $items[] = [
+                'key' => $name,
                 'name' => $route['name'],
                 'route' => route('components', ['group' => $name]),
             ];

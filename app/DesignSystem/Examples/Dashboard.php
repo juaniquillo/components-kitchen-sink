@@ -535,10 +535,6 @@ final class Dashboard
 
         $component = $table->component();
 
-        if (! $component instanceof MainBackendComponent) {
-            throw new RuntimeException('Dashboard builds MainBackendComponent instances.');
-        }
-
         return $component;
     }
 
@@ -611,15 +607,11 @@ final class Dashboard
             ->attributes(['title' => $title])
             ->component();
 
-        if (! $badge instanceof MainBackendComponent) {
-            throw new RuntimeException('Dashboard builds MainBackendComponent instances.');
-        }
-
         // The Badge fixes its own radius; the backend component still lets
         // the caller overwrite a theme, so the count becomes a pill and the
         // position rides along without an important modifier.
         $badge->setTheme('radius', 'full', overwrite: true);
-        $badge->setAttribute('class', 'absolute -right-2 -top-2');
+        $badge->setAttribute('class', 'absolute -right-3 -top-3');
 
         return $label
             ->setThemes(['nav' => 'icon-label'])

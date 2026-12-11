@@ -3,8 +3,11 @@
 declare(strict_types=1);
 
 use App\DesignSystem\DesignFonts;
+use Juaniquillo\BackendDesignSystem\Components\Badge;
 use Juaniquillo\BackendDesignSystem\Components\Button;
 use Juaniquillo\BackendDesignSystem\Components\Card;
+use Juaniquillo\BackendDesignSystem\Components\Dialog;
+use Juaniquillo\BackendDesignSystem\Components\Heading;
 use Juaniquillo\BackendDesignSystem\Designs\Design;
 
 function applicationThemesPath(string $key): string
@@ -127,9 +130,10 @@ it('gives grove its own radius scale', function () {
     $radius = (array) include applicationThemesPath('grove').'/radius.blade.php';
 
     expect($radius)->toBe([
-        'none' => '',
+        'none' => 'rounded-none',
         'sm' => 'rounded-lg',
         'md' => 'rounded-2xl',
+        'lg' => 'rounded-3xl',
         'full' => 'rounded-full',
     ]);
 
@@ -157,9 +161,10 @@ it('gives signal a tighter radius scale', function () {
     $radius = (array) include applicationThemesPath('signal').'/radius.blade.php';
 
     expect($radius)->toBe([
-        'none' => '',
+        'none' => 'rounded-none',
         'sm' => 'rounded-md',
         'md' => 'rounded-xl',
+        'lg' => 'rounded-2xl',
         'full' => 'rounded-full',
     ]);
 
@@ -324,4 +329,62 @@ it('gives both designs a chart and a stat theme', function () {
         expect($stat)->toHaveKeys(['value', 'label', 'delta', 'delta-up', 'delta-down', 'delta-flat'])
             ->and($stat['value'])->toContain('text-2xl');
     }
+});
+
+it('gives every application design a weight and shadow scale', function () {
+    foreach (['soft', 'classic', 'grove', 'signal'] as $key) {
+        $weight = (array) include applicationThemesPath($key).'/weight.blade.php';
+        $shadow = (array) include applicationThemesPath($key).'/shadow.blade.php';
+
+        expect(array_keys($weight))->toBe(['normal', 'medium', 'semibold', 'bold'])
+            ->and(array_keys($shadow))->toBe(['none', 'sm', 'md', 'lg', 'xl']);
+    }
+
+    // Signal never reaches 700, so its bold step is the semibold class.
+    expect((array) include applicationThemesPath('signal').'/weight.blade.php')
+        ->toMatchArray(['semibold' => 'font-semibold', 'bold' => 'font-semibold']);
+});
+
+it('leaves weight and elevation to their shared scales', function () {
+    // A component theme that hardcodes a font weight or a shadow would
+    // quietly beat the scale through Tailwind's CSS order.
+    foreach (['soft', 'classic', 'grove', 'signal'] as $key) {
+        foreach (['heading', 'card', 'dialog', 'badge', 'label', 'stat'] as $file) {
+            $variants = (array) include applicationThemesPath($key).'/'.$file.'.blade.php';
+
+            foreach ($variants as $name => $classes) {
+                expect($classes)
+                    ->not->toMatch('/\bfont-(?:normal|medium|semibold|bold)\b/', $file.' / '.$name)
+                    ->not->toMatch('/\bshadow-(?:none|sm|md|lg|xl)\b/', $file.' / '.$name);
+            }
+        }
+    }
+});
+
+it('paints cards, dialogs and headings from the shared scales', function () {
+    config(['backend-design-system.default' => 'classic']);
+    app()->forgetInstance(Design::class);
+
+    $design = app(Design::class);
+
+    $card = (string) Card::make($design)->title('Card')->body('Body')->toHtml();
+    $dialog = (string) Dialog::make($design)->title('Dialog')->body('Body')->toHtml();
+    $heading = (string) Heading::make($design)->text('Title')->level(3)->toHtml();
+    $badge = (string) Badge::make($design)->label('Live')->toHtml();
+
+    expect($card)->toContain('shadow-sm')->toContain('font-bold')
+        ->and($dialog)->toContain('shadow-lg')
+        ->and($heading)->toContain('font-bold')
+        ->and($badge)->toContain('font-medium');
+});
+
+it('keeps signal on semibold at its heaviest', function () {
+    config(['backend-design-system.default' => 'signal']);
+    app()->forgetInstance(Design::class);
+
+    $heading = (string) Heading::make(app(Design::class))->text('Title')->level(1)->toHtml();
+
+    expect($heading)
+        ->toContain('font-semibold')
+        ->not->toContain('font-bold');
 });
