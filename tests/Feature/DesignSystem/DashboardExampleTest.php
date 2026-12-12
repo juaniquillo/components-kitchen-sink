@@ -30,6 +30,7 @@ it('renders the dashboard in every design', function () {
         'soft' => 'bg-indigo-600',
         'grove' => 'bg-emerald-950',
         'signal' => 'bg-blue-600',
+        'pop' => 'bg-blue-600',
     ];
 
     foreach ($expectations as $design => $token) {
@@ -408,16 +409,20 @@ it('covers keyboard tabs, empty states and bar tooltips', function () {
         ->and($xpath->query('//*[@role="tabpanel"]')->length)->toBe(4)
         ->and($xpath->query('//*[@role="tabpanel"]')->item(3)->textContent)->toContain('No draft invoices.');
 
+    $chart = $xpath->query('//svg[@role="img"][@aria-label="Revenue by month, January to December"]')->item(0);
+
+    expect($chart)->toBeInstanceOf(DOMElement::class)
+        ->and($chart->getAttribute('class'))->toBe('w-full');
+
     expect($html)
         ->toContain('x-on:keydown.arrow-right')
         ->toContain('x-on:keydown.home')
         ->toContain('January · €4.1k')
-        ->toContain('h-40 w-full')
         ->toContain("\$el.closest('dialog')?.close()");
 });
 
 it('styles the tablist from the active design', function () {
-    foreach (['base', 'base-dual', 'classic', 'soft', 'grove', 'signal'] as $key) {
+    foreach (['base', 'base-dual', 'classic', 'soft', 'grove', 'signal', 'pop'] as $key) {
         $html = $this->get('/design-system/'.$key.'/dashboard')->assertOk()->getContent();
 
         $dom = new DOMDocument;
@@ -456,6 +461,10 @@ it('gives classic its own canvas', function () {
 
     expect($signal)->toContain('bg-[#f8f8f6] dark:bg-[#0b0b0d]');
 
+    $pop = $this->get('/design-system/pop/dashboard')->assertOk()->getContent();
+
+    expect($pop)->toContain('bg-[#f5f8fd] dark:bg-[#0c1220]');
+
     $base = $this->get('/design-system')->assertOk()->getContent();
 
     expect($base)->toContain('component-box-bg');
@@ -468,7 +477,7 @@ it('renders every box example in every design', function () {
 
     expect($withExamples)->toHaveCount(6);
 
-    foreach (['base', 'base-dual', 'classic', 'soft', 'grove', 'signal'] as $key) {
+    foreach (['base', 'base-dual', 'classic', 'soft', 'grove', 'signal', 'pop'] as $key) {
         config(['backend-design-system.default' => $key]);
         app()->forgetInstance(Design::class);
 

@@ -134,8 +134,8 @@ it('keeps the chrome in plain shared CSS', function () {
     // The bell carries an absolutely positioned count, so it is drawn a
     // step larger than the other nav glyphs.
     expect($css)
-        ->toMatch('/\.nav-icon--bell\s*\{[^}]*width:\s*20px/s')
-        ->toMatch('/\.nav-icon--bell\s*\{[^}]*height:\s*20px/s');
+        ->toMatch('/\.nav-icon--bell\s*\{[^}]*width:\s*26px/s')
+        ->toMatch('/\.nav-icon--bell\s*\{[^}]*height:\s*26px/s');
 
     // Brand marks live in a real CSS file with relative URLs, so Vite
     // bundles them in dev and build instead of leaving absolute paths.

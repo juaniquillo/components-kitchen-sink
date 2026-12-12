@@ -27,3 +27,9 @@
     --font-display: 'Space Grotesk', 'Inter Tight', ui-sans-serif, system-ui, sans-serif;
     font-family: var(--font-sans);
 }
+
+.design-pop {
+    --font-sans: 'Nunito Sans', 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-display: 'Fredoka', 'Nunito Sans', ui-sans-serif, system-ui, sans-serif;
+    font-family: var(--font-sans);
+}

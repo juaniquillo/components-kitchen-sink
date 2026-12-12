@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "9395be3b9d35ece2010e5f505158ec30",
+    "content-hash": "3a5e6d0ac6455a0bc66c934917b84565",
     "packages": [
         {
             "name": "brick/math",
@@ -1146,16 +1146,16 @@
         },
         {
             "name": "juaniquillo/backend-design-system",
-            "version": "v0.7.0",
+            "version": "v0.10.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/juaniquillo/backend-design-system.git",
-                "reference": "d43c4cd98382583d93f09c1b1933976f3668545f"
+                "reference": "5bc3fe1ffae4df12759583577824f2612812319c"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/juaniquillo/backend-design-system/zipball/d43c4cd98382583d93f09c1b1933976f3668545f",
-                "reference": "d43c4cd98382583d93f09c1b1933976f3668545f",
+                "url": "https://api.github.com/repos/juaniquillo/backend-design-system/zipball/5bc3fe1ffae4df12759583577824f2612812319c",
+                "reference": "5bc3fe1ffae4df12759583577824f2612812319c",
                 "shasum": ""
             },
             "require": {
@@ -1211,8 +1211,8 @@
                 "issues": "https://github.com/juaniquillo/backend-design-system/issues",
                 "source": "https://github.com/juaniquillo/backend-design-system"
             },
-            "time": "2026-12-09T20:08:38+00:00",
-            "published-time": "2026-12-09T20:09:35+00:00"
+            "time": "2026-12-12T21:37:53+00:00",
+            "published-time": "2026-12-12T21:38:38+00:00"
         },
         {
             "name": "juaniquillo/base-backend-component",

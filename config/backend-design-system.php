@@ -57,6 +57,11 @@ return [
         ],
 
         // design-system:designs
+        'pop' => [
+            'label' => 'Pop',
+            'path' => 'views/backend-design-system/pop',
+            'dark' => 'adaptive',
+        ],
         'signal' => [
             'label' => 'Signal',
             'path' => 'views/backend-design-system/signal',

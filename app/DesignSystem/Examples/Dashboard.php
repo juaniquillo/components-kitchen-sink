@@ -191,10 +191,11 @@ final class Dashboard
             ->title('Revenue by month')
             ->body(Chart::bars(
                 $design,
-                [4.1, 4.4, 3.9, 4.8, 5.2, 5.0, 5.6, 5.9, 5.4, 6.1, 6.4, 6.9],
-                ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'],
-                'Revenue by month, January to December',
-                ['January · €4.1k', 'February · €4.4k', 'March · €3.9k', 'April · €4.8k', 'May · €5.2k', 'June · €5.0k', 'July · €5.6k', 'August · €5.9k', 'September · €5.4k', 'October · €6.1k', 'November · €6.4k', 'December · €6.9k'],
+                values: [4.1, 4.4, 3.9, 4.8, 5.2, 5.0, 5.6, 5.9, 5.4, 6.1, 6.4, 6.9],
+                labels: ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'],
+                label: 'Revenue by month, January to December',
+                tooltips: ['January · €4.1k', 'February · €4.4k', 'March · €3.9k', 'April · €4.8k', 'May · €5.2k', 'June · €5.0k', 'July · €5.6k', 'August · €5.9k', 'September · €5.4k', 'October · €6.1k', 'November · €6.4k', 'December · €6.9k'],
+                height: null,
             ))
             ->footer(Badge::make($design)->label('+18.2% vs last year')->variant(BadgeVariant::Success));
     }

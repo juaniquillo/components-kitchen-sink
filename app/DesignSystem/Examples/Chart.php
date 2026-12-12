@@ -40,8 +40,10 @@ final class Chart
      * @param  array<int, float|int>  $values
      * @param  array<int, string>  $labels
      * @param  array<int, string>  $tooltips
+     * @param  string|null  $height  A height utility, or null to size from
+     *                               the viewBox at full width.
      */
-    public static function bars(Design $design, array $values, array $labels, string $label, array $tooltips = [], string $height = 'h-40'): SvgBackendComponent
+    public static function bars(Design $design, array $values, array $labels, string $label, array $tooltips = [], ?string $height = 'h-40'): SvgBackendComponent
     {
         $palette = self::palette($design);
         $max = max($values) ?: 1;

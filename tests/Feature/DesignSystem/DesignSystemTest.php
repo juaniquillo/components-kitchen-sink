@@ -27,7 +27,7 @@ it('lists the bundled designs and marks the requested one', function () {
         $labels[] = trim($link->textContent);
     }
 
-    expect($labels)->toBe(['Base', 'Base Dark', 'Base Dual', 'Signal', 'Grove', 'Classic', 'Soft']);
+    expect($labels)->toBe(['Base', 'Base Dark', 'Base Dual', 'Pop', 'Signal', 'Grove', 'Classic', 'Soft']);
 
     $active = $xpath->query('//a[contains(@href, "/design-system/grove")]')->item(0);
 

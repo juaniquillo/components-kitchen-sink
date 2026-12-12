@@ -5,13 +5,13 @@
 return [
     'container' => 'flex flex-col-reverse gap-1',
     'head' => 'flex items-baseline gap-2',
-    'value' => 'text-2xl tabular-nums text-zinc-900 dark:text-zinc-100',
-    'value-sm' => 'text-xl tabular-nums text-zinc-900 dark:text-zinc-100',
-    'value-lg' => 'text-3xl tabular-nums text-zinc-900 dark:text-zinc-100',
-    'label' => 'text-sm text-zinc-600 dark:text-zinc-400',
+    'value' => 'text-2xl tabular-nums',
+    'value-sm' => 'text-xl tabular-nums',
+    'value-lg' => 'text-3xl tabular-nums',
+    'label' => 'text-sm',
     'delta' => 'inline-flex items-center gap-1 text-sm tabular-nums',
     'delta-up' => 'text-emerald-700 dark:text-emerald-400',
     'delta-down' => 'text-red-700 dark:text-red-400',
-    'delta-flat' => 'text-zinc-600 dark:text-zinc-400',
+    'delta-flat' => '',
     'screen-reader' => 'sr-only',
 ];

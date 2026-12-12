@@ -2,9 +2,10 @@
 
 use Juaniquillo\BackendDesignSystem\Theme\BadgeVariant;
 
-// Classic dual: small bordered chips with tinted backgrounds, paired per mode.
+// Classic dual: small bordered chips with tinted backgrounds, paired per
+// mode. The default chip takes its fill and ink from the muted scale.
 return [
-    BadgeVariant::Default->value => 'inline-flex items-center border border-slate-200 bg-slate-100 px-2 py-0.5 text-xs text-slate-700 dark:border-slate-600 dark:bg-slate-700 dark:text-slate-300',
+    BadgeVariant::Default->value => 'inline-flex items-center border border-slate-200 px-2 py-0.5 text-xs dark:border-slate-600',
     BadgeVariant::Success->value => 'inline-flex items-center border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-xs text-emerald-700 dark:border-emerald-900 dark:bg-emerald-950 dark:text-emerald-300',
     BadgeVariant::Info->value => 'inline-flex items-center border border-sky-200 bg-sky-50 px-2 py-0.5 text-xs text-sky-700 dark:border-sky-900 dark:bg-sky-950 dark:text-sky-300',
     BadgeVariant::Warning->value => 'inline-flex items-center border border-yellow-200 bg-yellow-50 px-2 py-0.5 text-xs text-yellow-800 dark:border-yellow-800 dark:bg-yellow-400/10 dark:text-yellow-200',

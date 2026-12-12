@@ -208,6 +208,7 @@ it('renders the gallery in every design', function () {
         'soft' => 'bg-indigo-600',
         'grove' => 'bg-emerald-950',
         'signal' => 'bg-blue-600',
+        'pop' => 'bg-blue-600',
     ];
 
     foreach ($expectations as $design => $token) {

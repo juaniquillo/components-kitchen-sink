@@ -99,7 +99,7 @@ it('serves the landing page with gallery and theme chrome only', function () {
 });
 
 it('renders the landing page in every design', function () {
-    foreach (['base', 'base-dark', 'base-dual', 'classic', 'soft', 'grove', 'signal'] as $design) {
+    foreach (['base', 'base-dark', 'base-dual', 'classic', 'soft', 'grove', 'signal', 'pop'] as $design) {
         $html = $this->get('/design-system/'.$design.'/landing')->assertOk()->getContent();
 
         expect($html)->toContain('Invoices that pay themselves');

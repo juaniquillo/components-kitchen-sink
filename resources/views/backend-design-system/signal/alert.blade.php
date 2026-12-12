@@ -9,6 +9,6 @@ return [
     AlertVariant::Success->value => 'bg-[#d1fae5] px-4 py-3 text-[#064e3b] dark:bg-[#6ee7b7]',
     AlertVariant::Warning->value => 'bg-[#ffe5bf] px-4 py-3 text-[#433700] dark:bg-[#f5b454]',
     AlertVariant::Danger->value => 'bg-[#fee2e2] px-4 py-3 text-[#7f1d1d] dark:bg-[#fca5a5]',
-    'title' => 'font-semibold',
+    'title' => '',
     'body' => 'text-sm',
 ];

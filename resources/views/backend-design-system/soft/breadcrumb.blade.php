@@ -8,6 +8,6 @@ return [
     'list' => 'flex flex-wrap items-center',
     'item' => 'flex items-center',
     'link' => 'text-indigo-700 hover:text-indigo-900 dark:text-indigo-300 dark:hover:text-indigo-200',
-    State::Current->value => 'font-medium text-zinc-900 dark:text-zinc-100',
-    'separator' => 'mx-2 text-zinc-400 dark:text-zinc-600',
+    State::Current->value => '',
+    'separator' => 'mx-2',
 ];

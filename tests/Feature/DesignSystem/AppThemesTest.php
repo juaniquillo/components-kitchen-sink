@@ -62,9 +62,9 @@ it('registers every application-owned design', function () {
     // with dark counterparts.
     $designs = config('backend-design-system.designs');
 
-    expect(array_column($designs, 'label', ''))->toContain('Soft', 'Classic', 'Grove');
+    expect(array_column($designs, 'label', ''))->toContain('Soft', 'Classic', 'Grove', 'Pop');
 
-    foreach (['soft', 'classic', 'grove', 'signal'] as $key) {
+    foreach (['soft', 'classic', 'grove', 'signal', 'pop'] as $key) {
         $definition = $designs[$key];
 
         expect($definition)->toBeArray()
@@ -102,7 +102,7 @@ it('keeps every application theme complete against its bundled source', function
     $expected[] = 'chart.blade.php';
     $expected[] = 'font.blade.php';
 
-    foreach (['soft', 'classic', 'grove', 'signal'] as $key) {
+    foreach (['soft', 'classic', 'grove', 'signal', 'pop'] as $key) {
         $actual = array_map(fn (string $file): string => basename($file), applicationThemeFiles($key));
 
         sort($expected);
@@ -115,7 +115,7 @@ it('keeps every application theme complete against its bundled source', function
 it('lines card footers up within a shared row', function () {
     // The container is a full-height column and the footer absorbs the
     // slack, so cards sharing a grid row end on the same line.
-    foreach (['soft', 'classic', 'grove', 'signal'] as $key) {
+    foreach (['soft', 'classic', 'grove', 'signal', 'pop'] as $key) {
         $card = (array) include applicationThemesPath($key).'/card.blade.php';
 
         expect($card['container'])
@@ -221,7 +221,7 @@ it('gives each design its own families with a default', function () {
         ->and($default['links'])->toBe([])
         ->and(DesignFonts::scope(null))->toBe('');
 
-    foreach (['soft', 'classic', 'grove', 'signal'] as $key) {
+    foreach (['soft', 'classic', 'grove', 'signal', 'pop'] as $key) {
         $fonts = DesignFonts::for($key);
 
         expect(DesignFonts::scope($key))->toBe('design-'.$key)
@@ -268,7 +268,7 @@ it('paints signal badges as flat chips in the alert colours', function () {
     // success alert always read as the same meaning.
     $badge = (array) include applicationThemesPath('signal').'/badge.blade.php';
 
-    foreach (['default', 'success', 'info', 'warning', 'danger'] as $variant) {
+    foreach (['success', 'info', 'warning', 'danger'] as $variant) {
         expect($badge[$variant])
             ->not->toContain('border')
             ->toContain('bg-[')
@@ -280,6 +280,22 @@ it('paints signal badges as flat chips in the alert colours', function () {
         ->and($badge['info'])->toContain('text-[#1e3a8a]')->toContain('dark:bg-[#93c5fd]')
         ->and($badge['warning'])->toContain('text-[#433700]')->toContain('dark:bg-[#f5b454]')
         ->and($badge['danger'])->toContain('text-[#7f1d1d]')->toContain('dark:bg-[#fca5a5]');
+});
+
+it('keeps the signal default badge neutral through the muted scale', function () {
+    // The default chip no longer paints itself: the component composes it
+    // from the muted surface and the on-surface ink, and both stay zinc.
+    $surface = (array) include applicationThemesPath('signal').'/surface.blade.php';
+    $ink = (array) include applicationThemesPath('signal').'/ink.blade.php';
+    $badge = (array) include applicationThemesPath('signal').'/badge.blade.php';
+
+    expect($surface['muted'])
+        ->toContain('bg-zinc-100')
+        ->toContain('dark:bg-zinc-800')
+        ->and($ink['on-surface'])
+        ->toContain('text-zinc-800')
+        ->toContain('dark:text-zinc-100')
+        ->and($badge['default'])->not->toContain('border');
 });
 
 it('paints the brand marks from shared CSS classes', function () {
@@ -299,9 +315,78 @@ it('paints the brand marks from shared CSS classes', function () {
     }
 });
 
+it('gives pop a blue accent and a light-mode sticker lift', function () {
+    $radius = (array) include applicationThemesPath('pop').'/radius.blade.php';
+    $shadow = (array) include applicationThemesPath('pop').'/shadow.blade.php';
+    $surface = (array) include applicationThemesPath('pop').'/surface.blade.php';
+    $button = (array) include applicationThemesPath('pop').'/button.blade.php';
+    $card = (array) include applicationThemesPath('pop').'/card.blade.php';
+
+    expect($radius)->toBe([
+        'none' => 'rounded-none',
+        'sm' => 'rounded-xl',
+        'md' => 'rounded-3xl',
+        'lg' => 'rounded-[2.5rem]',
+        'full' => 'rounded-full',
+    ]);
+
+    // The offset is small on cards and dramatic on the top layer, and it is
+    // a light-mode signature: after dark the steps are soft shadows, so no
+    // coloured glow sits against the night page.
+    expect($shadow['sm'])
+        ->toContain('shadow-[2px_2px_0_0_')
+        ->toContain('dark:shadow-sm')
+        ->and($shadow['lg'])->toContain('shadow-[8px_8px_0_0_')->toContain('dark:shadow-lg')
+        ->and($shadow['xl'])->toContain('shadow-[12px_12px_0_0_')->toContain('dark:shadow-xl');
+
+    // The accent lives in the inverse surface now, and the light primary
+    // darkens on hover so its white label keeps its contrast.
+    expect($surface['inverse'])
+        ->toContain('bg-blue-600')
+        ->toContain('dark:bg-blue-300')
+        ->and($surface['hover-inverse'])->toContain('hover:bg-blue-700')
+        ->and($button['primary'])->toContain('border-2');
+
+    // The heavy outline belongs to the controls; static surfaces stay quiet.
+    expect($card['container'])
+        ->toContain('border')
+        ->not->toContain('border-2');
+
+    expect(DesignFonts::for('pop')['display'])->toContain('Fredoka')
+        ->and(DesignFonts::for('pop')['sans'])->toContain('Nunito Sans');
+});
+
+it('paints pop cards and buttons from its own scales', function () {
+    config(['backend-design-system.default' => 'pop']);
+    app()->forgetInstance(Design::class);
+
+    $design = app(Design::class);
+
+    $card = (string) Card::make($design)->title('Card')->body('Body')->toHtml();
+    $button = (string) Button::make($design)->label('Save')->toHtml();
+
+    expect($card)
+        ->toContain('rounded-3xl')
+        ->toContain('shadow-[2px_2px_0_0_')
+        ->and($button)->toContain('rounded-3xl');
+});
+
+it('gives pop badges a thin tinted rule in both modes', function () {
+    $badge = (array) include applicationThemesPath('pop').'/badge.blade.php';
+
+    // The chip keeps an edge without going back to the heavy outline: one
+    // pixel, in the same hue as the fill, with a dark pair of its own.
+    foreach (['default', 'success', 'info', 'warning', 'danger'] as $variant) {
+        expect($badge[$variant])
+            ->toContain('border border-')
+            ->toContain('dark:border-')
+            ->not->toContain('border-2');
+    }
+});
+
 it('gives headings a ladder with display H1s and quiet kickers', function () {
     // Display H1/H2 carry the page, H3/H4 title cards, H5/H6 label.
-    foreach (['soft', 'classic', 'grove', 'signal'] as $key) {
+    foreach (['soft', 'classic', 'grove', 'signal', 'pop'] as $key) {
         $heading = (array) include applicationThemesPath($key).'/heading.blade.php';
 
         expect($heading['h1'])
@@ -323,7 +408,7 @@ it('gives type a shared voice', function () {
 });
 
 it('gives both designs a chart and a stat theme', function () {
-    foreach (['soft', 'classic', 'grove', 'signal'] as $key) {
+    foreach (['soft', 'classic', 'grove', 'signal', 'pop'] as $key) {
         $stat = (array) include applicationThemesPath($key).'/stat.blade.php';
 
         expect($stat)->toHaveKeys(['value', 'label', 'delta', 'delta-up', 'delta-down', 'delta-flat'])
@@ -332,7 +417,7 @@ it('gives both designs a chart and a stat theme', function () {
 });
 
 it('gives every application design a weight and shadow scale', function () {
-    foreach (['soft', 'classic', 'grove', 'signal'] as $key) {
+    foreach (['soft', 'classic', 'grove', 'signal', 'pop'] as $key) {
         $weight = (array) include applicationThemesPath($key).'/weight.blade.php';
         $shadow = (array) include applicationThemesPath($key).'/shadow.blade.php';
 
@@ -348,7 +433,7 @@ it('gives every application design a weight and shadow scale', function () {
 it('leaves weight and elevation to their shared scales', function () {
     // A component theme that hardcodes a font weight or a shadow would
     // quietly beat the scale through Tailwind's CSS order.
-    foreach (['soft', 'classic', 'grove', 'signal'] as $key) {
+    foreach (['soft', 'classic', 'grove', 'signal', 'pop'] as $key) {
         foreach (['heading', 'card', 'dialog', 'badge', 'label', 'stat'] as $file) {
             $variants = (array) include applicationThemesPath($key).'/'.$file.'.blade.php';
 
@@ -387,4 +472,43 @@ it('keeps signal on semibold at its heaviest', function () {
     expect($heading)
         ->toContain('font-semibold')
         ->not->toContain('font-bold');
+});
+
+it('gives every application design the appearance token scales', function () {
+    $keys = [
+        'surface' => ['raised', 'sunken', 'sunken-soft', 'hover', 'inverse', 'muted', 'hover-raised', 'hover-inverse', 'hover-muted'],
+        'ink' => ['strong', 'body', 'muted', 'faint', 'hover-strong', 'inverse', 'on-surface'],
+        'line' => ['default', 'strong', 'hover', 'divider', 'accent', 'control'],
+        'control' => ['sm', 'md', 'lg'],
+        'focus' => ['default'],
+    ];
+
+    foreach (['soft', 'classic', 'grove', 'signal', 'pop'] as $key) {
+        foreach ($keys as $file => $expected) {
+            $tokens = (array) include applicationThemesPath($key).'/'.$file.'.blade.php';
+
+            expect(array_keys($tokens))->toBe($expected, $key.' / '.$file);
+        }
+    }
+});
+
+it('leaves neutral chrome to the appearance scales', function () {
+    foreach (['soft', 'classic', 'grove', 'signal', 'pop'] as $key) {
+        // Passive containers: the component composes the surface and the
+        // line, so a hardcoded background or ink would fight the token.
+        foreach (['card', 'dialog', 'table', 'accordion'] as $file) {
+            $theme = (array) include applicationThemesPath($key).'/'.$file.'.blade.php';
+
+            expect($theme['container'])
+                ->not->toContain('bg-', $key.' / '.$file)
+                ->not->toContain('text-', $key.' / '.$file);
+        }
+
+        // Only the danger look still paints its own background.
+        $button = (array) include applicationThemesPath($key).'/button.blade.php';
+
+        foreach (['primary', 'secondary', 'ghost'] as $variant) {
+            expect($button[$variant])->not->toContain('bg-', $key.' / button.'.$variant);
+        }
+    }
 });
