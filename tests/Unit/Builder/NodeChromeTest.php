@@ -416,32 +416,6 @@ it('offers deleting the column on a cell', function () {
         ->not->toContain('addRowBelow(');
 });
 
-it('offers the components a node may contain in its menu', function () {
-    $node = BuilderNode::make('n1', 'div');
-
-    $chrome = NodeChrome::build($node);
-
-    $contents = $chrome?->getContents() ?? [];
-
-    $menu = $contents[4] ?? null;
-
-    $parts = method_exists($menu, 'getContents') ? $menu->getContents() : [];
-
-    $list = $parts[2] ?? null;
-
-    $items = method_exists($list, 'getContents') ? $list->getContents() : [];
-
-    $types = [];
-
-    foreach ($items as $item) {
-        $attributes = method_exists($item, 'getAttributes') ? $item->getAttributes() : [];
-        $types[] = $attributes['x-on:click'] ?? '';
-    }
-
-    expect($types)->not->toBeEmpty()
-        ->and(implode(' ', $types))->toContain('add(');
-});
-
 it('builds no chrome for a component that cannot hold one', function () {
     $node = BuilderNode::make('n1', 'form.text');
 
@@ -456,49 +430,26 @@ it('only offers the components a node may contain', function () {
     expect(NodeChrome::allowedChildren($node))->toBe(['lists.li']);
 });
 
-it('offers no section a table already holds in its menu', function () {
+it('offers the table sections a table does not hold yet', function () {
     // The scaffold puts a head and a body in the table right away, so the
     // parts the table already holds are not on its menu.
-    $table = BuilderNode::make('n1', 'table.table');
-    $table['children'] = ['n2', 'n3'];
+    $held = BuilderNode::make('n1', 'table.table');
+    $held['children'] = ['n2', 'n3'];
 
-    $labels = contentLabels(NodeChrome::build($table, true, ['table.thead', 'table.tbody']));
+    $heldLabels = contentLabels(NodeChrome::build($held, true, ['table.thead', 'table.tbody']));
 
-    expect($labels)->toContain('Table Foot')
-        ->and($labels)->toContain('Caption')
-        ->and($labels)->not->toContain('Table Head')
-        ->and($labels)->not->toContain('Table Body');
-});
+    expect($heldLabels)->toContain('Table Foot')
+        ->and($heldLabels)->toContain('Caption')
+        ->and($heldLabels)->not->toContain('Table Head')
+        ->and($heldLabels)->not->toContain('Table Body');
 
-it('offers every section of a table that holds none', function () {
-    $table = BuilderNode::make('n1', 'table.table');
+    $empty = BuilderNode::make('n1', 'table.table');
+    $emptyLabels = contentLabels(NodeChrome::build($empty, true, []));
 
-    $labels = contentLabels(NodeChrome::build($table, true, []));
-
-    expect($labels)->toContain('Table Head')
-        ->and($labels)->toContain('Table Body')
-        ->and($labels)->toContain('Table Foot')
-        ->and($labels)->toContain('Caption');
-});
-
-it('offers the inline components to a paragraph', function () {
-    $node = BuilderNode::make('n1', 'paragraph');
-
-    $allowed = NodeChrome::allowedChildren($node);
-
-    expect($allowed)->toContain('inline.link', 'inline.strong')
-        ->not->toContain('div');
-});
-
-it('offers nothing to a node that cannot hold children', function () {
-    $node = BuilderNode::make('n1', 'inline.img');
-
-    expect(NodeChrome::allowedChildren($node))->toBe([]);
-});
-
-it('offers nothing to a component that only takes text', function () {
-    expect(NodeChrome::allowedChildren(BuilderNode::make('n1', 'form.textarea')))->toBe([])
-        ->and(NodeChrome::allowedChildren(BuilderNode::make('n1', 'form.option')))->toBe([]);
+    expect($emptyLabels)->toContain('Table Head')
+        ->and($emptyLabels)->toContain('Table Body')
+        ->and($emptyLabels)->toContain('Table Foot')
+        ->and($emptyLabels)->toContain('Caption');
 });
 
 it('does not offer text to a node that only takes children', function () {

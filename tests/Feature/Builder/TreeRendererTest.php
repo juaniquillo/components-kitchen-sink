@@ -354,45 +354,24 @@ it('renders the chrome with a drag handle, a configure button and an add menu', 
 });
 
 it('keeps the chrome in the flow of its node', function () {
-    $tree = BuilderNode::tree('n1', 'div');
+    // A block and a flex column stack their children the same way, so the
+    // chrome lands above the content in the flow of the node itself.
+    foreach ([[], ['class' => 'flex flex-col gap-2']] as $attrs) {
+        $tree = BuilderNode::tree('n1', 'div');
+        $tree['nodes']['n1']['attrs'] = $attrs;
 
-    $html = (new TreeRenderer)->render($tree);
+        $html = (new TreeRenderer)->render($tree);
 
-    // The chrome is a bar in the flow of its node, so the node itself needs
-    // no positioning to keep it off the content. The chrome takes a
-    // positioning of its own to stack its bar over what its node holds.
-    expect($html)->not->toContain('position: relative');
+        // The chrome is a bar in the flow of its node, so the node itself needs
+        // no positioning to keep it off the content. The chrome takes a
+        // positioning of its own to stack its bar over what its node holds.
+        expect($html)->not->toContain('position: relative');
 
-    preg_match('/class="([^"]*\bbw-chrome\b[^"]*)"/', $html, $matches);
+        preg_match('/class="([^"]*\bbw-chrome\b[^"]*)"/', $html, $matches);
 
-    expect($matches[1] ?? '')->toContain('relative');
-});
-
-it('wraps the chrome of a node that lays its children out across a row', function () {
-    // A flex row puts the first child of a node in the row itself, so a
-    // chrome in the flow would become part of the row. The node is
-    // wrapped, and its chrome rides in the wrapper above it, in the flow.
-    $tree = BuilderNode::tree('n1', 'div');
-    $tree['nodes']['n1']['attrs'] = ['class' => 'gap-2 items-center flex'];
-
-    $html = (new TreeRenderer)->render($tree);
-
-    // The chrome is a bar in the flow of the wrapper, so the node itself
-    // needs no positioning to keep it off the content.
-    expect($html)->not->toContain('position: relative');
-
-    // The Alpine of the chrome holds a > character, so the class can only
-    // be found without excluding it.
-    preg_match('/wire:key="chrome-n1".*?class="([^"]*)"/s', $html, $matches);
-
-    expect($matches[1] ?? '')->toContain('relative z-20 mb-1')
-        ->not->toContain('absolute');
-
-    // The wrapper is a block of its own and the sortable item, and the
-    // node sits inside it.
-    expect($html)->toContain('bw-wrap')
-        ->toContain('display: block;')
-        ->toContain('wire:sort:item="n1"');
+        expect($matches[1] ?? '')->toContain('relative')
+            ->not->toContain('absolute');
+    }
 });
 
 it('keeps a wrapped spread container a drop target and its children sortable', function () {
@@ -467,71 +446,39 @@ it('floats the chrome of a node inside a row of the parent', function () {
     expect($matches[1] ?? '')->toContain('absolute bottom-0 right-0');
 });
 
-it('keeps the chrome in the flow of a node that stacks its children', function () {
-    // A flex column stacks its children the way a block does, so its chrome
-    // lands above the content like the bar of any other node.
-    $tree = BuilderNode::tree('n1', 'div');
-    $tree['nodes']['n1']['attrs'] = ['class' => 'flex flex-col gap-2'];
+it('wraps the chrome of a node that spreads its children across the row', function () {
+    // Flex rows, grids, columns and a spread theme all put the first child
+    // next to the chrome, so each gets a wrapper with the chrome above it.
+    $cases = [
+        'flex' => [['class' => 'gap-2 items-center flex'], []],
+        'grid' => [['class' => 'grid grid-cols-3 gap-2'], []],
+        'columns' => [['class' => 'columns-2 gap-4'], []],
+        'theme' => [[], ['layout' => ['spread']]],
+    ];
 
-    $html = (new TreeRenderer)->render($tree);
+    foreach ($cases as $label => [$attrs, $themes]) {
+        $tree = BuilderNode::tree('n1', 'div');
+        $tree['nodes']['n1']['attrs'] = $attrs;
 
-    expect($html)->not->toContain('position: relative');
+        if ($themes !== []) {
+            $tree['nodes']['n1']['theme'] = $themes;
+        }
 
-    preg_match('/class="([^"]*\bbw-chrome\b[^"]*)"/', $html, $matches);
+        $html = (new TreeRenderer(['layout' => ['spread' => 'grid gap-2']]))->render($tree);
 
-    expect($matches[1] ?? '')->toContain('relative')
-        ->not->toContain('absolute');
-});
+        // The chrome is a bar in the flow of the wrapper, so the node itself
+        // needs no positioning to keep it off the content. The wrapper is a
+        // block of its own and the sortable item, and the node sits inside it.
+        expect($html)->not->toContain('position: relative')
+            ->toContain('bw-wrap')
+            ->toContain('display: block;')
+            ->toContain('wire:sort:item="n1"');
 
-it('takes the theme classes into account when it places a chrome', function () {
-    $tree = BuilderNode::tree('n1', 'div');
-    $tree['nodes']['n1']['theme'] = ['layout' => ['spread']];
+        preg_match('/wire:key="chrome-n1".*?class="([^"]*)"/s', $html, $matches);
 
-    $html = (new TreeRenderer(['layout' => ['spread' => 'grid gap-2']]))->render($tree);
-
-    // The theme classes decide where the first child lands like the typed
-    // ones do, so a node with a spread theme is wrapped as well.
-    expect($html)->not->toContain('position: relative')
-        ->toContain('display: block;');
-
-    preg_match('/wire:key="chrome-n1".*?class="([^"]*)"/s', $html, $matches);
-
-    expect($matches[1] ?? '')->toContain('relative z-20 mb-1')
-        ->not->toContain('absolute');
-});
-
-it('wraps the chrome of a node with a grid class of its own', function () {
-    // The class of a grid rides in a typed attribute, exactly like the
-    // classes of a theme do, so the same spread detection has to catch it.
-    $tree = BuilderNode::tree('n1', 'div');
-    $tree['nodes']['n1']['attrs'] = ['class' => 'grid grid-cols-3 gap-2'];
-
-    $html = (new TreeRenderer)->render($tree);
-
-    expect($html)->not->toContain('position: relative')
-        ->toContain('display: block;');
-
-    preg_match('/wire:key="chrome-n1".*?class="([^"]*)"/s', $html, $matches);
-
-    expect($matches[1] ?? '')->toContain('relative z-20 mb-1')
-        ->not->toContain('absolute');
-});
-
-it('wraps the chrome of a node with a column class of its own', function () {
-    // Columns flow across the node in their own way, so they get the same
-    // treatment as the flex rows and the grids.
-    $tree = BuilderNode::tree('n1', 'div');
-    $tree['nodes']['n1']['attrs'] = ['class' => 'columns-2 gap-4'];
-
-    $html = (new TreeRenderer)->render($tree);
-
-    expect($html)->not->toContain('position: relative')
-        ->toContain('display: block;');
-
-    preg_match('/wire:key="chrome-n1".*?class="([^"]*)"/s', $html, $matches);
-
-    expect($matches[1] ?? '')->toContain('relative z-20 mb-1')
-        ->not->toContain('absolute');
+        expect($matches[1] ?? '')->toContain('relative z-20 mb-1')
+            ->not->toContain('absolute');
+    }
 });
 
 it('follows a row with a chrome row of its own', function () {

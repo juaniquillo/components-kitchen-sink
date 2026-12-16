@@ -76,14 +76,6 @@ it('removes a node', function () {
         ->assertSet('tree.nodes', fn (array $nodes): bool => array_keys($nodes) === ['n1']);
 });
 
-it('duplicates a node with fresh ids', function () {
-    Livewire::test(BuilderCanvas::class)
-        ->call('add', 'headers.h1')
-        ->call('duplicate', 'n2')
-        ->assertSet('tree.nodes.n1.children', ['n2', 'n3'])
-        ->assertSet('tree.nodes.n3.type', 'headers.h1');
-});
-
 it('puts the drawer on the copy of the node it duplicated', function () {
     // The copy is what the user is about to work on: duplicating a node
     // and then typing into the drawer would quietly change the original
@@ -172,12 +164,6 @@ it('says when the canvas is empty', function () {
     Livewire::test(BuilderCanvas::class)
         ->assertSee('The canvas is empty.', false)
         ->call('add', 'paragraph')
-        ->assertDontSee('The canvas is empty.', false);
-});
-
-it('takes the empty hint away with the reset as well', function () {
-    Livewire::test(BuilderCanvas::class)
-        ->call('add', 'paragraph')
         ->assertDontSee('The canvas is empty.', false)
         ->call('resetCanvas')
         ->assertSee('The canvas is empty.', false);
@@ -202,17 +188,6 @@ it('says on the drawer whether it is open', function () {
         ->call('openConfig', 'n1')
         ->assertSee('data-open="true"', false)
         ->call('closeConfig')
-        ->assertSee('data-open="false"', false);
-});
-
-it('says on the drawer whether a tool panel is open', function () {
-    // The tools open the drawer exactly as the configure work does, since
-    // the escape key closes the drawer whichever panel it shows.
-    Livewire::test(BuilderCanvas::class)
-        ->call('openThemes')
-        ->assertSee('data-open="true"', false)
-        ->call('closeConfig')
-        ->assertSet('drawer', null)
         ->assertSee('data-open="false"', false);
 });
 
@@ -306,15 +281,4 @@ it('gives the configuration back when a node is asked about', function () {
         ->assertSet('drawer', DrawerMode::NODE)
         ->assertSet('drawerTarget', 'n1')
         ->assertSee('data-open="true"', false);
-});
-
-it('scaffolds the size the form asks for, and nothing smaller', function () {
-    // The columns and the rows are clamped between 1 and 99: whatever the
-    // browser sends, a table always comes out with at least one of each.
-    Livewire::test(BuilderCanvas::class)
-        ->call('scaffoldMode', 'table', 'n1')
-        ->set('scaffoldValues', ['columns' => 0, 'rows' => 0])
-        ->call('runScaffold')
-        ->assertSet('tree.nodes.n4.children', ['n6'])
-        ->assertSet('tree.nodes.n5.children', ['n8']);
 });

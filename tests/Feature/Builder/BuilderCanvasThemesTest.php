@@ -29,21 +29,13 @@ it('shows the themes in the drawer', function () {
         ->assertSee('data-open="true"', false);
 });
 
-it('refuses a theme with a name that cannot be used', function () {
-    Livewire::test(BuilderCanvas::class)
-        ->set('themeGroup', '../etc')
-        ->set('themeVariant', 'primary')
-        ->set('themeClasses', 'bg-indigo-600')
-        ->call('saveTheme')
-        ->assertSet('themes', []);
-});
-
 it('says why a theme was refused', function () {
     Livewire::test(BuilderCanvas::class)
         ->set('themeGroup', '../etc')
         ->set('themeVariant', 'primary')
         ->set('themeClasses', 'bg-indigo-600')
         ->call('saveTheme')
+        ->assertSet('themes', [])
         ->assertSet('notice', ['surface' => 'theme', 'message' => 'A group and a variant may only hold letters, numbers, dashes and underscores.']);
 });
 
@@ -133,20 +125,6 @@ it('toggles a theme off a node when it is applied again', function () {
         ->call('toggleTheme', 'n2', 'action', 'primary')
         ->call('toggleTheme', 'n2', 'action', 'primary')
         ->assertSet('tree.nodes.n2.theme', []);
-});
-
-it('keeps a theme that a node is still using', function () {
-    Livewire::test(BuilderCanvas::class)
-        ->call('add', 'inline.button')
-        ->set('themeGroup', 'action')
-        ->set('themeVariant', 'primary')
-        ->set('themeClasses', 'bg-indigo-600')
-        ->call('saveTheme')
-        ->call('toggleTheme', 'n2', 'action', 'primary')
-        ->call('deleteTheme', 'action', 'primary')
-        ->assertSet('themes', [
-            'action' => ['primary' => 'bg-indigo-600'],
-        ]);
 });
 
 it('removes a theme that nothing uses', function () {

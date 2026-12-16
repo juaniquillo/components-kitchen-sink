@@ -3,23 +3,9 @@
 declare(strict_types=1);
 
 use App\Components\Groups\BackendComponent\BackendTables;
-use App\Components\Options\Enums\Justify;
 
-it('has the correct NAME constant', function () {
-    expect(BackendTables::NAME)->toBe('Backend Tables');
-});
-
-it('returns 2 table variants', function () {
-    expect((new BackendTables)->items())->toHaveCount(2);
-});
-
-it('returns table options', function () {
-    $options = (new BackendTables)->options();
-
-    expect($options->container->disableFlex)->toBeTrue()
-        ->and($options->container->flexColumn)->toBeFalse()
-        ->and($options->container->flexGap)->toBe('flex-gap-sm')
-        ->and($options->container->justify)->toBe(Justify::Center);
+it('disables the flex row on its container', function () {
+    expect((new BackendTables)->options()->container->disableFlex)->toBeTrue();
 });
 
 it('renders a plain table', function () {

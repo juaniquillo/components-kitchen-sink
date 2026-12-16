@@ -17,16 +17,6 @@ it('adds an attribute to the node being configured', function () {
         ->assertSet('attributeValue', '');
 });
 
-it('refuses an attribute the guard blocks', function () {
-    Livewire::test(BuilderCanvas::class)
-        ->call('add', 'div')
-        ->call('openConfig', 'n2')
-        ->set('attributeName', 'onclick')
-        ->set('attributeValue', 'alert(1)')
-        ->call('addAttribute')
-        ->assertSet('tree.nodes.n2.attrs', []);
-});
-
 it('says why an attribute was refused', function () {
     Livewire::test(BuilderCanvas::class)
         ->call('add', 'div')
@@ -34,6 +24,7 @@ it('says why an attribute was refused', function () {
         ->set('attributeName', 'onclick')
         ->set('attributeValue', 'alert(1)')
         ->call('addAttribute')
+        ->assertSet('tree.nodes.n2.attrs', [])
         ->assertSet('notice', ['surface' => 'attribute', 'message' => 'That attribute is not allowed.']);
 });
 

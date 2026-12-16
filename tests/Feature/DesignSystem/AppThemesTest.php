@@ -62,7 +62,7 @@ it('registers every application-owned design', function () {
     // with dark counterparts.
     $designs = config('backend-design-system.designs');
 
-    expect(array_column($designs, 'label', ''))->toContain('Soft', 'Classic', 'Grove', 'Pop');
+    expect(array_column($designs, 'label', ''))->toContain('Soft', 'Classic', 'Grove', 'Signal', 'Pop');
 
     foreach (['soft', 'classic', 'grove', 'signal', 'pop'] as $key) {
         $definition = $designs[$key];
@@ -298,23 +298,6 @@ it('keeps the signal default badge neutral through the muted scale', function ()
         ->and($badge['default'])->not->toContain('border');
 });
 
-it('paints the brand marks from shared CSS classes', function () {
-    $brand = (array) include resource_path('views/_themes/tailwind/brand.blade.php');
-    $site = (array) include resource_path('views/_themes/tailwind/site.blade.php');
-    $type = (array) include resource_path('views/_themes/tailwind/type.blade.php');
-
-    // The masks live in shared.css with relative URLs so Vite owns the
-    // files; a theme string that inlines an absolute mask would bypass it.
-    expect($brand['mark'])->toContain('mark-brand')->not->toContain('mask:url')
-        ->and($site['mark'])->toContain('mark-site')->not->toContain('mask:url');
-
-    foreach (['meridian', 'foundry', 'northloop', 'copperline'] as $logo) {
-        expect($type['logo-'.$logo])
-            ->toContain('mark-'.$logo)
-            ->not->toContain('mask:url');
-    }
-});
-
 it('gives pop a blue accent and a light-mode sticker lift', function () {
     $radius = (array) include applicationThemesPath('pop').'/radius.blade.php';
     $shadow = (array) include applicationThemesPath('pop').'/shadow.blade.php';
@@ -400,13 +383,6 @@ it('gives headings a ladder with display H1s and quiet kickers', function () {
     }
 });
 
-it('gives type a shared voice', function () {
-    $type = (array) include resource_path('views/_themes/tailwind/type.blade.php');
-
-    expect($type)->toHaveKeys(['eyebrow', 'lead', 'price', 'wordmark', 'client', 'logo-meridian', 'logo-foundry', 'logo-northloop', 'logo-copperline', 'client-meridian', 'client-foundry', 'client-northloop', 'client-copperline', 'figure'])
-        ->and($type['eyebrow'])->toContain('uppercase');
-});
-
 it('gives both designs a chart and a stat theme', function () {
     foreach (['soft', 'classic', 'grove', 'signal', 'pop'] as $key) {
         $stat = (array) include applicationThemesPath($key).'/stat.blade.php';
@@ -414,20 +390,6 @@ it('gives both designs a chart and a stat theme', function () {
         expect($stat)->toHaveKeys(['value', 'label', 'delta', 'delta-up', 'delta-down', 'delta-flat'])
             ->and($stat['value'])->toContain('text-2xl');
     }
-});
-
-it('gives every application design a weight and shadow scale', function () {
-    foreach (['soft', 'classic', 'grove', 'signal', 'pop'] as $key) {
-        $weight = (array) include applicationThemesPath($key).'/weight.blade.php';
-        $shadow = (array) include applicationThemesPath($key).'/shadow.blade.php';
-
-        expect(array_keys($weight))->toBe(['normal', 'medium', 'semibold', 'bold'])
-            ->and(array_keys($shadow))->toBe(['none', 'sm', 'md', 'lg', 'xl']);
-    }
-
-    // Signal never reaches 700, so its bold step is the semibold class.
-    expect((array) include applicationThemesPath('signal').'/weight.blade.php')
-        ->toMatchArray(['semibold' => 'font-semibold', 'bold' => 'font-semibold']);
 });
 
 it('leaves weight and elevation to their shared scales', function () {

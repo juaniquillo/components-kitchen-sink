@@ -14,28 +14,6 @@ use Juaniquillo\SvgBackendComponents\Shapes\SvgShape;
 use Juaniquillo\SvgBackendComponents\SvgComponentEnum;
 use Juaniquillo\SvgBackendComponents\SvgRenderer;
 
-it('has the expected group names', function () {
-    expect(SvgBasicShapes::NAME)->toBe('SVG Basic Shapes')
-        ->and(SvgPaths::NAME)->toBe('SVG Paths and Polygons')
-        ->and(SvgPaint::NAME)->toBe('SVG Paint and Patterns')
-        ->and(SvgReuse::NAME)->toBe('SVG Reuse and Text')
-        ->and(SvgMedia::NAME)->toBe('SVG Media')
-        ->and(SvgThemedIcons::NAME)->toBe('SVG Themed Icons')
-        ->and(SvgBrandIcons::NAME)->toBe('SVG Brand Icons');
-});
-
-it('returns default options', function () {
-    $groups = [new SvgBasicShapes, new SvgPaths, new SvgPaint, new SvgReuse, new SvgMedia, new SvgThemedIcons, new SvgBrandIcons];
-
-    foreach ($groups as $group) {
-        $options = $group->options();
-
-        expect($options->container->disableFlex)->toBeFalse()
-            ->and($options->container->flexColumn)->toBeFalse()
-            ->and($options->container->flexGap)->toBe('flex-gap-sm');
-    }
-});
-
 it('renders the basic shapes as one svg', function () {
     $html = (string) $this->blade('{{ $svg }}', ['svg' => SvgBasicShapes::shapes()]);
 

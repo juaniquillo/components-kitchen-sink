@@ -96,13 +96,6 @@ it('opens a workspace from a pasted link', function () {
         ->assertRedirect(route('builder.workspace', $id));
 });
 
-it('opens a workspace from the id at the end of a link', function () {
-    $id = freshWorkspace();
-
-    $this->post(route('builder.open'), ['link' => $id])
-        ->assertRedirect(route('builder.workspace', $id));
-});
-
 it('says why a pasted link is not one', function () {
     $this->post(route('builder.open'), ['link' => 'not a link'])
         ->assertRedirect()

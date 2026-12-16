@@ -19,8 +19,15 @@ it('builds maskable theme icons', function () {
     }
 });
 
-it('commits the built icons', function () {
+it('commits the built icons without drift', function () {
+    $directory = sys_get_temp_dir().'/theme-icons-'.uniqid();
+
+    Icons::build($directory);
+
     foreach (Icons::FILES as $file) {
-        expect(file_exists(resource_path('icons/'.$file)))->toBeTrue();
+        $committed = resource_path('icons/'.$file);
+
+        expect(file_exists($committed))->toBeTrue()
+            ->and(file_get_contents($directory.'/'.$file))->toBe(file_get_contents($committed));
     }
 });

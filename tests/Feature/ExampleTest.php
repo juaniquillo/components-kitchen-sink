@@ -5,12 +5,6 @@ declare(strict_types=1);
 use App\Components\RouteCollectionGroup;
 use App\Menu\MainMenu;
 
-test('returns a successful response', function () {
-    $response = $this->get('/');
-
-    $response->assertOk();
-});
-
 it('welcomes with the product on display', function () {
     $html = $this->get('/')->assertOk()->getContent();
 

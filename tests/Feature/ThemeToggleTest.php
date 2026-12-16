@@ -22,18 +22,6 @@ it('shows the theme switch as labelled icon buttons', function () {
         ->toContain('theme-switch__button');
 });
 
-it('shows the theme switch on the canvas dashboard', function () {
-    $html = $this->get('/design-system/classic/dashboard')->assertOk()->getContent();
-
-    expect($html)->toContain('data-appearance-group');
-});
-
-it('shows the theme switch on the canvas landing page', function () {
-    $html = $this->get('/design-system/classic/landing')->assertOk()->getContent();
-
-    expect($html)->toContain('data-appearance-group');
-});
-
 it('shows the theme switch on a page with replaced assets', function () {
     // The Bootstrap group replaces app.css with its own bundle; the switch
     // ships its own entries so it renders there too.
@@ -44,12 +32,9 @@ it('shows the theme switch on a page with replaced assets', function () {
         ->toContain('data-appearance="system"');
 });
 
-it('keeps the switch identical on every design', function () {
-    // The toggle is page chrome, not a design component: the classic and
-    // soft buttons must render byte-identical classes.
-    $classic = $this->get('/design-system/classic/dashboard')->assertOk()->getContent();
-    $soft = $this->get('/design-system/soft/dashboard')->assertOk()->getContent();
-
+it('keeps the switch identical on every design and example', function () {
+    // The toggle is page chrome, not a design component: the dashboard and
+    // landing buttons must render byte-identical classes in every design.
     $classes = function (string $html): array {
         $dom = new DOMDocument;
         @$dom->loadHTML('<!DOCTYPE html><html><body>'.$html.'</body></html>');
@@ -64,12 +49,14 @@ it('keeps the switch identical on every design', function () {
         return $found;
     };
 
-    $classicButtons = $classes($classic);
-    $softButtons = $classes($soft);
+    $classicDashboard = $classes($this->get('/design-system/classic/dashboard')->assertOk()->getContent());
+    $softDashboard = $classes($this->get('/design-system/soft/dashboard')->assertOk()->getContent());
+    $landing = $classes($this->get('/design-system/classic/landing')->assertOk()->getContent());
 
-    expect($classicButtons)->toHaveCount(3)
-        ->and($softButtons)->toBe($classicButtons)
-        ->and($classicButtons[0])->toContain('theme-switch__button');
+    expect($classicDashboard)->toHaveCount(3)
+        ->and($softDashboard)->toBe($classicDashboard)
+        ->and($landing)->toBe($classicDashboard)
+        ->and($classicDashboard[0])->toContain('theme-switch__button');
 });
 
 it('hides the theme switch where its script cannot load', function () {

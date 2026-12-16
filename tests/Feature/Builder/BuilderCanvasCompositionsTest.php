@@ -51,18 +51,6 @@ it('gives a new component an id that the workspace is not using', function () {
         ->assertSet('tree.nodes.n7.children', ['n8']);
 });
 
-it('renders a clean preview without any of the builders additions', function () {
-    $component = Livewire::test(BuilderCanvas::class)
-        ->call('add', 'headers.h1');
-
-    $clean = $component->instance()->cleanPreview();
-
-    expect($clean)->toContain('<h1')
-        ->not->toContain('wire:sort')
-        ->not->toContain('data-node-id')
-        ->not->toContain('position: relative');
-});
-
 it('renders the preview dialog with ids of its own', function () {
     // The canvas and its preview are on the page at once, and a label
     // points at the first element that carries its `for`. The canvas
@@ -139,11 +127,6 @@ it('keeps the copy of the composition out of the dialog until it is asked for', 
 
     expect($matches[0] ?? '')->not->toContain('<h1')
         ->and($component->instance()->previewRequested)->toBeFalse();
-});
-
-it('does not bring flux into the builder', function () {
-    Livewire::test(BuilderCanvas::class)
-        ->assertDontSee('data-flux-modal', false);
 });
 
 it('keeps the drawer out of the stack of the panels', function () {

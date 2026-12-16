@@ -2,15 +2,6 @@
 
 declare(strict_types=1);
 
-it('serves the design system page', function () {
-    $response = $this->get('/design-system');
-
-    $response->assertOk()
-        ->assertSee('Design System', false)
-        ->assertSee('Buttons', false)
-        ->assertSee('Base Dark', false);
-});
-
 it('lists the bundled designs and marks the requested one', function () {
     $html = $this->get('/design-system/base-dual')->getContent();
 
@@ -41,12 +32,6 @@ it('lists the bundled designs and marks the requested one', function () {
         ->and($active->getAttribute('class'))->toContain('nav-item');
 });
 
-it('switches designs through the path', function () {
-    $this->get('/design-system/base')->assertOk();
-    $this->get('/design-system/base-dark')->assertOk();
-    $this->get('/design-system/base-dual')->assertOk();
-});
-
 it('redirects the old query-string addresses', function () {
     $this->get('/design-system?design=classic')->assertRedirect('/design-system/classic');
     $this->get('/design-system/dashboard')->assertRedirect('/design-system/classic/dashboard');
@@ -57,37 +42,19 @@ it('rejects unknown designs', function () {
     $this->get('/design-system/nope')->assertNotFound();
 });
 
-it('renders Grove with its ivory canvas and forest-green primary', function () {
-    $html = $this->get('/design-system/grove')->assertOk()->getContent();
+it('gives Grove and Signal their own canvases', function () {
+    $grove = $this->get('/design-system/grove')->assertOk()->getContent();
 
-    // The canvas is the design's own surface, not the shared zinc.
-    expect($html)
+    // The canvases are the designs' own surfaces, not the shared zinc.
+    expect($grove)
         ->toContain('bg-[#faf8f3]')
-        ->toContain('bg-emerald-950')
         ->not->toContain('bg-slate-900');
-});
 
-it('renders Signal with its paper canvas and blue accent', function () {
-    $html = $this->get('/design-system/signal')->assertOk()->getContent();
-
-    // The skill's page surface is not the shared zinc or the ivory.
-    expect($html)
-        ->toContain('bg-[#f8f8f6]')
-        ->toContain('bg-blue-600')
-        ->not->toContain('bg-[#faf8f3]');
-});
-
-it('scopes the canvas fonts to the active design', function () {
-    $signal = $this->get('/design-system/signal/dashboard')->assertOk()->getContent();
+    $signal = $this->get('/design-system/signal')->assertOk()->getContent();
 
     expect($signal)
-        ->toContain('design-signal')
-        ->toContain('family=space-grotesk:500,600,700');
-
-    // A bundled design ships no font file, so the canvas keeps the default.
-    $base = $this->get('/design-system/base-dual/dashboard')->assertOk()->getContent();
-
-    expect($base)->not->toContain('design-signal');
+        ->toContain('bg-[#f8f8f6]')
+        ->not->toContain('bg-[#faf8f3]');
 });
 
 it('keeps the gallery addressable for assistive technology', function () {

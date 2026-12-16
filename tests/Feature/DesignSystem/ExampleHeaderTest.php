@@ -51,25 +51,3 @@ it('points the landing switcher at the landing page', function () {
     expect($xpath->query('//header//a[contains(@href, "design-system/soft/landing")]')->length)->toBeGreaterThan(0)
         ->and($xpath->query('//header//a[contains(@href, "design-system/dashboard")]')->length)->toBe(0);
 });
-
-it('keeps the example toggle identical to the dashboard toggle', function () {
-    $headers = function (string $html): array {
-        $dom = new DOMDocument;
-        @$dom->loadHTML('<!DOCTYPE html><html><body>'.$html.'</body></html>');
-
-        $xpath = new DOMXPath($dom);
-        $found = [];
-
-        foreach ($xpath->query('//header//*[@data-appearance]') as $button) {
-            $found[] = $button->getAttribute('class');
-        }
-
-        return $found;
-    };
-
-    $dashboard = $headers($this->get('/design-system/classic/dashboard')->assertOk()->getContent());
-    $landing = $headers($this->get('/design-system/classic/landing')->assertOk()->getContent());
-
-    expect($dashboard)->toHaveCount(3)
-        ->and($landing)->toBe($dashboard);
-});

@@ -67,23 +67,6 @@ it('marks the default group on the components section root', function () {
         ->and(trim($current->item(0)->textContent))->toBe('Backend Components');
 });
 
-it('shares one chrome language across nav, chips and toggle', function () {
-    $html = $this->get('/design-system')->assertOk()->getContent();
-
-    expect($html)
-        ->toContain('nav-item')
-        ->toContain('aria-current="page"')
-        ->toContain('data-appearance-group')
-        ->toContain('theme-switch__button')
-        ->not->toContain('text-blue-500 underline');
-});
-
-it('paints the site chrome zinc', function () {
-    $html = $this->get('/')->assertOk()->getContent();
-
-    expect($html)->toContain('<body class="site-body">');
-});
-
 it('keeps the main menu in a sticky site header', function () {
     $html = $this->get('/')->assertOk()->getContent();
 

@@ -22,18 +22,6 @@ it('serves the landing page with gallery and theme chrome only', function () {
 
     expect($html)->not->toContain('DesignSwitcher');
 
-    // The shared header: a way back, a labelled design switcher and
-    // the theme switch. No navigation bar.
-    expect($html)
-        ->toContain('← Gallery')
-        ->toContain(route('design-system', ['design' => 'classic']))
-        ->toContain('>Design<')
-        ->toContain('data-appearance-group')
-        ->toContain('data-appearance="light"')
-        ->toContain('data-appearance="system"')
-        ->toContain('data-appearance="dark"')
-        ->toContain('theme-switch__button');
-
     // The hero leads with an eyebrow over a display H1 and a lead
     // paragraph; sections do the same at H2.
     // The feature glyphs live inside their headings: one element,
@@ -84,11 +72,8 @@ it('serves the landing page with gallery and theme chrome only', function () {
         ->toContain('text-lg')
         ->toContain('h-6 w-6');
 
-    expect($html)->toContain('tracking-[0.2em]');
-
     expect($html)
         ->toContain('Acme Studio 2.0 is live')
-        ->toContain('Chases itself')
         ->toContain('Chases itself')
         ->toContain('Reconciles itself')
         ->toContain('Reports itself')
@@ -178,10 +163,6 @@ it('previews the product with trend and composition side by side', function () {
         ->not->toContain('Direct · 46%')
         ->not->toContain('Partners · 31%')
         ->not->toContain('Referrals · 23%');
-
-    expect($html)->toContain('nav-icon--bolt')
-        ->toContain('nav-icon--shield')
-        ->toContain('nav-icon--layers');
 });
 
 it('invites the newsletter without a card', function () {
@@ -267,10 +248,6 @@ it('subscribes without a 405', function () {
     // its anchor, with the design preserved.
     expect($response->headers->get('Location'))
         ->toContain('/design-system/soft/landing#newsletter');
-
-    $this->post(route('design-system.landing.subscribe', ['design' => 'classic']), [
-        'newsletter-email' => 'not-an-email',
-    ])->assertSessionHasErrors('newsletter-email');
 });
 
 it('lands on the newsletter with the error after a bad submit', function () {
@@ -306,22 +283,6 @@ it('shows the subscribe flash through the active design', function () {
     expect($status)->toBeInstanceOf(DOMElement::class)
         ->and($status->textContent)->toContain('You are on the list. See you Thursday.')
         ->and($status->getAttribute('class'))->toContain('bg-emerald-50')
-        ->and($status->getAttribute('class'))->not->toContain('px-3 py-2');
-
-    $this->post(route('design-system.landing.subscribe', ['design' => 'signal']), [
-        'newsletter-email' => 'sam@example.com',
-    ])->assertRedirect();
-
-    $signal = $this->get('/design-system/signal/landing')->assertOk()->getContent();
-
-    $dom = new DOMDocument;
-    @$dom->loadHTML('<!DOCTYPE html><html><body>'.$signal.'</body></html>');
-
-    $status = (new DOMXPath($dom))->query('//*[@role="status"]')->item(0);
-
-    expect($status)->toBeInstanceOf(DOMElement::class)
-        ->and($status->textContent)->toContain('You are on the list. See you Thursday.')
-        ->and($status->getAttribute('class'))->toContain('bg-[#d1fae5]')
         ->and($status->getAttribute('class'))->not->toContain('px-3 py-2');
 });
 

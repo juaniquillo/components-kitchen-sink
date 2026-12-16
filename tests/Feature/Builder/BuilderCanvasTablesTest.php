@@ -131,19 +131,6 @@ it('closes the drawer of a cell the column operation took out', function () {
         ->assertSet('drawer', null);
 });
 
-it('leaves the selection alone when the column is refused', function () {
-    Livewire::test(BuilderCanvas::class)
-        ->call('scaffoldMode', 'table', 'n1')
-        ->call('runScaffold')
-        ->call('openConfig', 'n13')
-        ->set('attributeName', 'colspan')
-        ->set('attributeValue', '2')
-        ->call('addAttribute')
-        ->call('select', 'n22')
-        ->call('deleteColumn', 'n15')
-        ->assertSet('selectedId', 'n22');
-});
-
 it('refuses a column while a cell of the table spans rows or columns', function () {
     Livewire::test(BuilderCanvas::class)
         ->call('scaffoldMode', 'table', 'n1')

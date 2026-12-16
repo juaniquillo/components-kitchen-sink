@@ -39,16 +39,6 @@ it('ignores an empty text segment', function () {
         ->assertSet('tree.nodes.n2.children', []);
 });
 
-it('refuses a text segment in a node that does not take text', function () {
-    // A list only holds items, so a run of text in one would be hoisted out by
-    // the browser and the canvas would stop matching the tree.
-    Livewire::test(BuilderCanvas::class)
-        ->call('add', 'lists.ul')
-        ->call('addText', 'n2', 'Item')
-        ->assertSet('tree.nodes.n2.children', [])
-        ->assertSet('tree.nodes', fn (array $nodes): bool => ! array_key_exists('n3', $nodes));
-});
-
 it('adds text to a component that only takes text from the drawer', function () {
     Livewire::test(BuilderCanvas::class)
         ->call('add', 'form.textarea')
@@ -62,12 +52,15 @@ it('adds text to a component that only takes text from the drawer', function () 
 });
 
 it('refuses the drawer text in a node that does not take text', function () {
+    // A list only holds items, so a run of text in one would be hoisted out by
+    // the browser and the canvas would stop matching the tree.
     Livewire::test(BuilderCanvas::class)
         ->call('add', 'lists.ul')
         ->call('openConfig', 'n2')
         ->set('textDraft', 'Item')
         ->call('addTextToConfiguring')
-        ->assertSet('tree.nodes.n2.children', []);
+        ->assertSet('tree.nodes.n2.children', [])
+        ->assertSet('tree.nodes', fn (array $nodes): bool => ! array_key_exists('n3', $nodes));
 });
 
 it('ignores the drawer text when the drawer is closed', function () {

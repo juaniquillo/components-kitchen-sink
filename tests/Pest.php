@@ -4,7 +4,10 @@ declare(strict_types=1);
 
 use App\Builder\Contracts\BuilderNode;
 use App\Builder\Support\TreeMutator;
+use Illuminate\Support\Facades\Exceptions;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Sleep;
 use Tests\TestCase;
 
 /*
@@ -20,6 +23,14 @@ use Tests\TestCase;
 
 pest()->extend(TestCase::class)
     ->in('Feature');
+
+uses()
+    ->in('Feature')
+    ->beforeEach(function () {
+        Http::preventStrayRequests();
+        Sleep::fake(syncWithCarbon: true);
+        Exceptions::fake();
+    });
 
 /*
 |--------------------------------------------------------------------------
@@ -69,10 +80,6 @@ function builderTestDirectory(): string
 |
 */
 
-expect()->extend('toBeOne', function () {
-    return $this->toBe(1);
-});
-
 /*
 |--------------------------------------------------------------------------
 | Functions
@@ -83,11 +90,6 @@ expect()->extend('toBeOne', function () {
 | global functions to help you to reduce the number of lines of code in your test files.
 |
 */
-
-function something()
-{
-    // ..
-}
 
 /**
  * A tree with a text segment in it, the way the builder stores text.

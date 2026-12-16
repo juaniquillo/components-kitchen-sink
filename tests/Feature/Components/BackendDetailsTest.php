@@ -6,15 +6,7 @@ use App\Components\Groups\BackendComponent\BackendDetails;
 use App\Components\Options\Enums\Items;
 use App\Components\Options\Enums\Justify;
 
-it('has the correct NAME constant', function () {
-    expect(BackendDetails::NAME)->toBe('Backend Details');
-});
-
-it('returns 4 details variants', function () {
-    expect((new BackendDetails)->items())->toHaveCount(4);
-});
-
-it('returns the group options', function () {
+it('arranges its details in a stretched column', function () {
     $options = (new BackendDetails)->options();
 
     expect($options->container->disableFlex)->toBeFalse()
