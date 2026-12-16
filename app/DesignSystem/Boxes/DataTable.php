@@ -13,7 +13,6 @@ use Juaniquillo\BackendDesignSystem\Components\Badge;
 use Juaniquillo\BackendDesignSystem\Components\Stack;
 use Juaniquillo\BackendDesignSystem\Components\Table;
 use Juaniquillo\BackendDesignSystem\Designs\Design;
-use Juaniquillo\BackendDesignSystem\Theme\BadgeVariant;
 use Juaniquillo\BackendDesignSystem\Theme\Size;
 
 final class DataTable implements Box
@@ -40,7 +39,7 @@ final class DataTable implements Box
                             ['cells' => [
                                 'INV-001',
                                 new CellBag(
-                                    content: Badge::make($design)->label('Paid')->variant(BadgeVariant::Success)->component(),
+                                    content: Badge::make($design)->label('Paid')->variant(Badge::SUCCESS)->component(),
                                     attributes: ['data-status' => 'paid'],
                                 ),
                                 '€120.00',
@@ -68,8 +67,8 @@ final class DataTable implements Box
                     ->caption('Invoices')
                     ->headers(['Invoice', 'Status', 'Amount'])
                     ->rows([
-                        ['INV-1042', Badge::make($design)->label('Paid')->variant(BadgeVariant::Success), '€1,240.00'],
-                        ['INV-1043', Badge::make($design)->label('Overdue')->variant(BadgeVariant::Warning), '€860.00'],
+                        ['INV-1042', Badge::make($design)->label('Paid')->variant(Badge::SUCCESS), '€1,240.00'],
+                        ['INV-1043', Badge::make($design)->label('Overdue')->variant(Badge::WARNING), '€860.00'],
                     ])
                     ->footer(['', 'Total due', '€2,100.00']),
             ),

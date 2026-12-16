@@ -14,7 +14,6 @@ use Juaniquillo\BackendDesignSystem\Components\Field;
 use Juaniquillo\BackendDesignSystem\Components\Form as FormComponent;
 use Juaniquillo\BackendDesignSystem\Components\Select;
 use Juaniquillo\BackendDesignSystem\Designs\Design;
-use Juaniquillo\BackendDesignSystem\Theme\ButtonVariant;
 
 final class Form implements Box
 {
@@ -40,7 +39,7 @@ final class Form implements Box
                     ),
                     Checkbox::make($design)->name('form-terms')->label('I accept the terms'),
                 ])
-                ->actions(Button::make($design)->label('Subscribe')->variant(ButtonVariant::Primary)->type('submit')),
+                ->actions(Button::make($design)->label('Subscribe')->variant(Button::PRIMARY)->type('submit')),
         ];
     }
 
@@ -62,7 +61,7 @@ final class Form implements Box
                             Select::make($design)->name('settings-role')->options(['member' => 'Member', 'admin' => 'Admin'])
                         ),
                     ])
-                    ->actions(Button::make($design)->label('Save changes')->variant(ButtonVariant::Primary)->type('submit')),
+                    ->actions(Button::make($design)->label('Save changes')->variant(Button::PRIMARY)->type('submit')),
             ),
         ];
     }

@@ -27,9 +27,6 @@ use Juaniquillo\BackendDesignSystem\Components\Table;
 use Juaniquillo\BackendDesignSystem\Components\Text;
 use Juaniquillo\BackendDesignSystem\Contracts\DesignComponent;
 use Juaniquillo\BackendDesignSystem\Designs\Design;
-use Juaniquillo\BackendDesignSystem\Theme\AlertVariant;
-use Juaniquillo\BackendDesignSystem\Theme\BadgeVariant;
-use Juaniquillo\BackendDesignSystem\Theme\ButtonVariant;
 use Juaniquillo\BackendDesignSystem\Theme\Size;
 use Juaniquillo\BackendDesignSystem\Theme\State;
 use Juaniquillo\BaseBackendComponent\Contracts\BackendComponent;
@@ -48,9 +45,9 @@ final class Dashboard
      * The invoice filters, keyed by the tab that shows them.
      */
     private const INVOICES = [
-        'INV-1042' => ['Paid', BadgeVariant::Success, '€1,240.00'],
-        'INV-1043' => ['Overdue', BadgeVariant::Warning, '€860.00'],
-        'INV-1044' => ['Open', BadgeVariant::Default, '€2,020.00'],
+        'INV-1042' => ['Paid', Badge::SUCCESS, '€1,240.00'],
+        'INV-1043' => ['Overdue', Badge::WARNING, '€860.00'],
+        'INV-1044' => ['Open', Badge::DEFAULT, '€2,020.00'],
     ];
 
     /**
@@ -94,7 +91,7 @@ final class Dashboard
 
         return Inline::make($design)->children([
             Button::make($design)->label('Export'),
-            Button::make($design)->label('New invoice')->variant(ButtonVariant::Primary)
+            Button::make($design)->label('New invoice')->variant(Button::PRIMARY)
                 ->attributes(['command' => 'show-modal', 'commandfor' => 'new-invoice']),
             Link::make($design)
                 ->label(self::notificationBell($design, $count, $count.' unread '.$noun))
@@ -106,7 +103,7 @@ final class Dashboard
     public static function notice(Design $design): Alert
     {
         return Alert::make($design)
-            ->variant(AlertVariant::Warning)
+            ->variant(Alert::WARNING)
             ->title('3 invoices are overdue')
             ->body('Totalling €4,120.00. Send reminders before Friday.');
     }
@@ -123,19 +120,19 @@ final class Dashboard
                     Heading::make($design)->text('$48,290')->level(2),
                     Chart::sparkline($design, [12, 18, 15, 22, 28, 25, 34, 41, 38, 48]),
                 ]))
-                ->footer(Badge::make($design)->label('+12.4% vs last month')->variant(BadgeVariant::Success)),
+                ->footer(Badge::make($design)->label('+12.4% vs last month')->variant(Badge::SUCCESS)),
             Card::make($design)
                 ->title('Open invoices')
                 ->body(Heading::make($design)->text('18')->level(2))
-                ->footer(Badge::make($design)->label('6 due this week')->variant(BadgeVariant::Info)),
+                ->footer(Badge::make($design)->label('6 due this week')->variant(Badge::INFO)),
             Card::make($design)
                 ->title('Overdue')
                 ->body(Heading::make($design)->text('€4,120.00')->level(2))
-                ->footer(Badge::make($design)->label('3 invoices')->variant(BadgeVariant::Danger)),
+                ->footer(Badge::make($design)->label('3 invoices')->variant(Badge::DANGER)),
             Card::make($design)
                 ->title('Active clients')
                 ->body(Heading::make($design)->text('132')->level(2))
-                ->footer(Badge::make($design)->label('+4 this month')->variant(BadgeVariant::Success)),
+                ->footer(Badge::make($design)->label('+4 this month')->variant(Badge::SUCCESS)),
         ];
     }
 
@@ -172,11 +169,11 @@ final class Dashboard
             ->footer(Stack::make($design)->space(Size::Sm)->children([
                 Inline::make($design)->space(Size::Sm)->children([
                     Text::make($design)->text('Showing 1–3 of 42'),
-                    Button::make($design)->label('Previous')->variant(ButtonVariant::Ghost),
-                    Button::make($design)->label('1')->variant(ButtonVariant::Primary)->attributes(['aria-current' => 'page']),
-                    Button::make($design)->label('2')->variant(ButtonVariant::Ghost)->attributes(['aria-label' => 'Page 2']),
-                    Button::make($design)->label('3')->variant(ButtonVariant::Ghost)->attributes(['aria-label' => 'Page 3']),
-                    Button::make($design)->label('Next')->variant(ButtonVariant::Ghost),
+                    Button::make($design)->label('Previous')->variant(Button::GHOST),
+                    Button::make($design)->label('1')->variant(Button::PRIMARY)->attributes(['aria-current' => 'page']),
+                    Button::make($design)->label('2')->variant(Button::GHOST)->attributes(['aria-label' => 'Page 2']),
+                    Button::make($design)->label('3')->variant(Button::GHOST)->attributes(['aria-label' => 'Page 3']),
+                    Button::make($design)->label('Next')->variant(Button::GHOST),
                 ]),
                 Link::make($design)->label('View all invoices')->href('#invoices'),
             ]));
@@ -197,7 +194,7 @@ final class Dashboard
                 tooltips: ['January · €4.1k', 'February · €4.4k', 'March · €3.9k', 'April · €4.8k', 'May · €5.2k', 'June · €5.0k', 'July · €5.6k', 'August · €5.9k', 'September · €5.4k', 'October · €6.1k', 'November · €6.4k', 'December · €6.9k'],
                 height: null,
             ))
-            ->footer(Badge::make($design)->label('+18.2% vs last year')->variant(BadgeVariant::Success));
+            ->footer(Badge::make($design)->label('+18.2% vs last year')->variant(Badge::SUCCESS));
     }
 
     /**
@@ -236,7 +233,7 @@ final class Dashboard
                         ->setAttribute('class', 'flex flex-col gap-1')
                         ->setContents($legend),
                 ]))
-            ->footer(Badge::make($design)->label('Total €48.3k')->variant(BadgeVariant::Success));
+            ->footer(Badge::make($design)->label('Total €48.3k')->variant(Badge::SUCCESS));
     }
 
     /**
@@ -360,7 +357,7 @@ final class Dashboard
                         Select::make($design)->name('invite-role')->options(['member' => 'Member', 'admin' => 'Admin'])
                     ),
                 ])
-                ->actions(Button::make($design)->label('Send invite')->variant(ButtonVariant::Primary)->type('submit')));
+                ->actions(Button::make($design)->label('Send invite')->variant(Button::PRIMARY)->type('submit')));
     }
 
     /**
@@ -415,7 +412,7 @@ final class Dashboard
             ->footer(Inline::make($design)->children([
                 Button::make($design)->label('Cancel')
                     ->attributes(['command' => 'close', 'commandfor' => 'new-invoice']),
-                Button::make($design)->label('Create invoice')->variant(ButtonVariant::Primary)->type('submit')
+                Button::make($design)->label('Create invoice')->variant(Button::PRIMARY)->type('submit')
                     ->attributes(['form' => 'new-invoice-form']),
             ]));
     }
@@ -497,7 +494,7 @@ final class Dashboard
                 $id,
                 Badge::make($design)->label($status)->variant($variant),
                 $amount,
-                Button::make($design)->label('View')->variant(ButtonVariant::Ghost),
+                Button::make($design)->label('View')->variant(Button::GHOST),
             ];
         }
 
@@ -604,7 +601,7 @@ final class Dashboard
 
         $badge = Badge::make($design)
             ->label((string) $count)
-            ->variant(BadgeVariant::Danger)
+            ->variant(Badge::DANGER)
             ->attributes(['title' => $title])
             ->component();
 

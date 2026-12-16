@@ -12,8 +12,6 @@ use Juaniquillo\BackendDesignSystem\Components\Button;
 use Juaniquillo\BackendDesignSystem\Components\Card;
 use Juaniquillo\BackendDesignSystem\Components\Heading;
 use Juaniquillo\BackendDesignSystem\Designs\Design;
-use Juaniquillo\BackendDesignSystem\Theme\BadgeVariant;
-use Juaniquillo\BackendDesignSystem\Theme\ButtonVariant;
 
 final class Cards implements Box
 {
@@ -27,7 +25,7 @@ final class Cards implements Box
             Card::make($design)
                 ->title('Billing')
                 ->body('Your plan renews on the first of every month.')
-                ->footer(Button::make($design)->label('Manage')->variant(ButtonVariant::Primary)),
+                ->footer(Button::make($design)->label('Manage')->variant(Button::PRIMARY)),
             Card::make($design)
                 ->title('About')
                 ->body('A kitchen sink of components built with backend-component trees.'),
@@ -46,7 +44,7 @@ final class Cards implements Box
                 fn (Design $design): Card => Card::make($design)
                     ->title('Total revenue')
                     ->body(Heading::make($design)->text('$48,290')->level(2))
-                    ->footer(Badge::make($design)->label('+12.4% vs last month')->variant(BadgeVariant::Success)),
+                    ->footer(Badge::make($design)->label('+12.4% vs last month')->variant(Badge::SUCCESS)),
             ),
         ];
     }

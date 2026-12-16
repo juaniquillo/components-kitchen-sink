@@ -12,7 +12,6 @@ use Juaniquillo\BackendDesignSystem\Components\Inline;
 use Juaniquillo\BackendDesignSystem\Components\Stack;
 use Juaniquillo\BackendDesignSystem\Components\Text;
 use Juaniquillo\BackendDesignSystem\Designs\Design;
-use Juaniquillo\BackendDesignSystem\Theme\ButtonVariant;
 use Juaniquillo\BackendDesignSystem\Theme\Size;
 
 final class Layout implements Box
@@ -42,7 +41,7 @@ final class Layout implements Box
                         ->space(Size::Sm)
                         ->children([
                             Button::make($design)->label('Cancel'),
-                            Button::make($design)->label('Save')->variant(ButtonVariant::Primary),
+                            Button::make($design)->label('Save')->variant(Button::PRIMARY),
                         ]),
                 ]),
         ];

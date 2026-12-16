@@ -53,19 +53,18 @@ Publishing the themes is what lets Tailwind scan the bundled classes. Use the
 
 ```php
 use Juaniquillo\BackendDesignSystem\Components\Button;
-use Juaniquillo\BackendDesignSystem\Theme\ButtonVariant;
 use Juaniquillo\BackendDesignSystem\Theme\Size;
 
 echo Button::make()
     ->label('Save changes')
-    ->variant(ButtonVariant::Primary)
+    ->variant(Button::PRIMARY)
     ->size(Size::Lg);
 ```
 
 In Blade, echo the object directly:
 
 ```blade
-{{ Button::make()->label('Save changes')->variant(ButtonVariant::Primary) }}
+{{ Button::make()->label('Save changes')->variant(Button::PRIMARY) }}
 ```
 
 `Htmlable` means Blade does not escape the rendered HTML.
@@ -77,13 +76,14 @@ Every component has `make(?Design $design = null)` and `attributes(array $attrib
 | Component | Methods |
 |---|---|
 | `Accordion` | `summary()`, `content()`, `open(bool)` |
-| `Alert` | `variant(AlertVariant)`, `title()`, `body()`, `live(bool)` |
-| `Badge` | `label(string)`, `variant(BadgeVariant)` |
-| `Breadcrumb` | `items(array)` |
-| `Button` | `label(string)`, `variant(ButtonVariant)`, `size(Size)`, `type(string)`, `disabled(bool)`, `loading(bool)` |
-| `Card` | `title()`, `body()`, `footer()`, `titleLevel(int)` |
+| `Alert` | `variant(string)`, `title()`, `body()`, `live(bool)` |
+| `Badge` | `label()`, `variant(string)` |
+| `Breadcrumb` | `items(array)`, `separator(string)` |
+| `Button` | `label()`, `variant(string)`, `size(Size)`, `type(string)`, `disabled(bool)`, `loading(bool)` |
+| `Card` | `title()`, `body()`, `footer()`, `getTitle()`, `getBody()`, `getFooter()`, `titleLevel(int\|HeadingLevel)` |
 | `Checkbox` | `name()`, `value()`, `label()`, `checked(bool)`, `disabled(bool)`, `required(bool)` |
 | `ChoiceGroup` | `legend(string)`, `choices(array)`, `error()`, `id(?string)` |
+| `Dialog` | `title()`, `body()`, `footer()`, `getTitle()`, `getBody()`, `getFooter()`, `titleLevel(int\|HeadingLevel)`, `open(bool)`, `id(?string)` |
 | `Divider` | attributes only |
 | `Field` | `label()`, `input()`, `error()`, `id()`, `required(bool)` |
 | `Form` | `action()`, `method()`, `fields(array)`, `actions()`, `csrf(bool)`, `methodInput(bool)` |
@@ -91,10 +91,13 @@ Every component has `make(?Design $design = null)` and `attributes(array $attrib
 | `Inline` | `children(array)`, `space(Size)` |
 | `Input` | `type()`, `name()`, `value()`, `placeholder()`, `disabled(bool)`, `required(bool)` |
 | `Label` | `text()`, `for()` |
-| `Link` | `label(string)`, `href(string)`, `current(bool)`, `external(bool)` |
+| `Link` | `label()`, `href(string)`, `current(bool)`, `external(bool)` |
 | `Radio` | `name()`, `value()`, `label()`, `checked(bool)`, `disabled(bool)`, `required(bool)` |
 | `Select` | `name()`, `options(array)`, `value()`, `disabled(bool)`, `required(bool)` |
 | `Stack` | `children(array)`, `space(Size)` |
+| `Stat` | `label()`, `value()`, `delta(string, Trend)`, `size(Size)` |
+| `Table` | `headers(array)`, `rows(array)`, `footer(array)`, `caption()`, `empty()` |
+| `Tabs` | `items(array)`, `ariaLabel(string)` |
 | `Text` | `text(string)`, `size(Size)`, `inline(bool)` |
 | `Textarea` | `name()`, `rows(int)`, `value()`, `placeholder()`, `disabled(bool)`, `required(bool)` |
 
@@ -109,6 +112,7 @@ use Juaniquillo\BackendDesignSystem\Components\Button;
 use Juaniquillo\BackendDesignSystem\Components\Card;
 use Juaniquillo\BackendDesignSystem\Components\Checkbox;
 use Juaniquillo\BackendDesignSystem\Components\ChoiceGroup;
+use Juaniquillo\BackendDesignSystem\Components\Dialog;
 use Juaniquillo\BackendDesignSystem\Components\Divider;
 use Juaniquillo\BackendDesignSystem\Components\Field;
 use Juaniquillo\BackendDesignSystem\Components\Form;
@@ -120,6 +124,9 @@ use Juaniquillo\BackendDesignSystem\Components\Link;
 use Juaniquillo\BackendDesignSystem\Components\Radio;
 use Juaniquillo\BackendDesignSystem\Components\Select;
 use Juaniquillo\BackendDesignSystem\Components\Stack;
+use Juaniquillo\BackendDesignSystem\Components\Stat;
+use Juaniquillo\BackendDesignSystem\Components\Table;
+use Juaniquillo\BackendDesignSystem\Components\Tabs;
 use Juaniquillo\BackendDesignSystem\Components\Text;
 use Juaniquillo\BackendDesignSystem\Components\Textarea;
 ```
@@ -127,28 +134,35 @@ use Juaniquillo\BackendDesignSystem\Components\Textarea;
 ### Enums
 
 ```php
-use Juaniquillo\BackendDesignSystem\Theme\AlertVariant;
-use Juaniquillo\BackendDesignSystem\Theme\BadgeVariant;
-use Juaniquillo\BackendDesignSystem\Theme\ButtonVariant;
 use Juaniquillo\BackendDesignSystem\Theme\HeadingLevel;
 use Juaniquillo\BackendDesignSystem\Theme\Size;
+use Juaniquillo\BackendDesignSystem\Theme\State;
+use Juaniquillo\BackendDesignSystem\Theme\Trend;
 ```
+
+Component variants are constants on the component:
+
+| Component | Constants |
+|---|---|
+| `Button` | `DEFAULT`, `PRIMARY`, `SECONDARY`, `DANGER`, `GHOST` |
+| `Badge` | `DEFAULT`, `SUCCESS`, `INFO`, `WARNING`, `DANGER` |
+| `Alert` | `INFO`, `SUCCESS`, `WARNING`, `DANGER` |
+
+The shared vocabularies stay enums:
 
 | Enum | Cases |
 |---|---|
-| `ButtonVariant` | `Default`, `Primary`, `Secondary`, `Danger`, `Ghost` |
-| `BadgeVariant` | `Default`, `Success`, `Info`, `Warning`, `Danger` |
-| `AlertVariant` | `Info`, `Success`, `Warning`, `Danger` |
 | `HeadingLevel` | `H1`, `H2`, `H3`, `H4`, `H5`, `H6` |
 | `Size` | `Sm`, `Md`, `Lg` |
 | `State` | `Disabled`, `Loading`, `Current` |
+| `Trend` | `Up`, `Down`, `Flat` |
 
 ## Common patterns
 
 ### Button
 
 ```php
-Button::make()->label('Delete')->variant(ButtonVariant::Danger);
+Button::make()->label('Delete')->variant(Button::DANGER);
 Button::make()->label('Small')->size(Size::Sm);
 Button::make()->label('Disabled')->disabled();
 Button::make()->label('Saving')->loading();
@@ -161,10 +175,10 @@ Button::make()->label('Submit')->type('submit');
 ### Badge and alert
 
 ```php
-Badge::make()->label('Active')->variant(BadgeVariant::Success);
+Badge::make()->label('Active')->variant(Badge::SUCCESS);
 
 Alert::make()
-    ->variant(AlertVariant::Warning)
+    ->variant(Alert::WARNING)
     ->title('Careful')
     ->body('This action cannot be undone.')
     ->live();
@@ -184,6 +198,50 @@ Card::make()
 
 Slots take strings, design components or backend components, so `component()` is not
 needed to nest a component. `Card::titleLevel()` defaults to 3 and is clamped to 1–6.
+
+The bundled designs make the card a full-height column, so cards in a grid row share a
+footer baseline. If the application publishes or copies a design, add
+`flex h-full flex-col` to `card.container`, `my-auto` to `card.body` and `mt-auto` to
+`card.footer` to match.
+
+### Sections are backend components
+
+`attributes()` styles the card container. To style or extend one card's title, body or
+footer without changing the shared `card` theme, use the section getters:
+
+```php
+$card = Card::make()
+    ->title('Revenue')
+    ->body($chart)
+    ->footer('Updated hourly');
+
+$card->getBody()
+    ->setAttribute('class', 'text-center')
+    ->setAttribute('x-show', 'expanded');
+
+$card->getFooter()->setTheme('card', 'body', overwrite: true);
+```
+
+`getTitle()` returns the heading for a string title and the title section for a
+component title. `getBody()` and `getFooter()` always return the same instance. The
+sugar methods replace content; `setContent()` on a getter appends. Empty sections are
+not rendered. Call `title()` before styling `getTitle()`. `Dialog` has the same getters.
+
+### Stats
+
+```php
+Stat::make()
+    ->label('Revenue')
+    ->value('$12,340')
+    ->delta('12.5%', Trend::Up)
+    ->size(Size::Lg);
+```
+
+`Stat` renders `<dl>`/`<dt>`/`<dd>` with the label first in the DOM and the value on
+top visually. `label()` and `value()` accept a component, so a stat can carry an icon
+or a badge. `Trend::Up`, `Trend::Down` and `Trend::Flat` pick the delta colour and a
+visually hidden direction word, so direction never depends on colour. Compose it inside
+a `Card` for a KPI grid.
 
 ### Field with a built control
 
@@ -294,7 +352,37 @@ Breadcrumb::make()->items([
 ```
 
 `Accordion` uses native `<details>`/`<summary>`, so no JavaScript is required. The last
-breadcrumb item is the current page.
+breadcrumb item is the current page. `Breadcrumb::separator()` changes the glyph, and
+its styling comes from the `separator` theme key.
+
+### Tables, dialogs and tabs
+
+```php
+Table::make()
+    ->caption('Team members')
+    ->headers(['Name', 'Status'])
+    ->rows([
+        ['Alice', Badge::make()->label('Active')->variant(Badge::SUCCESS)],
+    ])
+    ->empty('No members found.');
+
+Dialog::make()
+    ->id('delete-account')
+    ->title('Delete account')
+    ->body('This action cannot be undone.')
+    ->footer(Button::make()->label('Confirm'))
+    ->open();
+
+Tabs::make()->items([
+    ['label' => 'General', 'href' => '/settings', 'current' => true],
+    ['label' => 'Billing', 'href' => '/settings/billing'],
+]);
+```
+
+`Table` renders `<th scope="col">` headers and spans its `empty()` row across all header
+columns when `rows` is empty. `Dialog` renders a native `<dialog>` element and wires
+`aria-labelledby` when both `id` and `title` are given. `Tabs::ariaLabel()` names the navigation landmark. Each item label accepts a component,
+matching breadcrumb items.
 
 ### Choice groups
 
@@ -320,7 +408,69 @@ Button::make()
     ->attributes(['wire:click' => 'save', 'data-test' => 'save-button']);
 ```
 
-Use `attributes()` only for HTML or Livewire behaviour. Styling belongs in themes.
+Use `attributes()` only for HTML or Livewire behaviour. Styling belongs in themes or on
+the section getters. The merge contract is stable:
+
+- theme classes and passed classes combine, with yours first;
+- calling `attributes()` twice merges the arrays, and the later value wins per key;
+- two `class` values do not concatenate across calls, so pass one `class` string per
+  element.
+
+### Item attributes
+
+`Tabs` and `Breadcrumb` accept an optional `attributes` array on each item. The
+attributes land on the generated `<a>` or `<span>` after `href`, `aria-current`
+and the theme, so consumer attributes win on collision. `Breadcrumb` never puts
+them on the `/` separator.
+
+```php
+Tabs::make()->items([
+    ['label' => 'All', 'href' => '#all', 'current' => true,
+        'attributes' => ['x-on:click.prevent' => "tab = 'all'", 'data-tab' => 'all']],
+]);
+
+Breadcrumb::make()->items([
+    ['label' => 'Home', 'href' => '/', 'attributes' => ['data-crumb' => 'home']],
+    ['label' => 'Current'],
+]);
+```
+
+`Table` accepts `CellBag` cells plus `['cells' => [...], 'attributes' => [...]]`
+rows with the attributes on the `<tr>`:
+
+```php
+use Juaniquillo\BackendComponents\Utils\CellBag;
+
+Table::make()
+    ->headers(['Name', new CellBag(content: 'Role', attributes: ['data-head' => 'role'])])
+    ->rows([
+        ['Alice', new CellBag(content: 'Admin', attributes: ['data-cell' => 'role'])],
+        ['cells' => ['Bob', 'Editor'], 'attributes' => ['data-row' => 'bob']],
+    ]);
+```
+
+`CellBag` content is `int|string|BackendComponent`. A design component such as
+`Badge` must go through `->component()` before it goes in a bag.
+
+### Component labels
+
+`Link`, `Button`, `Badge`, `Checkbox` and `Radio` labels accept a string, a
+design component or a backend component. Use a component for icon + text instead
+of hand-written HTML. Strings render exactly as before and are still escaped.
+
+```php
+use Juaniquillo\BackendComponents\Enums\ComponentEnum;
+use Juaniquillo\BackendComponents\Factories\ComponentFactory;
+
+Link::make()
+    ->label(
+        ComponentFactory::make(ComponentEnum::SPAN)->setContents([
+            ComponentFactory::make(ComponentEnum::SPAN)->setAttribute('class', 'icon-mask'),
+            ' Documentation',
+        ]),
+    )
+    ->href('/docs');
+```
 
 ## Designs
 
@@ -438,37 +588,41 @@ Theme files are `.blade.php` files that return arrays. They are not Blade templa
 ```php
 <?php
 
-use Juaniquillo\BackendDesignSystem\Theme\ButtonVariant;
-use Juaniquillo\BackendDesignSystem\Theme\Size;
+use Juaniquillo\BackendDesignSystem\Components\Button;
 use Juaniquillo\BackendDesignSystem\Theme\State;
 
 return [
-    ButtonVariant::Default->value => 'bg-white text-black border border-zinc-400',
-    ButtonVariant::Primary->value => 'bg-zinc-900 text-white hover:bg-zinc-700',
-    ButtonVariant::Secondary->value => 'bg-zinc-200 text-black hover:bg-zinc-300',
-    ButtonVariant::Danger->value => 'bg-red-700 text-white hover:bg-red-800',
-    ButtonVariant::Ghost->value => 'text-black hover:bg-zinc-100',
+    Button::DEFAULT => 'border',
+    Button::PRIMARY => '',
+    Button::SECONDARY => '',
+    Button::DANGER => 'bg-red-700 text-white hover:bg-red-800',
+    Button::GHOST => '',
 
-    Size::Sm->value => 'px-2 py-1 text-xs',
-    Size::Md->value => 'px-3 py-2 text-sm',
-    Size::Lg->value => 'px-4 py-2 text-base',
+    'size.sm' => 'text-xs',
+    'size.md' => 'text-sm',
+    'size.lg' => 'text-base',
 
     State::Disabled->value => 'opacity-50 cursor-not-allowed',
 ];
 ```
+
+Component variants use prefixed keys (`size.sm`, `state.disabled`). Shared scales keep
+the bare tokens: `Size::Sm->value` is `sm`, and the `text` and `space` files key on
+`xs`, `sm`, `md` and `lg` directly.
 
 Required files and keys:
 
 | File | Keys |
 |---|---|
 | `accordion` | `container`, `summary`, `content` |
-| `alert` | `info`, `success`, `warning`, `danger` |
+| `alert` | `info`, `success`, `warning`, `danger`, `title`, `body` |
 | `badge` | `default`, `success`, `info`, `warning`, `danger` |
 | `breadcrumb` | `container`, `list`, `item`, `link`, `state.current`, `separator` |
 | `button` | `default`, `primary`, `secondary`, `danger`, `ghost`, `size.sm`, `size.md`, `size.lg`, `state.disabled`, `state.loading` |
-| `card` | `container`, `title`, `body`, `foot` |
+| `card` | `container`, `title`, `body`, `footer` |
 | `checkbox` | `container`, `box`, `label` |
 | `choice-group` | `container`, `legend`, `choices`, `error` |
+| `dialog` | `container`, `title`, `body`, `footer` |
 | `divider` | `default` |
 | `field` | `container`, `error` |
 | `form` | `container`, `actions` |
@@ -480,13 +634,36 @@ Required files and keys:
 | `radio` | `container`, `box`, `label` |
 | `select` | `default`, `state.disabled` |
 | `stack` | `container` |
+| `table` | `container`, `table`, `caption`, `head`, `header`, `body`, `row`, `cell`, `footer`, `empty` |
+| `tabs` | `container`, `list`, `item`, `link`, `state.current` |
 | `textarea` | `default`, `state.disabled` |
-| `radius` | `none`, `sm`, `md`, `full` |
+| `accent` | `default` |
+| `control` | `sm`, `md`, `lg` |
+| `focus` | `default` |
+| `ink` | `strong`, `body`, `muted`, `faint`, `hover-strong`, `inverse`, `on-surface` |
+| `line` | `default`, `strong`, `hover`, `divider`, `accent`, `control` |
+| `radius` | `none`, `sm`, `md`, `lg`, `full` |
+| `shadow` | `none`, `sm`, `md`, `lg`, `xl` |
 | `space` | `xs`, `sm`, `md`, `lg` |
+| `surface` | `raised`, `sunken`, `sunken-soft`, `hover`, `inverse`, `muted`, `hover-raised`, `hover-inverse`, `hover-muted` |
 | `text` | `xs`, `sm`, `md`, `lg` |
+| `weight` | `normal`, `medium`, `semibold`, `bold` |
 
 A missing file or key throws when the component renders. Fix the theme, not the
 component.
+
+### Linting
+
+Run the linter after changing theme files:
+
+```bash
+php artisan design-system:lint
+```
+
+It reports missing files or variants against a reference design (`base-dual` by default)
+and colour utilities without a `dark:` counterpart. Add `--design=app` to lint one
+design, `--ignore=bg-white` for a deliberate exception, and `--strict` to fail on
+warnings. Errors fail the command with exit code 1.
 
 ### Tailwind
 
@@ -554,6 +731,8 @@ folder and a custom `ThemeManager`.
 - `Link::current()` adds `aria-current="page"`; `external()` adds a safe `rel`.
 - `Accordion` uses native `<details>`/`<summary>`, so disclosure works without JavaScript.
 - `Alert::live()` adds the correct live region role.
+- `Stat` keeps `<dl>` semantics, reads the label before the value, and adds a hidden
+  direction word to the delta.
 - `required`, `disabled` and `aria-busy` become real HTML attributes.
 
 Pass validation messages to `Field::error()`; the package does not read Laravel's error
@@ -562,7 +741,7 @@ bag automatically.
 ## Common mistakes
 
 - Writing raw `<button>` or `<input>` markup instead of using a component.
-- Passing a string like `'primary'` where a `ButtonVariant` case is expected.
+- Using a variant string that is not one of the component constants.
 - Adding Tailwind classes with `attributes()` instead of editing or creating a theme.
 - Calling `component()` just to nest a component; slots accept design components
   directly.
@@ -574,6 +753,12 @@ bag automatically.
   communicate progress.
 - Using `current()` on a link that is not the current page.
 - Passing a design to every component instead of relying on the bound design.
+- Hand-writing icon + text HTML inside a link or button instead of a component label.
+- Putting per-item `attributes()` on the `Tabs`/`Breadcrumb` container instead of the item.
+- Passing a design component directly in a `CellBag`; call `->component()` first.
+- Styling one card by editing the shared `card` theme instead of using
+  `getBody()` or `getFooter()`.
+- Skipping `design-system:lint` after changing an application theme.
 
 ## Verification
 

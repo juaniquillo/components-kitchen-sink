@@ -6,8 +6,13 @@ use App\DesignSystem\DesignFonts;
 use Juaniquillo\BackendDesignSystem\Components\Badge;
 use Juaniquillo\BackendDesignSystem\Components\Button;
 use Juaniquillo\BackendDesignSystem\Components\Card;
+use Juaniquillo\BackendDesignSystem\Components\Checkbox;
 use Juaniquillo\BackendDesignSystem\Components\Dialog;
 use Juaniquillo\BackendDesignSystem\Components\Heading;
+use Juaniquillo\BackendDesignSystem\Components\Input;
+use Juaniquillo\BackendDesignSystem\Components\Radio;
+use Juaniquillo\BackendDesignSystem\Components\Select;
+use Juaniquillo\BackendDesignSystem\Components\Textarea;
 use Juaniquillo\BackendDesignSystem\Designs\Design;
 
 function applicationThemesPath(string $key): string
@@ -438,6 +443,7 @@ it('keeps signal on semibold at its heaviest', function () {
 
 it('gives every application design the appearance token scales', function () {
     $keys = [
+        'accent' => ['default'],
         'surface' => ['raised', 'sunken', 'sunken-soft', 'hover', 'inverse', 'muted', 'hover-raised', 'hover-inverse', 'hover-muted'],
         'ink' => ['strong', 'body', 'muted', 'faint', 'hover-strong', 'inverse', 'on-surface'],
         'line' => ['default', 'strong', 'hover', 'divider', 'accent', 'control'],
@@ -471,6 +477,84 @@ it('leaves neutral chrome to the appearance scales', function () {
 
         foreach (['primary', 'secondary', 'ghost'] as $variant) {
             expect($button[$variant])->not->toContain('bg-', $key.' / button.'.$variant);
+        }
+
+        // Fields take their text colour from ink.on-surface; only the
+        // placeholder keeps a colour of its own.
+        foreach (['input', 'select', 'textarea'] as $file) {
+            $theme = (array) include applicationThemesPath($key).'/'.$file.'.blade.php';
+
+            expect($theme['default'])
+                ->not->toMatch('/(?<!placeholder:)text-[a-z]+-\d{2,3}/', $key.' / '.$file);
+        }
+
+        // Checkbox and radio accents come from the accent scale, not box.
+        foreach (['checkbox', 'radio'] as $file) {
+            $theme = (array) include applicationThemesPath($key).'/'.$file.'.blade.php';
+
+            expect($theme['box'])->toBe('', $key.' / '.$file);
+        }
+    }
+});
+
+it('gives checkbox and radio their accent from the accent scale', function () {
+    $expectations = [
+        'classic' => ['accent-slate-900', 'dark:accent-slate-100'],
+        'soft' => ['accent-indigo-600', 'dark:accent-indigo-400'],
+        'grove' => ['accent-emerald-800', 'dark:accent-emerald-400'],
+        'signal' => ['accent-blue-600', 'dark:accent-blue-400'],
+        'pop' => ['accent-blue-600', 'dark:accent-blue-400'],
+    ];
+
+    foreach ($expectations as $key => $tokens) {
+        $accent = (array) include applicationThemesPath($key).'/accent.blade.php';
+
+        expect($accent)->toBe(['default' => implode(' ', $tokens)]);
+
+        config(['backend-design-system.default' => $key]);
+        app()->forgetInstance(Design::class);
+
+        $design = app(Design::class);
+
+        $checkbox = (string) Checkbox::make($design)->name('terms')->label('Accept')->toHtml();
+        $radio = (string) Radio::make($design)->name('plan')->value('free')->label('Free')->toHtml();
+
+        foreach ($tokens as $token) {
+            expect($checkbox)->toContain($token)
+                ->and($radio)->toContain($token);
+        }
+    }
+});
+
+it('paints fields from the on-surface ink', function () {
+    $expectations = [
+        'classic' => ['text-slate-700', 'dark:text-slate-200'],
+        'soft' => ['text-zinc-900', 'dark:text-zinc-100'],
+        'grove' => ['text-stone-900', 'dark:text-stone-100'],
+        'signal' => ['text-zinc-800', 'dark:text-zinc-100'],
+        'pop' => ['text-zinc-950', 'dark:text-zinc-50'],
+    ];
+
+    foreach ($expectations as $key => $tokens) {
+        $ink = (array) include applicationThemesPath($key).'/ink.blade.php';
+
+        expect($ink['on-surface'])->toBe(implode(' ', $tokens));
+
+        config(['backend-design-system.default' => $key]);
+        app()->forgetInstance(Design::class);
+
+        $design = app(Design::class);
+
+        $fields = [
+            (string) Input::make($design)->name('email')->toHtml(),
+            (string) Select::make($design)->name('country')->options(['es' => 'Spain'])->toHtml(),
+            (string) Textarea::make($design)->name('notes')->toHtml(),
+        ];
+
+        foreach ($fields as $html) {
+            foreach ($tokens as $token) {
+                expect($html)->toContain($token);
+            }
         }
     }
 });

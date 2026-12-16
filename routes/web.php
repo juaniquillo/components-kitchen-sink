@@ -21,7 +21,6 @@ use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
 use Juaniquillo\BackendDesignSystem\Components\Alert;
-use Juaniquillo\BackendDesignSystem\Theme\AlertVariant;
 
 Route::get('/', function () {
     // The site chrome answers the theme toggle, so the taste of the
@@ -78,7 +77,7 @@ Route::get('design-system/{design}/dashboard', function (string $design) {
         ->with('subtitle', Dashboard::subtitle($design))
         ->with('actions', Dashboard::actions($design))
         ->with('notice', Dashboard::notice($design))
-        ->with('flash', $flash === null ? null : Alert::make($design)->variant(AlertVariant::Success)->body((string) $flash)->live())
+        ->with('flash', $flash === null ? null : Alert::make($design)->variant(Alert::SUCCESS)->body((string) $flash)->live())
         ->with('kpis', Dashboard::kpis($design))
         ->with('revenue', Dashboard::revenue($design))
         ->with('channels', Dashboard::channels($design))
@@ -116,7 +115,7 @@ Route::get('design-system/{design}/landing', function (string $design) {
         ->with('design', $design)
         ->with('designs', $resolved['designs'])
         ->with('bodyClass', DesignCanvas::dashboard($resolved['key']))
-        ->with('flash', $flash === null ? null : Alert::make($design)->variant(AlertVariant::Success)->body((string) $flash)->live())
+        ->with('flash', $flash === null ? null : Alert::make($design)->variant(Alert::SUCCESS)->body((string) $flash)->live())
         ->with('hero', Landing::hero($design))
         ->with('preview', Landing::preview($design))
         ->with('proof', Landing::proof($design))

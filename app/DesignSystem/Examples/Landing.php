@@ -25,8 +25,6 @@ use Juaniquillo\BackendDesignSystem\Components\Link;
 use Juaniquillo\BackendDesignSystem\Components\Stack;
 use Juaniquillo\BackendDesignSystem\Components\Text;
 use Juaniquillo\BackendDesignSystem\Designs\Design;
-use Juaniquillo\BackendDesignSystem\Theme\BadgeVariant;
-use Juaniquillo\BackendDesignSystem\Theme\ButtonVariant;
 use Juaniquillo\BackendDesignSystem\Theme\Size;
 use RuntimeException;
 
@@ -65,7 +63,7 @@ final class Landing
                     ->space(Size::Sm)
                     ->attributes(['class' => 'justify-center'])
                     ->children([
-                        Badge::make($design)->label('New')->variant(BadgeVariant::Info),
+                        Badge::make($design)->label('New')->variant(Badge::INFO),
                         Link::make($design)->label('Acme Studio 2.0 is live')->href(Brand::WEBSITE)->external(),
                     ]),
                 self::eyebrow('Invoicing, on autopilot'),
@@ -117,14 +115,14 @@ final class Landing
                 'h-56',
             ))
             ->footer(Inline::make($design)->space(Size::Sm)->children([
-                Badge::make($design)->label('Live')->variant(BadgeVariant::Success),
+                Badge::make($design)->label('Live')->variant(Badge::SUCCESS),
                 Text::make($design)->text('Updated just now'),
             ]));
 
         $mix = Card::make($design)
             ->title('Revenue by channel')
             ->body(Chart::donut($design, Chart::CHANNELS, 'Revenue share by channel'))
-            ->footer(Badge::make($design)->label('Total €48.3k')->variant(BadgeVariant::Success));
+            ->footer(Badge::make($design)->label('Total €48.3k')->variant(Badge::SUCCESS));
 
         return self::element($design, ComponentEnum::DIV)
             ->setAttribute('class', 'grid gap-4 lg:grid-cols-3')
@@ -244,8 +242,8 @@ final class Landing
 
         // The toggle swaps complete button themes like the dashboard tabs
         // swap tab themes, so exactly one painted state applies at a time.
-        $primary = (string) $design->themeManager->processTheme('button', ButtonVariant::Primary->value);
-        $ghost = (string) $design->themeManager->processTheme('button', ButtonVariant::Ghost->value);
+        $primary = (string) $design->themeManager->processTheme('button', Button::PRIMARY);
+        $ghost = (string) $design->themeManager->processTheme('button', Button::GHOST);
 
         return Card::make($design)
             ->title('Pricing that bills itself')
@@ -403,7 +401,7 @@ final class Landing
         if ($popular) {
             $blurbRow = Inline::make($design)->space(Size::Sm)->children([
                 $blurbRow,
-                Badge::make($design)->label('2 months free')->variant(BadgeVariant::Success)
+                Badge::make($design)->label('2 months free')->variant(Badge::SUCCESS)
                     ->attributes(['x-show' => 'yearly', 'x-cloak' => '']),
             ]);
         }
@@ -415,7 +413,7 @@ final class Landing
                     $popular
                         ? Inline::make($design)->space(Size::Sm)->children([
                             self::eyebrow($name),
-                            Badge::make($design)->label('Popular')->variant(BadgeVariant::Success),
+                            Badge::make($design)->label('Popular')->variant(Badge::SUCCESS),
                         ])
                         : self::eyebrow($name),
                     $priceRow,
@@ -442,7 +440,7 @@ final class Landing
                     ->setThemes(['brand' => 'cta'])
                 : Button::make($design)
                     ->label($name === 'Enterprise' ? 'Talk to us' : 'Start free')
-                    ->variant(ButtonVariant::Ghost)
+                    ->variant(Button::GHOST)
                     ->attributes(['onclick' => "window.open('".Brand::WEBSITE."', '_blank', 'noopener')"]));
 
         return $card;

@@ -22,9 +22,6 @@ use Juaniquillo\BackendDesignSystem\Components\Link;
 use Juaniquillo\BackendDesignSystem\Components\Stack;
 use Juaniquillo\BackendDesignSystem\Components\Text;
 use Juaniquillo\BackendDesignSystem\Designs\Design;
-use Juaniquillo\BackendDesignSystem\Theme\AlertVariant;
-use Juaniquillo\BackendDesignSystem\Theme\BadgeVariant;
-use Juaniquillo\BackendDesignSystem\Theme\ButtonVariant;
 use Juaniquillo\BackendDesignSystem\Theme\Size;
 use RuntimeException;
 
@@ -72,20 +69,20 @@ final class Home
             Card::make($design)
                 ->title('Actions')
                 ->body(Inline::make($design)->space(Size::Sm)->children([
-                    Button::make($design)->label('Save')->variant(ButtonVariant::Primary),
-                    Button::make($design)->label('Cancel')->variant(ButtonVariant::Ghost),
-                    Button::make($design)->label('Saving…')->variant(ButtonVariant::Primary)->disabled(),
+                    Button::make($design)->label('Save')->variant(Button::PRIMARY),
+                    Button::make($design)->label('Cancel')->variant(Button::GHOST),
+                    Button::make($design)->label('Saving…')->variant(Button::PRIMARY)->disabled(),
                 ])),
             Card::make($design)
                 ->title('Status')
                 ->body(Stack::make($design)->space(Size::Sm)->children([
                     Inline::make($design)->space(Size::Sm)->children([
-                        Badge::make($design)->label('Live')->variant(BadgeVariant::Success),
-                        Badge::make($design)->label('Pending')->variant(BadgeVariant::Warning),
-                        Badge::make($design)->label('Failed')->variant(BadgeVariant::Danger),
+                        Badge::make($design)->label('Live')->variant(Badge::SUCCESS),
+                        Badge::make($design)->label('Pending')->variant(Badge::WARNING),
+                        Badge::make($design)->label('Failed')->variant(Badge::DANGER),
                     ]),
                     Alert::make($design)
-                        ->variant(AlertVariant::Info)
+                        ->variant(Alert::INFO)
                         ->title('All systems nominal')
                         ->body('Every group below renders right here, right now.'),
                 ])),
@@ -94,7 +91,7 @@ final class Home
                 ->body(Stack::make($design)->space(Size::Sm)->children([
                     Field::make($design)->label('Email')->input('taste-email')->required(),
                     Checkbox::make($design)->name('taste-updates')->label('Email me product updates'),
-                    Button::make($design)->label('Subscribe')->variant(ButtonVariant::Primary)->type('button'),
+                    Button::make($design)->label('Subscribe')->variant(Button::PRIMARY)->type('button'),
                 ])),
         ];
 
