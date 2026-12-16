@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Components;
 
+use App\Components\Groups\BackendComponent\BackendButtons;
 use App\Components\Groups\BackendComponent\BackendDetails;
 use App\Components\Groups\BackendComponent\BackendModals;
 use App\Components\Groups\BackendComponent\BackendTables;
@@ -57,6 +58,7 @@ class RouteCollectionGroup
             'backend-component' => [
                 'name' => 'Backend Components',
                 'components' => ComponentCollection::make()->addComponents([
+                    new BackendButtons,
                     new BackendModals,
                     new BackendDetails,
                     new BackendTables,
