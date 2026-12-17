@@ -4,10 +4,16 @@ declare(strict_types=1);
 
 namespace App\Components;
 
+use App\Components\Groups\BackendComponent\BackendAlerts;
+use App\Components\Groups\BackendComponent\BackendBadges;
 use App\Components\Groups\BackendComponent\BackendButtons;
+use App\Components\Groups\BackendComponent\BackendCards;
 use App\Components\Groups\BackendComponent\BackendDetails;
+use App\Components\Groups\BackendComponent\BackendForms;
+use App\Components\Groups\BackendComponent\BackendLists;
 use App\Components\Groups\BackendComponent\BackendModals;
 use App\Components\Groups\BackendComponent\BackendTables;
+use App\Components\Groups\BackendComponent\BackendTypography;
 use App\Components\Groups\Bootstrap\BootstrapBadge;
 use App\Components\Groups\Bootstrap\BootstrapButton;
 use App\Components\Groups\Bootstrap\BootstrapCard;
@@ -59,6 +65,12 @@ class RouteCollectionGroup
                 'name' => 'Backend Components',
                 'components' => ComponentCollection::make()->addComponents([
                     new BackendButtons,
+                    new BackendBadges,
+                    new BackendAlerts,
+                    new BackendCards,
+                    new BackendForms,
+                    new BackendLists,
+                    new BackendTypography,
                     new BackendModals,
                     new BackendDetails,
                     new BackendTables,
