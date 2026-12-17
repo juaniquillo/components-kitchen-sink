@@ -11,6 +11,7 @@ use App\Components\Groups\BackendComponent\BackendCards;
 use App\Components\Groups\BackendComponent\BackendDetails;
 use App\Components\Groups\BackendComponent\BackendForms;
 use App\Components\Groups\BackendComponent\BackendLists;
+use App\Components\Groups\BackendComponent\BackendLocalTheme;
 use App\Components\Groups\BackendComponent\BackendModals;
 use App\Components\Groups\BackendComponent\BackendTables;
 use App\Components\Groups\BackendComponent\BackendTypography;
@@ -70,6 +71,7 @@ class RouteCollectionGroup
                     new BackendCards,
                     new BackendForms,
                     new BackendLists,
+                    new BackendLocalTheme,
                     new BackendTypography,
                     new BackendModals,
                     new BackendDetails,

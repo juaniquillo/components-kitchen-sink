@@ -1455,16 +1455,16 @@
         },
         {
             "name": "juaniquillo/laravel-backend-component",
-            "version": "v0.12.0",
+            "version": "v0.12.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/juaniquillo/laravel-backend-component.git",
-                "reference": "677e16a4fb5627aeb4c5120db1c4472d55f344c1"
+                "reference": "9a4e6f1847b4d54a95a2da416364c923dc0e801b"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/juaniquillo/laravel-backend-component/zipball/677e16a4fb5627aeb4c5120db1c4472d55f344c1",
-                "reference": "677e16a4fb5627aeb4c5120db1c4472d55f344c1",
+                "url": "https://api.github.com/repos/juaniquillo/laravel-backend-component/zipball/9a4e6f1847b4d54a95a2da416364c923dc0e801b",
+                "reference": "9a4e6f1847b4d54a95a2da416364c923dc0e801b",
                 "shasum": ""
             },
             "require": {
@@ -1519,7 +1519,7 @@
                 "laravel-backend-component"
             ],
             "support": {
-                "source": "https://github.com/juaniquillo/laravel-backend-component/tree/v0.12.0"
+                "source": "https://github.com/juaniquillo/laravel-backend-component/tree/v0.12.1"
             },
             "funding": [
                 {
@@ -1527,8 +1527,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-11-11T22:06:36+00:00",
-            "published-time": "2026-11-11T22:07:32+00:00"
+            "time": "2026-12-17T16:29:12+00:00",
+            "published-time": "2026-12-17T16:30:13+00:00"
         },
         {
             "name": "juaniquillo/mjml-backend-components",

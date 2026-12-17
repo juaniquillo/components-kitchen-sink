@@ -11,7 +11,7 @@ return [
     'x-md' => 'px-6',
     'x-lg' => 'px-12',
 
-    'y-xs' => 'px-1',
+    'y-xs' => 'py-1',
     'y-sm' => 'py-3',
     'y-md' => 'py-6',
     'y-lg' => 'py-12',

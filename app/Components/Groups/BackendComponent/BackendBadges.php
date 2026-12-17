@@ -98,9 +98,9 @@ class BackendBadges implements Component
     public static function variations(): BackendComponent
     {
         return self::row(
-            self::badge('Pill', 'default', 'light', 'button-compact', 'full'),
-            self::badge('Rounded', 'default', 'light', 'button-compact', 'md'),
-            self::badge('Bordered', 'default', 'light', 'button-compact', 'sm', ['border' => ['solid', 'sm']]),
+            self::badge('Pill', 'default', 'light'),
+            self::badge('Rounded', 'default', 'light', 'chip', 'md'),
+            self::badge('Bordered', 'default', 'light', 'chip', 'sm', ['border' => ['solid', 'sm', 'default', 'default-dark']]),
         );
     }
 
@@ -114,18 +114,20 @@ class BackendBadges implements Component
         string $label,
         string|array $background,
         string|array $color,
-        string $padding = 'button-compact',
+        string $padding = 'chip',
         string|array $radius = 'full',
         array $themes = [],
     ): BackendComponent {
         return ComponentFactory::make(ComponentEnum::SPAN)
             ->setContent($label)
             ->setThemes([
+                'display' => 'inline-flex',
                 'background' => $background,
                 'color' => $color,
                 'padding' => $padding,
                 'border-radius' => $radius,
                 'font' => 'medium',
+                'text' => 'xs',
                 ...$themes,
             ]);
     }
@@ -138,11 +140,13 @@ class BackendBadges implements Component
         return ComponentFactory::make(ComponentEnum::SPAN)
             ->setContent($label)
             ->setThemes([
+                'display' => 'inline-flex',
                 'border' => ['solid', 'sm'],
                 'color' => $color,
-                'padding' => 'button-compact',
+                'padding' => 'chip',
                 'border-radius' => 'full',
                 'font' => 'medium',
+                'text' => 'xs',
             ]);
     }
 
@@ -161,13 +165,14 @@ class BackendBadges implements Component
         return ComponentFactory::make(ComponentEnum::SPAN)
             ->setContents([$dot, $text])
             ->setThemes([
-                'display' => 'flex',
+                'display' => 'inline-flex',
                 'flex' => ['items-center', 'gap-sm'],
-                'border' => ['solid', 'sm'],
+                'border' => ['solid', 'sm', 'default', 'default-dark'],
                 'color' => ['default', 'default-dark'],
-                'padding' => 'button-compact',
+                'padding' => 'chip',
                 'border-radius' => 'full',
                 'font' => 'medium',
+                'text' => 'xs',
             ]);
     }
 

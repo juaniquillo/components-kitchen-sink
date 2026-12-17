@@ -11,7 +11,7 @@ return [
     'x-md' => 'mx-6',
     'x-lg' => 'mx-12',
 
-    'y-xs' => 'mx-1',
+    'y-xs' => 'my-1',
     'y-sm' => 'my-3',
     'y-md' => 'my-6',
     'y-lg' => 'my-12',

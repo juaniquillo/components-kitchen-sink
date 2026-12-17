@@ -22,7 +22,10 @@ it('renders each solid badge family with its theme', function () {
             expect($html)->toContain($fragment);
         }
 
-        expect($html)->toContain('rounded-full')
+        expect($html)->toContain('inline-flex')
+            ->toContain('text-xs')
+            ->toContain('px-2 py-1')
+            ->toContain('rounded-full')
             ->toContain('font-medium');
     }
 });
@@ -36,6 +39,8 @@ it('renders outline and status badges', function () {
         ->toContain('Success')
         ->toContain('Warning')
         ->toContain('Info')
+        ->toContain('inline-flex')
+        ->toContain('text-xs')
         ->toContain('border')
         ->toContain('border-solid')
         ->toContain('text-red-600')
@@ -46,9 +51,12 @@ it('renders outline and status badges', function () {
     expect($status)->toContain('Online')
         ->toContain('Away')
         ->toContain('Offline')
+        ->toContain('inline-flex')
         ->toContain('items-center')
         ->toContain('gap-1')
         ->toContain('w-2 h-2')
+        ->toContain('border-gray-200')
+        ->toContain('dark:border-gray-700')
         ->toContain('bg-teal-100')
         ->toContain('bg-yellow-300')
         ->toContain('bg-red-700');
@@ -63,5 +71,7 @@ it('renders pill, rounded and bordered badge variations', function () {
         ->toContain('rounded-full')
         ->toContain('rounded-md')
         ->toContain('rounded-sm')
-        ->toContain('border-solid');
+        ->toContain('border-solid')
+        ->toContain('border-gray-200')
+        ->toContain('dark:border-gray-700');
 });

@@ -68,9 +68,9 @@ class BackendAlerts implements Component
     public static function lighter(): BackendComponent
     {
         return self::row(
-            self::lighterAlert('Everything is up to date.', 'success-lighter'),
-            self::lighterAlert('Check the warning details.', 'warning-lighter'),
-            self::lighterAlert('No new notifications.', 'secondary-lighter'),
+            self::alert('Everything is up to date.', ['success-lighter', 'success-lighter-dark'], ['default', 'default-dark']),
+            self::alert('Check the warning details.', ['warning-lighter', 'warning-lighter-dark'], ['default', 'default-dark']),
+            self::alert('No new notifications.', ['secondary-lighter', 'secondary-lighter-dark'], ['default', 'default-dark']),
         );
     }
 
@@ -113,19 +113,6 @@ class BackendAlerts implements Component
             ->setThemes([
                 'background' => $background,
                 'color' => $color,
-                'border' => ['solid', 'sm'],
-                'border-radius' => 'md',
-                'padding' => 'sm',
-            ]);
-    }
-
-    private static function lighterAlert(string $message, string $variant): BackendComponent
-    {
-        return ComponentFactory::make(ComponentEnum::DIV)
-            ->setContent($message)
-            ->setThemes([
-                'action' => $variant,
-                'color' => 'default',
                 'border' => ['solid', 'sm'],
                 'border-radius' => 'md',
                 'padding' => 'sm',

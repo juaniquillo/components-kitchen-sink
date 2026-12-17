@@ -97,10 +97,10 @@ class BackendForms implements Component
 
     public static function controls(): BackendComponent
     {
-        $grid = ComponentFactory::make(ComponentEnum::DIV)
+        $fields = ComponentFactory::make(ComponentEnum::DIV)
             ->setThemes([
-                'display' => 'grid',
-                'grid' => ['cols-2', 'gap-md'],
+                'display' => 'flex',
+                'flex' => ['row', 'wrap', 'gap-md'],
             ])
             ->setContents([
                 self::textField(ComponentEnum::TEXT_INPUT, 'controls-text', 'Text', [
@@ -130,7 +130,7 @@ class BackendForms implements Component
             ]);
 
         return self::form(
-            $grid,
+            $fields,
             self::actions(
                 self::button('Submit', 'default', 'submit'),
             ),

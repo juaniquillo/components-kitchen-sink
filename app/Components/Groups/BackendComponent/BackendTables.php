@@ -63,7 +63,10 @@ class BackendTables implements Component
             body: [
                 ['Alice', 'alice@example.com', 'Admin'],
                 [
-                    new CellBag(content: 'Bob', theme: ['color' => ['success', 'success-dark']]),
+                    new CellBag(content: 'Bob', theme: [
+                        'color' => ['success', 'success-dark'],
+                        'padding' => 'sm',
+                    ]),
                     'bob@example.com',
                     new CellBag(
                         content: ComponentFactory::make(ComponentEnum::BOLD)

@@ -50,12 +50,14 @@ it('renders the profile form with select, textarea, radios and checkbox', functi
         ->toContain('Save changes');
 });
 
-it('renders the controls showcase in a two-column grid', function () {
+it('renders the controls showcase in a wrapping flex row', function () {
     $html = (string) $this->blade('{{ $form }}', ['form' => BackendForms::controls()]);
 
-    expect($html)->toContain('grid')
-        ->toContain('grid-cols-2')
+    expect($html)->toContain('flex')
+        ->toContain('flex-row')
+        ->toContain('flex-wrap')
         ->toContain('gap-3')
+        ->not->toContain('grid-cols-2')
         ->toContain('name="controls-text"')
         ->toContain('name="controls-email"')
         ->toContain('name="controls-password"')

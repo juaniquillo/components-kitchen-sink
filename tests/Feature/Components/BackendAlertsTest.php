@@ -45,9 +45,16 @@ it('renders the lighter alert variants', function () {
 
     expect($html)->toContain('Everything is up to date.')
         ->toContain('bg-green-200')
+        ->toContain('dark:bg-green-800')
         ->toContain('Check the warning details.')
         ->toContain('bg-yellow-200')
+        ->toContain('dark:bg-yellow-800')
         ->toContain('No new notifications.')
         ->toContain('bg-gray-200')
-        ->toContain('text-black');
+        ->toContain('dark:bg-gray-700')
+        ->toContain('text-black')
+        ->toContain('dark:text-white')
+        ->not->toContain('hover:bg-green-300')
+        ->not->toContain('focus:ring-green-300')
+        ->not->toContain('duration-150');
 });
