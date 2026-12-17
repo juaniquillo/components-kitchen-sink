@@ -9,6 +9,7 @@ use App\Components\Options\GroupOptions;
 use App\Showcase\Concerns\IsGroup;
 use Juaniquillo\BackendComponents\Enums\ComponentEnum;
 use Juaniquillo\BackendComponents\Factories\ComponentFactory;
+use Juaniquillo\BackendComponents\Factories\LocalThemeComponentFactory;
 use Juaniquillo\BackendComponents\Utils\ModalUtil;
 use Juaniquillo\BaseBackendComponent\Contracts\BackendComponent;
 
@@ -127,6 +128,7 @@ class BackendModals implements Component
             ->setContent(
                 ComponentFactory::make(ComponentEnum::BUTTON)
                     ->setContent('Dialog HTML Tag')
+                    ->setAttribute('type', 'button')
                     ->setTheme('action', 'default')
                     ->setTheme('padding', 'button-compact')
                     ->setTheme('border-radius', 'sm')
@@ -134,17 +136,12 @@ class BackendModals implements Component
                     ->setAttributes([
                         'command' => 'show-modal',
                         'commandfor' => 'my-dialog-1',
-
                     ])
-
             )
             ->setContent(
-                ComponentFactory::make(ComponentEnum::DIALOG)
+                LocalThemeComponentFactory::make(ComponentEnum::DIALOG)
                     ->setAttribute('id', 'my-dialog-1')
-                    ->setTheme('modal', [
-                        'default',
-                        'lg',
-                    ])
+                    ->setTheme('modal', 'dialog')
                     ->setContent(
                         ComponentFactory::make(ComponentEnum::DIV)
                             ->setTheme('padding', [
@@ -159,8 +156,11 @@ class BackendModals implements Component
                                     ->setContent('This is a dialog HTML tag. You can put any content here, including forms, images, etc.'),
                                 ComponentFactory::make(ComponentEnum::BUTTON)
                                     ->setContent('Close')
+                                    ->setAttribute('type', 'button')
                                     ->setTheme('action', 'default')
                                     ->setTheme('padding', 'button-compact')
+                                    ->setTheme('border-radius', 'sm')
+                                    ->setTheme('color', 'light')
                                     ->setAttributes([
                                         'command' => 'close',
                                         'commandfor' => 'my-dialog-1',
