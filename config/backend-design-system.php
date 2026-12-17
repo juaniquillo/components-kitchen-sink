@@ -17,7 +17,7 @@ return [
     |
     */
 
-    'default' => 'base',
+    'default' => 'base-dual',
 
     /*
     |--------------------------------------------------------------------------
@@ -38,6 +38,13 @@ return [
     */
 
     'designs' => [
+
+        'base-dual' => [
+            'label' => 'Base Dual',
+            'manager' => BaseDualThemeManager::class,
+            'dark' => 'adaptive',
+        ],
+
         'base' => [
             'label' => 'Base',
             'manager' => BaseThemeManager::class,
@@ -48,12 +55,6 @@ return [
             'label' => 'Base Dark',
             'manager' => BaseDarkThemeManager::class,
             'dark' => 'always',
-        ],
-
-        'base-dual' => [
-            'label' => 'Base Dual',
-            'manager' => BaseDualThemeManager::class,
-            'dark' => 'adaptive',
         ],
 
         // design-system:designs

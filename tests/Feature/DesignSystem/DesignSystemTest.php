@@ -18,7 +18,7 @@ it('lists the bundled designs and marks the requested one', function () {
         $labels[] = trim($link->textContent);
     }
 
-    expect($labels)->toBe(['Base', 'Base Dark', 'Base Dual', 'Pop', 'Signal', 'Grove', 'Classic', 'Soft']);
+    expect($labels)->toBe(['Base Dual', 'Base', 'Base Dark', 'Pop', 'Signal', 'Grove', 'Classic', 'Soft']);
 
     $active = $xpath->query('//a[contains(@href, "/design-system/grove")]')->item(0);
 
@@ -34,8 +34,8 @@ it('lists the bundled designs and marks the requested one', function () {
 
 it('redirects the old query-string addresses', function () {
     $this->get('/design-system?design=classic')->assertRedirect('/design-system/classic');
-    $this->get('/design-system/dashboard')->assertRedirect('/design-system/classic/dashboard');
-    $this->get('/design-system/landing')->assertRedirect('/design-system/classic/landing');
+    $this->get('/design-system/dashboard')->assertRedirect('/design-system/base-dual/dashboard');
+    $this->get('/design-system/landing')->assertRedirect('/design-system/base-dual/landing');
 });
 
 it('rejects unknown designs', function () {

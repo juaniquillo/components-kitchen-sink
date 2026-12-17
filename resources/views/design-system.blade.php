@@ -16,7 +16,7 @@
             <a
                 href="{{ route('design-system.dashboard', ['design' => $design->key]) }}"
                 class="underline underline-offset-2"
-            >Preview the classic dashboard →</a>
+            >Preview the dashboard →</a>
         </p>
 
         <p class="mt-sm text-sm">

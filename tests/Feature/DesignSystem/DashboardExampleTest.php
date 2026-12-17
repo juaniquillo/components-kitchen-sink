@@ -5,10 +5,10 @@ declare(strict_types=1);
 use App\DesignSystem\DesignSystemCollection;
 use Juaniquillo\BackendDesignSystem\Designs\Design;
 
-it('serves the dashboard in the classic design by default', function () {
-    $this->get('/design-system/dashboard')->assertRedirect('/design-system/classic/dashboard');
+it('serves the dashboard in the default design', function () {
+    $this->get('/design-system/dashboard')->assertRedirect('/design-system/base-dual/dashboard');
 
-    $html = $this->get('/design-system/classic/dashboard')->assertOk()->getContent();
+    $html = $this->get('/design-system/base-dual/dashboard')->assertOk()->getContent();
 
     expect($html)
         ->toContain('Overview')
@@ -16,7 +16,7 @@ it('serves the dashboard in the classic design by default', function () {
         ->toContain('3 invoices are overdue')
         ->toContain('Invite a teammate')
         ->toContain('← Gallery')
-        ->toContain('bg-slate-900');
+        ->toContain('dark:bg-zinc-100');
 });
 
 it('renders the dashboard in every design', function () {

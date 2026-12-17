@@ -59,7 +59,7 @@ Route::get('components/{group?}', function (?string $group = null) {
 })->name('components');
 
 Route::get('design-system/dashboard', function (Request $request) {
-    return redirect()->route('design-system.dashboard', ['design' => (string) $request->query('design', 'classic')], 301);
+    return redirect()->route('design-system.dashboard', ['design' => (string) $request->query('design', DesignSwitch::defaultKey())], 301);
 });
 
 Route::get('design-system/{design}/dashboard', function (string $design) {
@@ -102,7 +102,7 @@ Route::post('design-system/{design}/dashboard/invite', function (Request $reques
 })->name('design-system.dashboard.invite');
 
 Route::get('design-system/landing', function (Request $request) {
-    return redirect()->route('design-system.landing', ['design' => (string) $request->query('design', 'classic')], 301);
+    return redirect()->route('design-system.landing', ['design' => (string) $request->query('design', DesignSwitch::defaultKey())], 301);
 });
 
 Route::get('design-system/{design}/landing', function (string $design) {
@@ -153,7 +153,7 @@ Route::get('design-system/{design?}', function (Request $request, ?string $desig
         return redirect()->route('design-system', ['design' => (string) $request->query('design')], 301);
     }
 
-    $resolved = DesignSwitch::resolve($design ?? (string) config('backend-design-system.default', 'base'));
+    $resolved = DesignSwitch::resolve($design ?? DesignSwitch::defaultKey());
 
     return view('design-system')
         ->with('design', $resolved['design'])

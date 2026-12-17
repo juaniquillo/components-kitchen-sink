@@ -289,5 +289,5 @@ it('shows the subscribe flash through the active design', function () {
 it('links the landing page from the gallery', function () {
     $html = $this->get('/design-system')->assertOk()->getContent();
 
-    expect($html)->toContain(route('design-system.landing', ['design' => 'base']));
+    expect($html)->toContain(route('design-system.landing', ['design' => 'base-dual']));
 });

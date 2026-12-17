@@ -82,7 +82,7 @@ it('shows the examples below the gallery', function () {
         ->toContain('KPI card')
         ->toContain('Invoice list')
         ->toContain('Form feedback')
-        ->toContain('Preview the classic dashboard');
+        ->toContain('Preview the dashboard');
 });
 
 it('renders every box on the page', function () {

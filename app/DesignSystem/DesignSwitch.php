@@ -17,6 +17,22 @@ use Juaniquillo\BackendDesignSystem\Designs\Design;
 final class DesignSwitch
 {
     /**
+     * The first design in the config is the route-level default.
+     */
+    public static function defaultKey(): string
+    {
+        $designs = config('backend-design-system.designs', []);
+
+        if (! is_array($designs)) {
+            return (string) config('backend-design-system.default');
+        }
+
+        $key = array_key_first($designs);
+
+        return is_string($key) ? $key : (string) config('backend-design-system.default');
+    }
+
+    /**
      * @return array{design: Design, designs: array<int, array{key: string, label: string}>, key: string}
      */
     public static function resolve(string $design): array
