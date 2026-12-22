@@ -242,8 +242,18 @@ final class Landing
 
         // The toggle swaps complete button themes like the dashboard tabs
         // swap tab themes, so exactly one painted state applies at a time.
-        $primary = (string) $design->themeManager->processTheme('button', Button::PRIMARY);
-        $ghost = (string) $design->themeManager->processTheme('button', Button::GHOST);
+        // The neutral button fills and inks live in the design tokens.
+        $primary = self::themeClasses($design, [
+            ['button', Button::PRIMARY],
+            ['surface', 'inverse'],
+            ['surface', 'hover-inverse'],
+            ['ink', 'inverse'],
+        ]);
+        $ghost = self::themeClasses($design, [
+            ['button', Button::GHOST],
+            ['surface', 'hover-raised'],
+            ['ink', 'on-surface'],
+        ]);
 
         return Card::make($design)
             ->title('Pricing that bills itself')
@@ -286,6 +296,20 @@ final class Landing
                 'x-bind:aria-pressed' => $active,
                 'x-bind:class' => sprintf("{ '%s': %s, '%s': ! (%s) }", $primary, $active, $ghost, $active),
             ]);
+    }
+
+    /**
+     * @param  array<int, array{0: string, 1: string}>  $themes
+     */
+    private static function themeClasses(Design $design, array $themes): string
+    {
+        $classes = [];
+
+        foreach ($themes as [$group, $variant]) {
+            $classes[] = (string) $design->themeManager->processTheme($group, $variant);
+        }
+
+        return implode(' ', array_filter($classes));
     }
 
     public static function faq(Design $design): Stack

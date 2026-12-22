@@ -213,6 +213,51 @@ it('toggles pricing between monthly and yearly', function () {
         ->toContain('$24/mo');
 });
 
+it('paints the pricing toggle from the active design tokens', function () {
+    $expectations = [
+        'classic' => [
+            'bg-slate-900',
+            'dark:bg-slate-100',
+            'text-white',
+            'dark:text-slate-900',
+            'hover:bg-slate-700',
+            'dark:hover:bg-white',
+            'text-slate-700',
+            'dark:text-slate-200',
+            'hover:bg-slate-100',
+            'dark:hover:bg-slate-700',
+        ],
+        'pop' => [
+            'border-2',
+            'bg-blue-600',
+            'hover:bg-blue-700',
+            'bg-blue-300',
+            'hover:bg-blue-200',
+        ],
+    ];
+
+    foreach ($expectations as $design => $classes) {
+        $html = $this->get('/design-system/'.$design.'/landing')->assertOk()->getContent();
+
+        $dom = new DOMDocument;
+        @$dom->loadHTML('<!DOCTYPE html><html><body>'.$html.'</body></html>');
+
+        $toggle = (new DOMXPath($dom))->query('//*[@role="group"][@aria-label="Billing period"]//button');
+
+        expect($toggle->length)->toBe(2);
+
+        foreach ($toggle as $button) {
+            $binding = $button->getAttribute('x-bind:class');
+
+            foreach ($classes as $class) {
+                expect($binding)->toContain($class);
+            }
+
+            expect($binding)->not->toContain("''");
+        }
+    }
+});
+
 it('answers five questions with one open', function () {
     $html = $this->get('/design-system/classic/landing')->assertOk()->getContent();
 
