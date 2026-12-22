@@ -19,6 +19,7 @@ use App\Components\Groups\Bootstrap\BootstrapBadge;
 use App\Components\Groups\Bootstrap\BootstrapButton;
 use App\Components\Groups\Bootstrap\BootstrapCard;
 use App\Components\Groups\Bootstrap\BootstrapCarousel;
+use App\Components\Groups\Bootstrap\BootstrapModal;
 use App\Components\Groups\Bootstrap\BootstrapTables;
 use App\Components\Groups\Flux\FluxUIBadges;
 use App\Components\Groups\Flux\FluxUIButtons;
@@ -99,6 +100,7 @@ class RouteCollectionGroup
                     new BootstrapBadge,
                     new BootstrapCard,
                     new BootstrapCarousel,
+                    new BootstrapModal,
                     new BootstrapTables,
                 ]),
                 'assets' => ['resources/sass/bootstrap.scss', 'resources/js/bootstrap.js'],
