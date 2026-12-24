@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "27ac04181c63d207446dfeca5c6b39e4",
+    "content-hash": "aa460c1808d7c371ff90d585b48ba887",
     "packages": [
         {
             "name": "brick/math",
@@ -1146,24 +1146,24 @@
         },
         {
             "name": "juaniquillo/backend-design-system",
-            "version": "v0.11.0",
+            "version": "v0.12.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/juaniquillo/backend-design-system.git",
-                "reference": "262c2a01e150896807e9a9af97c182a9e6c8c45b"
+                "reference": "52d4a79f6924b2b31e830e2772ff11e5dda4b565"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/juaniquillo/backend-design-system/zipball/262c2a01e150896807e9a9af97c182a9e6c8c45b",
-                "reference": "262c2a01e150896807e9a9af97c182a9e6c8c45b",
+                "url": "https://api.github.com/repos/juaniquillo/backend-design-system/zipball/52d4a79f6924b2b31e830e2772ff11e5dda4b565",
+                "reference": "52d4a79f6924b2b31e830e2772ff11e5dda4b565",
                 "shasum": ""
             },
             "require": {
                 "illuminate/contracts": "^12.0||^13.0",
                 "illuminate/support": "^12.0||^13.0",
                 "juaniquillo/base-backend-component": "^0.1.0",
-                "juaniquillo/laravel-backend-component": "^0.12.0",
-                "php": "^8.3"
+                "juaniquillo/laravel-backend-component": "^0.13.0",
+                "php": "^8.4"
             },
             "require-dev": {
                 "larastan/larastan": "^3.9",
@@ -1211,8 +1211,8 @@
                 "issues": "https://github.com/juaniquillo/backend-design-system/issues",
                 "source": "https://github.com/juaniquillo/backend-design-system"
             },
-            "time": "2026-12-16T14:20:17+00:00",
-            "published-time": "2026-12-16T14:21:43+00:00"
+            "time": "2026-12-24T19:16:04+00:00",
+            "published-time": "2026-12-24T19:16:56+00:00"
         },
         {
             "name": "juaniquillo/base-backend-component",
@@ -1320,28 +1320,29 @@
             "support": {
                 "source": "https://github.com/juaniquillo/crud-assistant/tree/0.3.0"
             },
-            "time": "2026-11-06T21:11:35+00:00"
+            "time": "2026-11-06T21:11:35+00:00",
+            "published-time": "2026-11-06T21:12:32+00:00"
         },
         {
             "name": "juaniquillo/flux-backend-components",
-            "version": "v0.4.0",
+            "version": "v0.5.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/juaniquillo/flux-backend-components.git",
-                "reference": "e69755bb2c259a428454b90026f403fcf3b1a2d2"
+                "reference": "5d6d3af0d9690b3911544fd097d6147d4dce5977"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/juaniquillo/flux-backend-components/zipball/e69755bb2c259a428454b90026f403fcf3b1a2d2",
-                "reference": "e69755bb2c259a428454b90026f403fcf3b1a2d2",
+                "url": "https://api.github.com/repos/juaniquillo/flux-backend-components/zipball/5d6d3af0d9690b3911544fd097d6147d4dce5977",
+                "reference": "5d6d3af0d9690b3911544fd097d6147d4dce5977",
                 "shasum": ""
             },
             "require": {
                 "illuminate/support": "^12.0||^13.0",
                 "juaniquillo/base-backend-component": "^0.1.0",
-                "juaniquillo/laravel-backend-component": "^0.12.0",
+                "juaniquillo/laravel-backend-component": "^0.13.0",
                 "livewire/flux": "^2.0",
-                "php": "^8.3"
+                "php": "^8.4"
             },
             "require-dev": {
                 "larastan/larastan": "^3.9",
@@ -1390,37 +1391,39 @@
             ],
             "support": {
                 "issues": "https://github.com/juaniquillo/flux-backend-components/issues",
-                "source": "https://github.com/juaniquillo/flux-backend-components/tree/v0.4.0"
+                "source": "https://github.com/juaniquillo/flux-backend-components/tree/v0.5.0"
             },
-            "time": "2026-11-11T23:04:36+00:00"
+            "time": "2026-12-24T20:04:14+00:00",
+            "published-time": "2026-12-24T20:04:40+00:00"
         },
         {
             "name": "juaniquillo/input-component-action",
-            "version": "v0.3.0",
+            "version": "v0.4.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/juaniquillo/input-component-action.git",
-                "reference": "88e8f059f0b7ad5c996fe579a22f4ea1f979b727"
+                "reference": "32f490ccb4f2026d54c512853d17de862bb1d142"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/juaniquillo/input-component-action/zipball/88e8f059f0b7ad5c996fe579a22f4ea1f979b727",
-                "reference": "88e8f059f0b7ad5c996fe579a22f4ea1f979b727",
+                "url": "https://api.github.com/repos/juaniquillo/input-component-action/zipball/32f490ccb4f2026d54c512853d17de862bb1d142",
+                "reference": "32f490ccb4f2026d54c512853d17de862bb1d142",
                 "shasum": ""
             },
             "require": {
                 "illuminate/support": "^12.0||^13.0",
                 "juaniquillo/base-backend-component": "^0.1.0",
                 "juaniquillo/crud-assistant": "^0.3.0",
-                "juaniquillo/laravel-backend-component": "^0.12.0",
-                "php": "^8.3"
+                "juaniquillo/laravel-backend-component": "^0.13.0",
+                "php": "^8.4"
             },
             "require-dev": {
                 "larastan/larastan": "^3.9",
                 "laravel/pao": "^1.1",
                 "laravel/pint": "^1.27",
                 "orchestra/testbench": "^10.9",
-                "pestphp/pest": "^4.4"
+                "pestphp/pest": "^4.4",
+                "rector/rector": "^2.1"
             },
             "type": "library",
             "extra": {
@@ -1449,22 +1452,23 @@
             "homepage": "https://github.com/juaniquillo/input-component-action",
             "support": {
                 "issues": "https://github.com/juaniquillo/input-component-action/issues",
-                "source": "https://github.com/juaniquillo/input-component-action/tree/v0.3.0"
+                "source": "https://github.com/juaniquillo/input-component-action/tree/v0.4.0"
             },
-            "time": "2026-11-12T02:24:15+00:00"
+            "time": "2026-12-24T21:05:17+00:00",
+            "published-time": "2026-12-24T21:08:08+00:00"
         },
         {
             "name": "juaniquillo/laravel-backend-component",
-            "version": "v0.12.1",
+            "version": "v0.13.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/juaniquillo/laravel-backend-component.git",
-                "reference": "9a4e6f1847b4d54a95a2da416364c923dc0e801b"
+                "reference": "5b86e97ca43fde0fae7f471d52b93321efc21001"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/juaniquillo/laravel-backend-component/zipball/9a4e6f1847b4d54a95a2da416364c923dc0e801b",
-                "reference": "9a4e6f1847b4d54a95a2da416364c923dc0e801b",
+                "url": "https://api.github.com/repos/juaniquillo/laravel-backend-component/zipball/5b86e97ca43fde0fae7f471d52b93321efc21001",
+                "reference": "5b86e97ca43fde0fae7f471d52b93321efc21001",
                 "shasum": ""
             },
             "require": {
@@ -1472,7 +1476,7 @@
                 "illuminate/support": "^11.0||^12.0||^13.0",
                 "illuminate/view": "^11.0||^12.0||^13.0",
                 "juaniquillo/base-backend-component": "^0.1.0",
-                "php": "^8.3",
+                "php": "^8.4",
                 "psr/simple-cache": "^3.0",
                 "spatie/laravel-package-tools": "^1.16"
             },
@@ -1484,7 +1488,8 @@
                 "phpstan/extension-installer": "^1.3",
                 "phpstan/phpstan-deprecation-rules": "^2.0",
                 "phpstan/phpstan-phpunit": "^1.3||^2.0",
-                "phpunit/phpunit": "^11.3"
+                "phpunit/phpunit": "^11.3",
+                "rector/rector": "^2.1"
             },
             "type": "library",
             "extra": {
@@ -1519,7 +1524,7 @@
                 "laravel-backend-component"
             ],
             "support": {
-                "source": "https://github.com/juaniquillo/laravel-backend-component/tree/v0.12.1"
+                "source": "https://github.com/juaniquillo/laravel-backend-component/tree/v0.13.0"
             },
             "funding": [
                 {
@@ -1527,26 +1532,26 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-17T16:29:12+00:00",
-            "published-time": "2026-12-17T16:30:13+00:00"
+            "time": "2026-12-24T15:55:23+00:00",
+            "published-time": "2026-12-24T15:56:38+00:00"
         },
         {
             "name": "juaniquillo/mjml-backend-components",
-            "version": "v0.3.0",
+            "version": "v0.4.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/juaniquillo/mjml-backend-components.git",
-                "reference": "ef6c4dda32d70869c3933be58c995932f6d6ea0e"
+                "reference": "d6f9bd8923c43bcf65483bfd273423719504ff34"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/juaniquillo/mjml-backend-components/zipball/ef6c4dda32d70869c3933be58c995932f6d6ea0e",
-                "reference": "ef6c4dda32d70869c3933be58c995932f6d6ea0e",
+                "url": "https://api.github.com/repos/juaniquillo/mjml-backend-components/zipball/d6f9bd8923c43bcf65483bfd273423719504ff34",
+                "reference": "d6f9bd8923c43bcf65483bfd273423719504ff34",
                 "shasum": ""
             },
             "require": {
                 "juaniquillo/base-backend-component": "^0.1.0",
-                "php": "^8.3",
+                "php": "^8.4",
                 "symfony/process": "^7.0|^8.0"
             },
             "require-dev": {
@@ -1578,30 +1583,31 @@
             "description": "Backend components for MJML",
             "support": {
                 "issues": "https://github.com/juaniquillo/mjml-backend-components/issues",
-                "source": "https://github.com/juaniquillo/mjml-backend-components/tree/v0.3.0"
+                "source": "https://github.com/juaniquillo/mjml-backend-components/tree/v0.4.0"
             },
-            "time": "2026-11-12T00:39:02+00:00"
+            "time": "2026-12-24T16:19:33+00:00",
+            "published-time": "2026-12-24T16:21:23+00:00"
         },
         {
             "name": "juaniquillo/slate-backend-components",
-            "version": "v0.3.1",
+            "version": "v0.4.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/juaniquillo/slate-backend-components.git",
-                "reference": "aec974f7a5eaeee2baf81c0986021a2f0e85f990"
+                "reference": "ebfa3b6bf1377adbc48f46f29a2ac033db534484"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/juaniquillo/slate-backend-components/zipball/aec974f7a5eaeee2baf81c0986021a2f0e85f990",
-                "reference": "aec974f7a5eaeee2baf81c0986021a2f0e85f990",
+                "url": "https://api.github.com/repos/juaniquillo/slate-backend-components/zipball/ebfa3b6bf1377adbc48f46f29a2ac033db534484",
+                "reference": "ebfa3b6bf1377adbc48f46f29a2ac033db534484",
                 "shasum": ""
             },
             "require": {
                 "electrik/slate": "^3.0",
                 "illuminate/support": "^12.0|^13.0",
                 "juaniquillo/base-backend-component": "^0.1.0",
-                "juaniquillo/laravel-backend-component": "^0.12.0",
-                "php": "^8.3"
+                "juaniquillo/laravel-backend-component": "^0.13.0",
+                "php": "^8.4"
             },
             "require-dev": {
                 "larastan/larastan": "^3.9",
@@ -1646,29 +1652,30 @@
             ],
             "support": {
                 "issues": "https://github.com/juaniquillo/slate-backend-components/issues",
-                "source": "https://github.com/juaniquillo/slate-backend-components/tree/v0.3.1"
+                "source": "https://github.com/juaniquillo/slate-backend-components/tree/v0.4.0`"
             },
-            "time": "2026-11-12T02:55:39+00:00"
+            "time": "2026-12-24T19:45:32+00:00",
+            "published-time": "2026-12-24T21:09:59+00:00"
         },
         {
             "name": "juaniquillo/svg-backend-components",
-            "version": "v0.2.0",
+            "version": "v0.3.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/juaniquillo/svg-backend-components.git",
-                "reference": "ea36857d61791070fd78a11524af76c6334be88f"
+                "reference": "5ec3c3707e13d654b2222f47f60b9c1ef7bdb64a"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/juaniquillo/svg-backend-components/zipball/ea36857d61791070fd78a11524af76c6334be88f",
-                "reference": "ea36857d61791070fd78a11524af76c6334be88f",
+                "url": "https://api.github.com/repos/juaniquillo/svg-backend-components/zipball/5ec3c3707e13d654b2222f47f60b9c1ef7bdb64a",
+                "reference": "5ec3c3707e13d654b2222f47f60b9c1ef7bdb64a",
                 "shasum": ""
             },
             "require": {
                 "illuminate/support": "^12.0||^13.0",
                 "juaniquillo/base-backend-component": "^0.1.0",
-                "juaniquillo/laravel-backend-component": "^0.12.0",
-                "php": "^8.3"
+                "juaniquillo/laravel-backend-component": "^0.13.0",
+                "php": "^8.4"
             },
             "require-dev": {
                 "larastan/larastan": "^3.9",
@@ -1715,9 +1722,10 @@
             ],
             "support": {
                 "issues": "https://github.com/juaniquillo/svg-backend-components/issues",
-                "source": "https://github.com/juaniquillo/svg-backend-components/tree/v0.2.0"
+                "source": "https://github.com/juaniquillo/svg-backend-components/tree/v0.3.0"
             },
-            "time": "2026-11-12T01:46:32+00:00"
+            "time": "2026-12-24T19:01:39+00:00",
+            "published-time": "2026-12-24T19:02:20+00:00"
         },
         {
             "name": "laravel/framework",
@@ -6261,16 +6269,16 @@
         },
         {
             "name": "symfony/process",
-            "version": "v8.2.0",
+            "version": "v8.2.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/process.git",
-                "reference": "2c176461fd9614ffa1bb292ca7c95205d0e928c9"
+                "reference": "c21d3df8c98c303cfe0dc215979fd79a5ebda99d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/process/zipball/2c176461fd9614ffa1bb292ca7c95205d0e928c9",
-                "reference": "2c176461fd9614ffa1bb292ca7c95205d0e928c9",
+                "url": "https://api.github.com/repos/symfony/process/zipball/c21d3df8c98c303cfe0dc215979fd79a5ebda99d",
+                "reference": "c21d3df8c98c303cfe0dc215979fd79a5ebda99d",
                 "shasum": ""
             },
             "require": {
@@ -6309,7 +6317,7 @@
             "description": "Executes commands in sub-processes",
             "homepage": "https://symfony.com",
             "support": {
-                "source": "https://github.com/symfony/process/tree/v8.2.0"
+                "source": "https://github.com/symfony/process/tree/v8.2.2"
             },
             "funding": [
                 {
@@ -6329,8 +6337,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-11-23T09:50:06+00:00",
-            "published-time": "2026-11-28T12:12:23+00:00"
+            "time": "2026-12-15T16:58:10+00:00",
+            "published-time": "2026-12-16T08:39:58+00:00"
         },
         {
             "name": "symfony/routing",
@@ -11144,7 +11152,7 @@
     "prefer-stable": true,
     "prefer-lowest": false,
     "platform": {
-        "php": "^8.3",
+        "php": "^8.4",
         "ext-zip": "*"
     },
     "platform-dev": {},
