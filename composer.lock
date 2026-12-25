@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "aa460c1808d7c371ff90d585b48ba887",
+    "content-hash": "e9e84c5527b987ed4de8cb0961d35088",
     "packages": [
         {
             "name": "brick/math",
@@ -11142,8 +11142,10 @@
     "aliases": [],
     "minimum-stability": "stable",
     "stability-flags": {
+        "juaniquillo/backend-design-system": 20,
         "juaniquillo/crud-assistant": 20,
         "juaniquillo/flux-backend-components": 20,
+        "juaniquillo/input-component-action": 20,
         "juaniquillo/laravel-backend-component": 20,
         "juaniquillo/mjml-backend-components": 20,
         "juaniquillo/slate-backend-components": 20,
