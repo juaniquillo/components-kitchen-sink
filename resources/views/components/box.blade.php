@@ -4,7 +4,7 @@
 @props([
     'group',
 ])
-<div class="component-box-bg {{ $group->options()->box->getCSS() }}">
+<div {{ $attributes->merge(['class' => 'component-box-bg '.$group->options()->box->getCSS()]) }}>
     <h2 class="component-box-h2">{{ $group->name() }}</h2>
 
     <div class="{{ $group->options()->container->getCSS() }}">

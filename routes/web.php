@@ -285,13 +285,13 @@ Route::get('/builder/{workspace}/export', function (string $workspace) {
 Route::post('/cruds', function (Request $request) {
     $identifier = $request->input('identifier');
 
-    $crudArray = CrudCollection::getCrudByIdentifier($identifier);
+    $crudBox = CrudCollection::getCrudByIdentifier($identifier);
 
-    if (! $crudArray) {
+    if (! $crudBox) {
         abort(404);
     }
 
-    $crudClass = $crudArray['crud'];
+    $crudClass = $crudBox->crud();
 
     $crud = $crudClass::make();
 

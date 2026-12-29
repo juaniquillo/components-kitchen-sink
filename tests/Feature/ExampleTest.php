@@ -3,7 +3,8 @@
 declare(strict_types=1);
 
 use App\Components\RouteCollectionGroup;
-use App\Menu\MainMenu;
+use App\Cruds\CrudCollection;
+use App\Emails\EmailCollection;
 
 it('welcomes with the product on display', function () {
     $html = $this->get('/')->assertOk()->getContent();
@@ -45,14 +46,21 @@ it('welcomes with the product on display', function () {
     // leave its headings near-black in dark mode.
     expect($html)->toContain('dark:text-zinc-100');
 
-    // Counts are derived, never hardcoded.
-    expect($html)->toContain('>'.count((new RouteCollectionGroup)->items()).'<')
-        ->toContain('>'.(count(MainMenu::items()) - 1).'<')
+    // Counts are derived from the collections, never hardcoded.
+    $componentGroups = array_sum(array_map(
+        static fn (array $group): int => count($group['components']),
+        RouteCollectionGroup::list(),
+    ));
+
+    expect($html)->toContain('>'.$componentGroups.'<')
+        ->toContain('>'.count(CrudCollection::list()).'<')
+        ->toContain('>'.count(EmailCollection::list()).'<')
         ->toContain('>'.count(config('backend-design-system.designs', [])).'<')
         ->toContain('By the numbers')
         ->toContain('tabular-nums')
-        ->toContain('packages')
-        ->toContain('sections')
+        ->toContain('component groups')
+        ->toContain('CRUD schemas')
+        ->toContain('email templates')
         ->toContain('designs');
 
     $dom = new DOMDocument;
@@ -61,5 +69,5 @@ it('welcomes with the product on display', function () {
     $xpath = new DOMXPath($dom);
 
     // One hairline between each figure, hidden where the stats stack.
-    expect($xpath->query('//div[contains(@class, "opacity-15")]')->length)->toBe(2);
+    expect($xpath->query('//div[contains(@class, "opacity-15")]')->length)->toBe(3);
 });

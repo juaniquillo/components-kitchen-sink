@@ -7,7 +7,7 @@
 @endphp
  
  @if(session()->has('success_'.$identifier))
-    <div class="max-w-6xl mx-auto mb-3">
+    <div class="mb-3">
         <div class="{{ processThemes([
             'padding' => 'xs', 
             'background' => [

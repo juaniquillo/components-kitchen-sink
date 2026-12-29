@@ -2,7 +2,7 @@
 
 [← Back to the README](../README.md) · [Component library](components.md)
 
-Visit `/cruds` to see all available CRUD types. Each card links to its respective form, and every form submits back to `/cruds` with an `identifier` input.
+Visit `/cruds` to see all available CRUD types in a two-column grid. Each CRUD is wrapped in a `CrudBox` implementing the shared showcase `Group` contract and rendered through the same `<x-box>` partial as the component and design-system galleries. Every form submits back to `/cruds` with an `identifier` input.
 
 Four different CRUD implementations demonstrate various theming approaches:
 

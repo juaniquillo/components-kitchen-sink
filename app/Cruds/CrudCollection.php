@@ -9,40 +9,28 @@ use App\Cruds\Squema\InputGroup\InputGroupCrud;
 use App\Cruds\Squema\Simple\SimpleCrud;
 use App\Cruds\Squema\Unstyled\UnstyledCrud;
 
-class CrudCollection
+final class CrudCollection
 {
+    /**
+     * @param  array<string, mixed>|null  $values
+     * @param  array<string, mixed>|null  $errors
+     * @return array<string, CrudBox>
+     */
     public static function list(?array $values = null, ?array $errors = null): array
     {
         return [
-            UnstyledCrud::IDENTIFIER => [
-                'name' => UnstyledCrud::NAME,
-                'description' => UnstyledCrud::description(),
-                'component' => UnstyledCrud::build($values, $errors),
-                'crud' => UnstyledCrud::class,
-            ],
-            SimpleCrud::IDENTIFIER => [
-                'name' => SimpleCrud::NAME,
-                'description' => SimpleCrud::description(),
-                'component' => SimpleCrud::build($values, $errors),
-                'crud' => SimpleCrud::class,
-            ],
-            FluxCrud::IDENTIFIER => [
-                'name' => FluxCrud::NAME,
-                'description' => FluxCrud::description(),
-                'component' => FluxCrud::build($values, $errors),
-                'crud' => FluxCrud::class,
-            ],
-            InputGroupCrud::IDENTIFIER => [
-                'name' => InputGroupCrud::NAME,
-                'description' => InputGroupCrud::description(),
-                'component' => InputGroupCrud::build($values, $errors),
-                'crud' => InputGroupCrud::class,
-            ],
-
+            UnstyledCrud::IDENTIFIER => new CrudBox(UnstyledCrud::class, $values, $errors),
+            SimpleCrud::IDENTIFIER => new CrudBox(SimpleCrud::class, $values, $errors),
+            FluxCrud::IDENTIFIER => new CrudBox(FluxCrud::class, $values, $errors),
+            InputGroupCrud::IDENTIFIER => new CrudBox(InputGroupCrud::class, $values, $errors),
         ];
     }
 
-    public static function getCrudByIdentifier(string $identifier, ?array $values = null, ?array $errors = null): ?array
+    /**
+     * @param  array<string, mixed>|null  $values
+     * @param  array<string, mixed>|null  $errors
+     */
+    public static function getCrudByIdentifier(string $identifier, ?array $values = null, ?array $errors = null): ?CrudBox
     {
         return self::list(
             values: $values,

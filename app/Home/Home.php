@@ -5,7 +5,9 @@ declare(strict_types=1);
 namespace App\Home;
 
 use App\Components\RouteCollectionGroup;
+use App\Cruds\CrudCollection;
 use App\DesignSystem\SiteMark;
+use App\Emails\EmailCollection;
 use App\Menu\MainMenu;
 use Juaniquillo\BackendComponents\Enums\ComponentEnum;
 use Juaniquillo\BackendComponents\Factories\LocalThemeComponentFactory;
@@ -121,14 +123,21 @@ final class Home
     }
 
     /**
-     * The numbers, derived so they cannot drift: packages from the
-     * route collection, sections from the nav, designs from config.
+     * The numbers, derived from the collections so they cannot drift:
+     * component groups across every route collection, CRUD schemas,
+     * email templates, and the configured designs.
      */
     public static function counts(Design $design): MainBackendComponent
     {
+        $componentGroups = array_sum(array_map(
+            static fn (array $group): int => count($group['components']),
+            RouteCollectionGroup::list(),
+        ));
+
         $stats = [
-            [(string) count(RouteCollectionGroup::list()), 'packages'],
-            [(string) (count(MainMenu::items()) - 1), 'sections'],
+            [(string) $componentGroups, 'component groups'],
+            [(string) count(CrudCollection::list()), 'CRUD schemas'],
+            [(string) count(EmailCollection::list()), 'email templates'],
             [(string) count(config('backend-design-system.designs', [])), 'designs'],
         ];
 

@@ -86,6 +86,7 @@ This project experiments with the `juaniquillo/laravel-backend-component` packag
 - **Content system** - HasContent concern for managing component content
 - **`Component` contract** - Each group implements `App\Components\Contracts\Component` with `list()` and `options()` returning a `GroupOptions` DTO: `ContainerOptions` for flex on/off, column, gap, justification and cross-axis alignment, and `BoxOptions` for the outer box's padding and overflow
 - **`RouteCollectionGroup`** - Central registry mapping each route group to its components and static assets
+- **`CrudBox` / `CrudCollection`** - CRUD schemas exposed as `Group` boxes rendered through the shared `<x-box>` partial
 - **`ComponentCollection`** - Collection that aggregates group components for rendering
 - **`MjmlComponentFactory`** - Fluent factory for MJML trees; shorthands exist for `document`, `head`, `preview`, `font`, `attributes`, `style`, `section`, and `text`, every other `MjmlComponentEnum` case goes through generic `make()`
 - **`toHtml()` vs `renderHtml()`** - `toHtml()` returns raw MJML markup; `renderHtml()` compiles it to production HTML via the explicitly passed `CompilesMjml` driver (e.g. `new NodeProcessCompiler`)

@@ -5,17 +5,23 @@ declare(strict_types=1);
 use App\Components\ComponentCollection;
 use App\Components\Options\GroupOptions;
 use App\Components\RouteCollectionGroup;
+use App\Cruds\CrudBox;
+use App\Cruds\CrudCollection;
 use App\DesignSystem\Boxes\Contracts\Box;
 use App\DesignSystem\DesignSystemCollection;
 use App\Showcase\Contracts\Group;
 use Juaniquillo\BackendDesignSystem\Designs\Design;
 
-it('unites both collections under one contract', function () {
+it('unites every collection under one contract', function () {
     $design = app(Design::class);
 
     $kitchenSink = RouteCollectionGroup::get('flux')['components'];
 
-    $groups = [...DesignSystemCollection::boxes($design), ...iterator_to_array($kitchenSink)];
+    $groups = [
+        ...DesignSystemCollection::boxes($design),
+        ...iterator_to_array($kitchenSink),
+        ...array_values(CrudCollection::list()),
+    ];
 
     expect($groups)->not->toBeEmpty();
 
@@ -29,7 +35,8 @@ it('unites both collections under one contract', function () {
 
     expect($groups[0])->toBeInstanceOf(Box::class)
         ->and($kitchenSink)->toBeInstanceOf(ComponentCollection::class)
-        ->and(iterator_to_array($kitchenSink)[0]->examples())->toBe([]);
+        ->and(iterator_to_array($kitchenSink)[0]->examples())->toBe([])
+        ->and(end($groups))->toBeInstanceOf(CrudBox::class);
 });
 
 it('iterates a group collection directly', function () {
