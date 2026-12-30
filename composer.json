@@ -11,6 +11,8 @@
     "require": {
         "php": "^8.4",
         "ext-zip": "*",
+        "blade-ui-kit/blade-heroicons": "^2.7",
+        "blade-ui-kit/blade-icons": "^1.11",
         "electrik/slate": "^3.0",
         "juaniquillo/backend-design-system": "@dev",
         "juaniquillo/crud-assistant": "@dev",
@@ -20,6 +22,7 @@
         "juaniquillo/mjml-backend-components": "@dev",
         "juaniquillo/slate-backend-components": "@dev",
         "juaniquillo/svg-backend-components": "@dev",
+        "juaniquillo/wirekit-backend-components": "@dev",
         "laravel/framework": "^13.0",
         "laravel/tinker": "^3.0",
         "livewire/blaze": "^1.0.7",
@@ -37,6 +40,15 @@
         "pestphp/pest": "^4.4.2",
         "pestphp/pest-plugin-laravel": "^4.1"
     },
+    "repositories": [
+        {
+            "type": "path",
+            "url": "../../packages/wirekit-backend-components",
+            "options": {
+                "symlink": true
+            }
+        }
+    ],
     "autoload": {
         "psr-4": {
             "App\\": "app/",

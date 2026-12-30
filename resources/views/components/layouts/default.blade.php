@@ -37,6 +37,8 @@
 
     @endphp
 
+    @wirekitStyles
+
     @if (!($disableLocalAssets ?? false))
         @vite($assets)
     @endif
@@ -79,6 +81,7 @@
         </main>
     </div>
     
+    @wirekitScripts
     @livewireScripts
     @fluxScripts
 </body>

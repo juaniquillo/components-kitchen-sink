@@ -42,6 +42,15 @@ use App\Components\Groups\Svg\SvgPaint;
 use App\Components\Groups\Svg\SvgPaths;
 use App\Components\Groups\Svg\SvgReuse;
 use App\Components\Groups\Svg\SvgThemedIcons;
+use App\Components\Groups\Wirekit\WirekitAccordions;
+use App\Components\Groups\Wirekit\WirekitBadges;
+use App\Components\Groups\Wirekit\WirekitButtons;
+use App\Components\Groups\Wirekit\WirekitCards;
+use App\Components\Groups\Wirekit\WirekitDrawers;
+use App\Components\Groups\Wirekit\WirekitForms;
+use App\Components\Groups\Wirekit\WirekitModals;
+use App\Components\Groups\Wirekit\WirekitTables;
+use App\Components\Groups\Wirekit\WirekitTabs;
 use App\Menu\Concerns\Links;
 
 class RouteCollectionGroup
@@ -117,6 +126,21 @@ class RouteCollectionGroup
                     new SlateAccordion,
                 ]),
                 'assets' => ['resources/css/slate.css'],
+            ],
+            'wirekit' => [
+                'name' => 'WireKit',
+                'components' => ComponentCollection::make()->addComponents([
+                    new WirekitButtons,
+                    new WirekitBadges,
+                    new WirekitModals,
+                    new WirekitCards,
+                    new WirekitForms,
+                    new WirekitDrawers,
+                    new WirekitTabs,
+                    new WirekitAccordions,
+                    new WirekitTables,
+                ]),
+                'assets' => [],
             ],
             'svg' => [
                 'name' => 'SVG Backend Components',

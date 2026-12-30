@@ -4,8 +4,160 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "e9e84c5527b987ed4de8cb0961d35088",
+    "content-hash": "c5aa8326e4cc95ab51006e515fd04239",
     "packages": [
+        {
+            "name": "blade-ui-kit/blade-heroicons",
+            "version": "2.7.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/driesvints/blade-heroicons.git",
+                "reference": "66fa8ba09dba12e0cdb410b8cb94f3b890eca440"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/driesvints/blade-heroicons/zipball/66fa8ba09dba12e0cdb410b8cb94f3b890eca440",
+                "reference": "66fa8ba09dba12e0cdb410b8cb94f3b890eca440",
+                "shasum": ""
+            },
+            "require": {
+                "blade-ui-kit/blade-icons": "^1.6",
+                "illuminate/support": "^9.0|^10.0|^11.0|^12.0|^13.0",
+                "php": "^8.0"
+            },
+            "require-dev": {
+                "orchestra/testbench": "^7.0|^8.0|^9.0|^10.0|^11.0",
+                "phpunit/phpunit": "^9.0|^10.5|^11.0|^12.0"
+            },
+            "type": "library",
+            "extra": {
+                "laravel": {
+                    "providers": [
+                        "BladeUI\\Heroicons\\BladeHeroiconsServiceProvider"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "BladeUI\\Heroicons\\": "src"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Dries Vints",
+                    "homepage": "https://driesvints.com"
+                }
+            ],
+            "description": "A package to easily make use of Heroicons in your Laravel Blade views.",
+            "homepage": "https://github.com/driesvints/blade-heroicons",
+            "keywords": [
+                "Heroicons",
+                "blade",
+                "laravel"
+            ],
+            "support": {
+                "issues": "https://github.com/driesvints/blade-heroicons/issues",
+                "source": "https://github.com/driesvints/blade-heroicons/tree/2.7.0"
+            },
+            "funding": [
+                {
+                    "url": "https://github.com/sponsors/driesvints",
+                    "type": "github"
+                },
+                {
+                    "url": "https://www.paypal.com/paypalme/driesvints",
+                    "type": "paypal"
+                }
+            ],
+            "time": "2026-03-16T13:00:23+00:00",
+            "published-time": "2026-03-17T12:44:41+00:00"
+        },
+        {
+            "name": "blade-ui-kit/blade-icons",
+            "version": "1.11.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/driesvints/blade-icons.git",
+                "reference": "9a6e9f0cd96f482d01d4c5c32166119c59e514fc"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/driesvints/blade-icons/zipball/9a6e9f0cd96f482d01d4c5c32166119c59e514fc",
+                "reference": "9a6e9f0cd96f482d01d4c5c32166119c59e514fc",
+                "shasum": ""
+            },
+            "require": {
+                "illuminate/contracts": "^12.0|^13.0",
+                "illuminate/filesystem": "^12.0|^13.0",
+                "illuminate/support": "^12.0|^13.0",
+                "illuminate/view": "^12.0|^13.0",
+                "php": "^8.2",
+                "symfony/console": "^7.0|^8.0",
+                "symfony/finder": "^7.0|^8.0"
+            },
+            "require-dev": {
+                "mockery/mockery": "^1.5.1",
+                "orchestra/testbench": "^10.0|^11.0",
+                "phpunit/phpunit": "^11.0"
+            },
+            "bin": [
+                "bin/blade-icons-generate"
+            ],
+            "type": "library",
+            "extra": {
+                "laravel": {
+                    "providers": [
+                        "BladeUI\\Icons\\BladeIconsServiceProvider"
+                    ]
+                }
+            },
+            "autoload": {
+                "files": [
+                    "src/helpers.php"
+                ],
+                "psr-4": {
+                    "BladeUI\\Icons\\": "src"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Dries Vints",
+                    "homepage": "https://driesvints.com"
+                }
+            ],
+            "description": "A package to easily make use of icons in your Laravel Blade views.",
+            "homepage": "https://github.com/driesvints/blade-icons",
+            "keywords": [
+                "blade",
+                "icons",
+                "laravel",
+                "svg"
+            ],
+            "support": {
+                "issues": "https://github.com/driesvints/blade-icons/issues",
+                "source": "https://github.com/driesvints/blade-icons"
+            },
+            "funding": [
+                {
+                    "url": "https://github.com/sponsors/driesvints",
+                    "type": "github"
+                },
+                {
+                    "url": "https://www.paypal.com/paypalme/driesvints",
+                    "type": "paypal"
+                }
+            ],
+            "time": "2026-11-09T12:00:40+00:00",
+            "published-time": "2026-11-09T12:02:12+00:00"
+        },
         {
             "name": "brick/math",
             "version": "1.0.0",
@@ -1728,6 +1880,129 @@
             },
             "time": "2026-12-25T20:17:35+00:00",
             "published-time": "2026-12-25T20:18:05+00:00"
+        },
+        {
+            "name": "juaniquillo/wirekit-backend-components",
+            "version": "dev-test",
+            "dist": {
+                "type": "path",
+                "url": "../../packages/wirekit-backend-components",
+                "reference": "a5456db2a03b1b7fe8754c9a30e70d5725353221"
+            },
+            "require": {
+                "illuminate/support": "^12.0||^13.0",
+                "juaniquillo/base-backend-component": "^0.2.0",
+                "juaniquillo/laravel-backend-component": "^0.13.0",
+                "php": "^8.4",
+                "pushery/wirekit": "^2.0"
+            },
+            "require-dev": {
+                "larastan/larastan": "^3.9",
+                "laravel/pint": "^1.29",
+                "orchestra/testbench": "^10.0||^11.0",
+                "pestphp/pest": "^4.6||^5.0",
+                "pestphp/pest-plugin-laravel": "^4.0||^5.0",
+                "pestphp/pest-plugin-type-coverage": "^4.0||^5.0",
+                "phpstan/extension-installer": "^1.4",
+                "phpstan/phpstan": "^2.2",
+                "rector/rector": "^2.6"
+            },
+            "type": "library",
+            "extra": {
+                "laravel": {
+                    "providers": [
+                        "Juaniquillo\\WirekitBackendComponents\\WirekitBackendComponentsServiceProvider"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Juaniquillo\\WirekitBackendComponents\\": "src/"
+                }
+            },
+            "autoload-dev": {
+                "psr-4": {
+                    "Juaniquillo\\WirekitBackendComponents\\Tests\\": "tests/",
+                    "Workbench\\App\\": "workbench/app/",
+                    "Workbench\\Database\\Factories\\": "workbench/database/factories/",
+                    "Workbench\\Database\\Seeders\\": "workbench/database/seeders/"
+                }
+            },
+            "scripts": {
+                "post-autoload-dump": [
+                    "@clear",
+                    "@prepare"
+                ],
+                "clear": [
+                    "@php vendor/bin/testbench package:purge-skeleton --ansi"
+                ],
+                "prepare": [
+                    "@php vendor/bin/testbench package:discover --ansi"
+                ],
+                "build": [
+                    "@php vendor/bin/testbench workbench:build --ansi"
+                ],
+                "serve": [
+                    "Composer\\Config::disableProcessTimeout",
+                    "@build",
+                    "@php vendor/bin/testbench serve --ansi"
+                ],
+                "components:enum": [
+                    "@php bin/generate-wirekit-component-enum.php"
+                ],
+                "lint": [
+                    "vendor/bin/pint --parallel"
+                ],
+                "lint:check": [
+                    "vendor/bin/pint --parallel --test"
+                ],
+                "analyse": [
+                    "vendor/bin/phpstan analyse --memory-limit=1G"
+                ],
+                "rector": [
+                    "vendor/bin/rector process"
+                ],
+                "rector:check": [
+                    "vendor/bin/rector process --dry-run"
+                ],
+                "test:unit": [
+                    "@php bin/pest.php"
+                ],
+                "test:types": [
+                    "vendor/bin/pest --type-coverage --min=100"
+                ],
+                "qa": [
+                    "@analyse",
+                    "@rector:check",
+                    "@lint:check",
+                    "@test:types",
+                    "@test:unit"
+                ]
+            },
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Juaniquillo",
+                    "email": "juaniquillo@gmail.com",
+                    "role": "Developer"
+                }
+            ],
+            "description": "WireKit backend components for Laravel.",
+            "homepage": "https://github.com/juaniquillo/wirekit-backend-components",
+            "keywords": [
+                "blade",
+                "juaniquillo",
+                "laravel",
+                "livewire",
+                "wirekit",
+                "wirekit-backend-components"
+            ],
+            "transport-options": {
+                "symlink": true,
+                "relative": true
+            }
         },
         {
             "name": "laravel/framework",
@@ -4002,6 +4277,101 @@
             },
             "time": "2026-06-29T15:41:09+00:00",
             "published-time": "2026-06-29T15:41:53+00:00"
+        },
+        {
+            "name": "pushery/wirekit",
+            "version": "v2.75.1",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/pushery/wirekit.git",
+                "reference": "8eb4b08cb36125a212fdf06bd2ef3791c475d316"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/pushery/wirekit/zipball/8eb4b08cb36125a212fdf06bd2ef3791c475d316",
+                "reference": "8eb4b08cb36125a212fdf06bd2ef3791c475d316",
+                "shasum": ""
+            },
+            "require": {
+                "illuminate/console": "^12.0 || ^13.0",
+                "illuminate/contracts": "^12.0 || ^13.0",
+                "illuminate/support": "^12.0 || ^13.0",
+                "illuminate/view": "^12.0 || ^13.0",
+                "livewire/livewire": "^4.0",
+                "php": "^8.4"
+            },
+            "require-dev": {
+                "bacon/bacon-qr-code": "^3.1",
+                "blade-ui-kit/blade-heroicons": "^2.7",
+                "codeat3/blade-phosphor-icons": "^2.4",
+                "ergebnis/phpstan-rules": "2.17.1",
+                "larastan/larastan": "3.15.0",
+                "laravel/ai": "^1.4.1",
+                "laravel/boost": "^2.10.4",
+                "laravel/mcp": "^1.2.1",
+                "laravel/pint": "^1.0",
+                "livewire/blaze": "^1.0.21",
+                "mallardduck/blade-lucide-icons": "^2.0",
+                "orchestra/testbench": "^10.0 || ^11.1",
+                "pestphp/pest": "^5.0",
+                "pestphp/pest-plugin-laravel": "^5.0",
+                "phpstan/phpstan": "2.3.6",
+                "secondnetwork/blade-tabler-icons": "^3.46",
+                "spaze/phpstan-disallowed-calls": "4.15.1",
+                "symfony/yaml": "^7.4 || ^8.0"
+            },
+            "suggest": {
+                "bacon/bacon-qr-code": "Required for the qr-code component — server-side QR code SVG generation",
+                "blade-ui-kit/blade-heroicons": "Heroicons preset — one glyph catalog in mini, outline, solid and micro styles",
+                "blade-ui-kit/blade-icons": "Required for the icon system (~1.7). Install alongside your preferred icon set.",
+                "codeat3/blade-phosphor-icons": "Phosphor preset — one glyph catalog in six weight styles",
+                "laravel/mcp": "Serves wirekit:mcp-serve through the Laravel MCP SDK and its current protocol revisions; without it the command uses its own loop, which speaks revision 2025-06-18 only",
+                "mallardduck/blade-lucide-icons": "Lucide preset — outline glyphs, plus a separate lab catalog",
+                "secondnetwork/blade-tabler-icons": "Tabler preset — outline and filled glyphs in the one catalog"
+            },
+            "type": "library",
+            "extra": {
+                "laravel": {
+                    "providers": [
+                        "Pushery\\WireKit\\WireKitServiceProvider"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Pushery\\WireKit\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "pushery",
+                    "homepage": "https://github.com/pushery"
+                }
+            ],
+            "description": "A free, open-source UI component library for Laravel Livewire — styled with Tailwind CSS v4 and powered by Alpine.js.",
+            "homepage": "https://www.wirekit.app",
+            "keywords": [
+                "alpinejs",
+                "blade",
+                "components",
+                "laravel",
+                "livewire",
+                "tailwindcss",
+                "tall-stack",
+                "ui-kit",
+                "wirekit"
+            ],
+            "support": {
+                "docs": "https://docs.wirekit.app",
+                "issues": "https://github.com/pushery/wirekit/issues",
+                "source": "https://github.com/pushery/wirekit"
+            },
+            "time": "2026-12-14T11:35:20+00:00",
+            "published-time": "2026-12-14T11:35:28+00:00"
         },
         {
             "name": "ramsey/collection",
@@ -11331,7 +11701,8 @@
         "juaniquillo/laravel-backend-component": 20,
         "juaniquillo/mjml-backend-components": 20,
         "juaniquillo/slate-backend-components": 20,
-        "juaniquillo/svg-backend-components": 20
+        "juaniquillo/svg-backend-components": 20,
+        "juaniquillo/wirekit-backend-components": 20
     },
     "prefer-stable": true,
     "prefer-lowest": false,

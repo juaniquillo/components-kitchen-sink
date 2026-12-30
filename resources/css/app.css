@@ -7,3 +7,4 @@
 @source '../../vendor/livewire/flux-pro/stubs/**/*.blade.php';
 @source '../../vendor/livewire/flux/stubs/**/*.blade.php';
 @source '../../vendor/juaniquillo/laravel-backend-component/resources/views/**/*.blade.php';
+@source '../../vendor/pushery/wirekit/resources/views/**/*.blade.php';

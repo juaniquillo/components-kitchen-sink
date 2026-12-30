@@ -1,6 +1,6 @@
 # Laravel Backend Component Kitchen Sink
 
-A demonstration project showcasing the **`laravel-backend-component`** package and experimenting with new ways to use its components with Livewire 4, Flux UI, Bootstrap, Slate, and SVG.
+A demonstration project showcasing the **`laravel-backend-component`** package and experimenting with new ways to use its components with Livewire 4, Flux UI, Bootstrap, Slate, SVG, and WireKit.
 
 This is a Laravel 13 application for building reactive PHP interfaces without writing JavaScript. One route shows each idea in isolation; the detail lives in the docs beside this file.
 

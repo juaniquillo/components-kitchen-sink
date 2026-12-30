@@ -15,6 +15,7 @@ This is a Laravel 13 kitchen sink application that demonstrates various patterns
 - **juaniquillo/backend-design-system** - Design system with swappable Tailwind themes
 - **juaniquillo/flux-backend-components** - Flux component builder, enum, and backend component
 - **juaniquillo/svg-backend-components** - SVG builder, enum, and backend component
+- **juaniquillo/wirekit-backend-components** - WireKit component adapter with named slots and utilities
 - **juaniquillo/mjml-backend-components** - MJML email builder, enum, and compiler drivers
 - **juaniquillo/crud-assistant** - CRUD form factories and input collections
 - **juaniquillo/input-component-action** - Input value/validation processing
